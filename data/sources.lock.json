@@ -1,0 +1,58 @@
+{
+  "cedict.gz": {
+    "name": "CC-CEDICT",
+    "version": "2026-12-31T09:07:32Z",
+    "license": "CC BY-SA 4.0",
+    "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+    "sha256": "ca3f2075a25a0e9244650c8a920eb16c2e8c14836f8b48b9c70ee683649aa65b"
+  },
+  "JMdict_e.gz": {
+    "name": "JMdict (Japanese and English)",
+    "version": "2026-12-31",
+    "license": "CC BY-SA 4.0 / EDRDG",
+    "url": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+    "sha256": "def591ce3c5a6f8416411ca6098239cbdbae49b0dde4fd89b86c9e3a65935db0"
+  },
+  "pwn.tar.gz": {
+    "name": "Princeton WordNet",
+    "version": "3.0",
+    "license": "WordNet-3.0/LICENSE",
+    "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz",
+    "sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52"
+  },
+  "cow.tar.xz": {
+    "name": "Chinese Open Wordnet",
+    "version": "1.1",
+    "license": "cow/LICENSE",
+    "url": "https://github.com/bond-lab/cow/releases/download/v1.1/cow-1.1.tar.xz",
+    "sha256": "93e9357dda50a38ce626904c2229479afa177df74d9c504aebfeba06ff2f241e"
+  },
+  "wnja.tar.xz": {
+    "name": "Japanese WordNet",
+    "version": "2.1",
+    "license": "wnja/LICENSE",
+    "url": "https://github.com/bond-lab/wnja/releases/download/v2.1/wnja-2.1.tar.xz",
+    "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+  },
+  "cc.txt": {
+    "name": "Creative Commons",
+    "version": "4.0",
+    "license": "legal code",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+    "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+  },
+  "edrdg.html": {
+    "name": "EDRDG",
+    "version": "archived",
+    "license": "licence statement",
+    "url": "https://www.edrdg.org/edrdg/licence.html",
+    "sha256": "6a8a3892566536b8cd85b5f88329ce02789a0091b03afacecc3b57c12b249499"
+  },
+  "jmproject.html": {
+    "name": "EDRDG",
+    "version": "archived",
+    "license": "JMdict documentation",
+    "url": "https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html",
+    "sha256": "873d4730db9b07f5f2554628f30969147e5054ad1f3bc1d528418d1b4961b791"
+  }
+}

@@ -4,29 +4,37 @@ import android.content.Context
 import android.util.LruCache
 import java.io.Closeable
 
-/** The search worker owns one APK descriptor and a small cache of normalized queries. */
+/** One worker owns all APK slices and shares a 1 MiB decoded block budget across them. */
 class LocalDictionary(private val context: Context) : Closeable {
-    private var pack: PackedLexicon? = null
+    private val packs = mutableListOf<PackedLexicon>()
     private val recent = LruCache<String, Results>(32)
 
-    private fun reader() = pack ?: DictionaryAsset.open(context).also { pack = it }
-
     fun prepare() {
-        reader()
+        if (packs.isNotEmpty()) return
+        val files = if (BuildConfig.FULL_LEXICON) {
+            listOf("dictionary.syd", "wordnet.syd", "cedict.syd", "jmdict.syd")
+        } else listOf("dictionary.syd")
+        try {
+            for (file in files) packs.add(DictionaryAsset.open(context, file, 1024 * 1024 / files.size))
+        } catch (failure: Throwable) {
+            close()
+            throw failure
+        }
     }
 
     fun find(query: String): Results {
         val key = normalize(query)
         if (key.isEmpty()) return Results(false, emptyList())
         recent.get(key)?.let { return it }
-        val result = reader().find(key)
+        prepare()
+        val result = combine(key, packs.map { it.find(key) })
         if (result.senses.size <= 10) recent.put(key, result)
         return result
     }
 
     override fun close() {
         recent.evictAll()
-        pack?.close()
-        pack = null
+        packs.forEach { it.close() }
+        packs.clear()
     }
 }
