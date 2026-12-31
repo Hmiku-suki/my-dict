@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三语词典 · 产品框架与离线原型</title>
+<style>
+:root{--paper:#fafaf6;--ink:#152f2a;--soft:#596e66;--green:#106554;--rule:#d7e1da;--tint:#e7f2e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+a{color:var(--green);text-underline-offset:4px}
+button,input{color:inherit;background:transparent;font:inherit;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ad6c17;outline-offset:3px}
+button:active{transform:translateY(1px)}
+button{padding:0}
+.wrap{width:min(1080px,91%);margin:auto}
+.flex,.bar,.line,.device header,.search,.summary,.example,.reading{display:flex;align-items:center}
+.bar,.summary,.line{justify-content:space-between}
+.bar{padding:20px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.bar strong{color:var(--ink);font-size:17px}
+.bar svg{margin-right:10px}
+.hero{display:grid;grid-template-columns:1fr minmax(380px,42%);gap:8%;align-items:center;padding:48px 3% 58px}
+.eyebrow{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.12em;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";height:2px;width:34px;background:#c88b39}
+h1,h2,h3,p{margin:0}
+h1{margin:16px 0 20px;font:700 clamp(48px,5vw,68px)/1.32 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.032em}
+h1 span{color:var(--green)}
+p{color:var(--soft)}
+.intro p{max-width:26em}
+.try{margin-top:30px;font-size:14px;color:var(--soft)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+.choices button{border:1px solid #bfcec6;border-radius:24px;padding:7px 16px;font-size:15px}
+.choices button[aria-pressed=true],.choices button:hover{background:var(--green);border-color:var(--green);color:white}
+.jump{font-size:14px;text-decoration:none;font-weight:600}
+.device{background:#f6f8f5;box-shadow:0 18px 45px -16px #163e332a,0 0 0 1px #d8e2dc;border:6px solid #fff;border-radius:36px;padding:23px 20px 22px;min-width:0}
+.device header{gap:10px;margin-bottom:20px}
+.device header strong{font-size:22px}
+.device header small{margin-left:auto;color:#436e61}
+.search{padding:0 5px 0 15px;gap:10px;border:1px solid #6a9b8c;border-radius:17px;background:white;color:var(--green)}
+.search:focus-within{outline:2px solid #77ac99}
+.search input{font-size:18px;line-height:54px;color:var(--ink);min-width:0;width:100%;cursor:text;outline:none;padding:0}
+.search svg{flex-shrink:0}
+#clear{min-width:44px;min-height:44px;color:#455e52;font-size:21px}
+#clear span{display:inline-block;border-radius:50%;background:#e9efec;width:23px;line-height:21px;height:23px}
+#result{min-height:440px}
+.summary{font-size:14px;color:var(--soft);padding:16px 2px 12px;gap:6px}
+.summary a{text-decoration:none;font-weight:600}
+.block{background:white;border:1px solid #e0e8e3;border-radius:17px;padding:8px 17px;margin-bottom:12px}
+.tag{color:var(--green);font-weight:600;font-size:14px;padding:3px 0 8px;border-bottom:1px solid #e4ebe6;margin-bottom:3px}
+.reading{gap:10px;min-height:42px;font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+.reading small{font-size:13px;color:var(--soft);min-width:22px}
+.reading em{font-size:14px;color:var(--soft);font-style:normal}
+.example{width:100%;text-align:left;justify-content:space-between;gap:8px;min-height:58px;font-size:18px}
+.example+.example{border-top:1px solid var(--rule)}
+.example small,#result p{font-size:14px;color:var(--soft)}
+.plan{border-top:1px solid var(--rule);display:grid;grid-template-columns:30% 1fr;gap:5%;padding:48px 3%}
+h2{font:700 30px/1.45 "Songti SC","Noto Serif CJK SC",serif;margin-top:9px}
+.item+.item{margin-top:22px}
+h3{font-size:18px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;margin:15px 0}
+td,th{border-bottom:1px solid var(--rule);padding:11px 6px;vertical-align:top}
+th{color:var(--soft);font-size:13px}
+td:first-child{white-space:nowrap;color:var(--green);font-weight:600}
+.note{background:var(--tint);padding:18px 20px;border-radius:14px;margin-top:16px;color:#244c41;font-size:15px}
+footer{padding:24px 0 38px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+@media(max-width:860px){
+.hero{padding:38px 0;gap:5%}
+h1{font-size:43px}
+.plan{padding:35px 0;grid-template-columns:26% 1fr}
+}
+@media(max-width:735px){
+.wrap{max-width:520px}
+.hero,.plan{display:block;padding:28px 0}
+.hero h1{font-size:clamp(32px,8vw,42px);margin:9px 0 13px}
+.eyebrow{font-size:12px}
+.intro p{font-size:15px}
+.try{margin-top:14px}
+.choices{margin-bottom:17px;gap:6px}
+.choices button{padding:6px 12px;font-size:14px}
+.bar{padding:13px 0;font-size:12px}
+.bar strong{font-size:15px}
+.jump{display:none}
+.device{padding:17px 13px 8px;border-width:4px;border-radius:25px}
+.device header strong{font-size:20px}
+.device header{margin-bottom:15px}
+#result{min-height:0}
+#result p{padding-bottom:16px}
+.summary{font-size:13px}
+.search input{font-size:16px}
+.block{padding:8px 13px}
+h2{font-size:25px;margin:5px 0 20px}
+th,td{padding:10px 4px;font-size:14px}
+.plan p{font-size:15px}
+}
+</style>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="mark" viewBox="0 0 40 40">
+<rect width="40" height="40" rx="12" fill="#106554"/>
+<path fill="#fffdf4" d="M8 12Q14 12 19 16V30Q14 26 8 26Z"/>
+<path fill="#bbe4d0" d="M32 12Q26 12 21 16V30Q26 26 32 26Z"/>
+<path fill="#f8cb7c" d="M20 13Q19 9 15 8Q20 8 20 4Q21 8 25 8Q21 9 20 13Z"/>
+</symbol></svg>
+<div class="wrap">
+<header class="bar"><div class="flex"><svg width="30" height="30"><use href="#mark"/></svg><strong>三语词典</strong></div><span>Android 首版框架　/　v0.1</span></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow">交互原型</div>
+<h1>一个搜索框，<br><span>查中英日三语。</span></h1>
+<p>离线查词也能看三语对照和读音。只有点「查维基词典」，才会把查询词发给外部网站。</p>
+<div class="try">试试这些词 · 样例共 50 个义项</div>
+<div class="choices"><button>bank</button><button>大丈夫</button><button>苹果</button><button>食べました</button></div>
+<a href="#plan" class="jump">查词流程与词库规划　↓</a>
+</div>
+<section class="device" aria-label="试用三语词典">
+<header><svg width="34" height="34"><use href="#mark"/></svg><strong>三语词典</strong><small>离线示例</small></header>
+<div class="search">
+<svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+<input id="query" aria-label="输入中文、英语或日语" placeholder="输入中文、英语或日语" value="bank" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="search">
+<button id="clear" aria-label="清空搜索"><span>×</span></button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+</section>
+<section id="plan" class="plan">
+<div><div class="eyebrow">01　查词流程</div><h2>输入后看到什么？</h2></div>
+<div>
+<div class="item"><h3>直接输入，省去语种切换</h3><p>中文、英文、日文一起查。输入「苹果」「apple」「りんご」「ping guo」都能找到同一个意思。简繁体和变形靠词库中的对应关系匹配。</p></div>
+<div class="item"><h3>先分清意思，再对照三语</h3><p>bank 可以指银行，也可以指河岸。两种含义分开显示。查「大丈夫」时，中文的“有气节的男子”和日语的“没事”也分别保留。</p></div>
+<div class="item"><h3>本地没查到时，让用户决定是否联网</h3><p>精确匹配优先，没有精确结果就列出相同开头的词。外部查询需要网络，链接打不开时仍能继续本地查词。首版不要求登录，也不保存搜索历史。</p></div>
+</div>
+</section>
+<section class="plan">
+<div><div class="eyebrow">02　词库规划</div><h2>怎样让漏词更少？</h2></div>
+<div><p>正式版计划随安装包提供常用词、常见短语、读音和词形索引。人名、地名和专业词按需扩展。扩展包计划支持从本地文件导入，装好后长期断网也能用。</p>
+<table>
+<thead><tr><th>方向</th><th>候选来源</th><th>需要核对</th></tr></thead>
+<tbody>
+<tr><td>中 ↔ 英</td><td>CC-CEDICT</td><td>简繁、拼音与英文释义，反向检索的准确率</td></tr>
+<tr><td>日 ↔ 英</td><td>JMdict</td><td>汉字写法、假名、词性和各义项的适用范围</td></tr>
+<tr><td>中 ↔ 日</td><td>中日双语词典、人工复核</td><td>同形异义、语境和习惯说法，避免按英文拼写自动合并</td></tr>
+</tbody></table>
+<p>这些是候选来源，示例包尚未导入。分发前逐一核对版本、许可、署名及衍生数据的发布条件。缺少可靠对应时留空，允许只显示有依据的两种语言。</p>
+<div class="note"><strong>首轮验收建议</strong><br>每种语言各选 1,000 条独立的常用查询，分开统计前 3 个结果中有正确义项的比例，目标先定为 95%。再单测词形、短语、专业词和同形异义词，优先修复常查却查不到的词。</div>
+</div>
+</section>
+<section class="plan">
+<div><div class="eyebrow">03　开发顺序</div><h2>从样例到正式词库</h2></div>
+<div>
+<div class="item"><h3>已搭建 · 离线查词和联网补查</h3><p>Android 原生 Kotlin 界面、本地 SQLite 索引和手动外部查询。这里的演示与 APK 使用同一份 50 个义项的样例数据，网页在本地用 JavaScript 模拟检索。</p></div>
+<div class="item"><h3>下一步 · 验证词库和授权</h3><p>先确定三语测试集，分别导入小批量词条，核对义项对应关系，测量压缩包大小、安装占用和真机查询耗时，再决定基础包规模。</p></div>
+<div class="item"><h3>后续 · 扩容与离线更新</h3><p>增加英语词形还原、日语活用还原和可选词库包。更新先在临时目录校验，成功后切换，失败保留旧版。核心查词流程始终独立运行。</p></div>
+</div>
+</section>
+</main>
+<footer class="line"><span>三语词典　·　产品框架</span><a href="#query">回到查词 ↑</a></footer>
+</div>
+<script>
+const entries=__ENTRIES__;
+const index=entries.flatMap((row,i)=>row.keys.map(key=>({key,i}))).sort((a,b)=>a.key===b.key?a.i-b.i:a.key<b.key?-1:1);
+const input=document.getElementById('query'),result=document.getElementById('result'),clearButton=document.getElementById('clear');
+const choices=Array.from(document.querySelectorAll('.choices button'));
+function norm(s){
+ return s.normalize('NFKC').toLowerCase().replace(/[\s'’]/gu,'').replace(/[ァ-ヶ]/gu,c=>String.fromCharCode(c.charCodeAt(0)-96));
+}
+function node(parent,tag,cls,txt){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(txt!==undefined)el.textContent=txt;
+ parent.append(el);return el;
+}
+function choose(word){input.value=word;render()}
+function render(){
+ const raw=input.value.trim(),key=norm(raw);
+ result.replaceChildren();
+ clearButton.hidden=!input.value;
+ for(const button of choices)button.setAttribute('aria-pressed',norm(button.textContent)===key);
+ const header=node(result,'div','summary');
+ if(!raw){
+  header.textContent='试试这些词';
+  const examples=node(result,'div','block');
+  for(const [word,hint] of [['bank','一词多义'],['大丈夫','中日同形词'],['图书馆','中文查词'],['食べました','日语动词变形'],['ran','英语过去式']]){
+   const button=node(examples,'button','example',word);
+   node(button,'small','',hint+'　›');
+   button.onclick=()=>choose(word);
+  }
+  node(result,'p','','示例词库含 '+entries.length+' 个义项，也可以用拼音或假名查词。');
+  return;
+ }
+ const hits=key?index.filter(row=>row.key.startsWith(key)).slice(0,100):[];
+ const exact=hits[0]?.key===key;
+ const ids=[...new Set(hits.filter(row=>!exact||row.key===key).map(row=>row.i))].slice(0,exact?100:5);
+ node(header,'span','',!ids.length?'未找到匹配词':exact?'本地 · '+ids.length+' 个义项':'前缀匹配 · 相关词');
+ const link=node(header,'a','','查维基词典 ↗');
+ link.target='_blank';link.rel='noopener noreferrer';
+ const url=new URL('https://zh.wiktionary.org/w/index.php');
+ url.searchParams.set('search',raw);link.href=url.toString();
+ if(!ids.length)node(result,'p','','示例词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。');
+ ids.forEach((id,i)=>{
+  const row=entries[id],box=node(result,'div','block');
+  node(box,'div','tag',String(i+1).padStart(2,'0')+'　'+row.label);
+  for(const [label,lang,word,reading] of [['中','zh',row.zh,row.pinyin],['英','en',row.en,row.ipa],['日','ja',row.ja,row.kana]]){
+   const line=node(box,'div','reading');
+   node(line,'small','',label);
+   const content=node(line,'span','',word);
+   content.lang=lang;
+   if(reading&&reading!==word)node(content,'em','','　'+reading);
+  }
+ });
+}
+input.addEventListener('input',render);
+input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing)input.blur()});
+for(const button of choices)button.onclick=()=>choose(button.textContent);
+clearButton.onclick=()=>{choose('');input.focus()};
+render();
+</script>
+</html>

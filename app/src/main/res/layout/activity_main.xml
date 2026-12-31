@@ -1,0 +1,47 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp" android:layout_marginTop="22dp"
+        android:gravity="center_vertical">
+        <ImageView android:layout_width="34dp" android:layout_height="34dp"
+            android:src="@drawable/ic_book" android:importantForAccessibility="no"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="10dp"
+            android:text="@string/title" android:textColor="#172F2A"
+            android:textStyle="bold" android:textSize="23sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/demo" android:textColor="#436E61" android:textSize="13sp"/>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp" android:layout_marginTop="20dp"
+        android:background="@drawable/search_box" android:gravity="center_vertical"
+        android:minHeight="58dp" android:paddingStart="16dp" android:paddingEnd="4dp">
+        <ImageView android:layout_width="23dp" android:layout_height="23dp"
+            android:src="@drawable/ic_search" android:importantForAccessibility="no"/>
+        <EditText android:id="@+id/query"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:minHeight="54dp" android:maxLength="120"
+            android:background="@null" android:paddingHorizontal="10dp"
+            android:singleLine="true" android:inputType="text|textNoSuggestions"
+            android:imeOptions="actionSearch|flagNoPersonalizedLearning"
+            android:importantForAutofill="no" android:hint="@string/search_hint"
+            android:textColor="#172F2A" android:textColorHint="#697973" android:textSize="18sp"/>
+        <ImageButton android:id="@+id/clear"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/clear" android:src="@drawable/ic_clear"
+            android:visibility="gone"/>
+    </LinearLayout>
+    <ScrollView android:id="@+id/scroll"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:clipToPadding="false"
+        android:paddingHorizontal="20dp" android:paddingBottom="24dp" android:paddingTop="10dp">
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+    </ScrollView>
+</LinearLayout>

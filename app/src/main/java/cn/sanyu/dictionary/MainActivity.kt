@@ -1,0 +1,231 @@
+package cn.sanyu.dictionary
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.net.Uri
+import android.os.Bundle
+import android.text.Editable
+import android.text.SpannableStringBuilder
+import android.text.TextWatcher
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.util.Log
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import java.util.concurrent.Executors
+import kotlin.math.roundToInt
+
+class MainActivity : Activity() {
+    private val worker = Executors.newSingleThreadExecutor()
+    private val dictionary by lazy { LocalDictionary(applicationContext) }
+    private lateinit var query: EditText
+    private lateinit var clear: View
+    private lateinit var content: LinearLayout
+    private lateinit var scroll: ScrollView
+    private var revision = 0
+    private val ink = Color.parseColor("#172F2A")
+    private val muted = Color.parseColor("#5C7069")
+    private val green = Color.parseColor("#106554")
+    private val rule = Color.parseColor("#E0E8E3")
+    private val Int.dp get() = (this * resources.displayMetrics.density).roundToInt()
+    private val search = Runnable {
+        val text = query.text.toString().trim()
+        val current = revision
+        worker.execute {
+            val result = runCatching { dictionary.find(text) }
+            runOnUiThread {
+                if (revision == current && !isFinishing && !isDestroyed) {
+                    result.onSuccess { showResults(it) }.onFailure {
+                        Log.e("LocalDictionary", "Local lookup failed", it)
+                        heading("词库读取失败")
+                        message("请确认设备有可用空间，再重新输入。")
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        setContentView(R.layout.activity_main)
+        query = findViewById(R.id.query)
+        clear = findViewById(R.id.clear)
+        content = findViewById(R.id.content)
+        scroll = findViewById(R.id.scroll)
+        clear.setOnClickListener {
+            query.text.clear()
+            query.requestFocus()
+            getSystemService(InputMethodManager::class.java).showSoftInput(query, 0)
+        }
+        query.setOnEditorActionListener { _, action, _ ->
+            if (action != EditorInfo.IME_ACTION_SEARCH) return@setOnEditorActionListener false
+            hideKeyboard()
+            true
+        }
+        query.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) = refresh()
+        })
+        refresh()
+    }
+
+    private fun refresh() {
+        revision++
+        query.removeCallbacks(search)
+        clear.visibility = if (query.text.isEmpty()) View.GONE else View.VISIBLE
+        content.removeAllViews()
+        scroll.scrollTo(0, 0)
+        if (query.text.isBlank()) {
+            showExamples()
+        } else {
+            query.postDelayed(search, 90)
+        }
+    }
+
+    private fun hideKeyboard() {
+        getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(query.windowToken, 0)
+        query.clearFocus()
+    }
+
+    private fun label(text: CharSequence, size: Int, color: Int, bold: Boolean = false) =
+        TextView(this).apply {
+            this.text = text
+            textSize = size.toFloat()
+            setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+        }
+
+    private fun row() = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+
+    private fun card(): LinearLayout {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(Color.WHITE)
+                setStroke(1.dp, rule)
+                cornerRadius = 18.dp.toFloat()
+            }
+            setPadding(17.dp, 8.dp, 17.dp, 8.dp)
+        }
+        content.addView(box, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
+            bottomMargin = 12.dp
+        })
+        return box
+    }
+
+    private fun LinearLayout.divider() = addView(View(context).apply {
+        setBackgroundColor(rule)
+    }, MATCH_PARENT, 1.dp)
+
+    private fun showExamples() {
+        content.addView(label("试试这些词", 14, muted).apply {
+            setPadding(2.dp, 15.dp, 0, 14.dp)
+        })
+        val box = card()
+        listOf("bank" to "一词多义", "大丈夫" to "中日同形词", "图书馆" to "中文查词",
+            "食べました" to "日语动词变形", "ran" to "英语过去式").forEachIndexed { index, (word, hint) ->
+            if (index > 0) box.divider()
+            box.addView(row().apply {
+                minimumHeight = 62.dp
+                addView(label(word, 19, ink), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(label(hint, 14, muted))
+                addView(label("  ›", 22, green))
+                setBackgroundResource(android.R.drawable.list_selector_background)
+                setOnClickListener {
+                    query.setText(word)
+                    query.setSelection(word.length)
+                    hideKeyboard()
+                }
+            })
+        }
+        message("示例词库含 50 个义项，也可以用拼音或假名查词。")
+    }
+
+    private fun message(text: String) {
+        content.addView(label(text, 14, muted).apply {
+            setLineSpacing(4.dp.toFloat(), 1f)
+            setPadding(2.dp, 6.dp, 2.dp, 0)
+        })
+    }
+
+    private fun heading(title: String) {
+        content.addView(row().apply {
+            addView(label(title, 14, muted).apply {
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(label(getString(R.string.online), 14, green, true).apply {
+                minimumHeight = 48.dp
+                gravity = Gravity.CENTER_VERTICAL
+                contentDescription = getString(R.string.online_desc)
+                setOnClickListener { openOnline() }
+            })
+        })
+    }
+
+    private fun showResults(results: Results) {
+        if (results.senses.isEmpty()) {
+            heading("未找到匹配词")
+            message("示例词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
+            return
+        }
+        heading(if (results.exact) "本地 · ${results.senses.size} 个义项" else "前缀匹配 · 相关词")
+        results.senses.forEachIndexed { i, sense ->
+            val box = card()
+            box.addView(label("${(i + 1).toString().padStart(2, '0')}   ${sense.label}", 14, green, true).apply {
+                setPadding(0, 7.dp, 0, 11.dp)
+            })
+            box.divider()
+            box.translation("中", sense.zh, sense.pinyin)
+            box.translation("英", sense.en, sense.ipa)
+            box.translation("日", sense.ja, sense.kana)
+        }
+    }
+
+    private fun LinearLayout.translation(language: String, word: String, reading: String) {
+        val text = SpannableStringBuilder(word)
+        if (word != reading && reading.isNotEmpty()) {
+            text.append("   ").append(reading)
+            text.setSpan(RelativeSizeSpan(0.75f), word.length, text.length, 0)
+            text.setSpan(ForegroundColorSpan(muted), word.length, text.length, 0)
+        }
+        addView(row().apply {
+            minimumHeight = 44.dp
+            addView(label(language, 13, muted), 35.dp, WRAP_CONTENT)
+            addView(label(text, 20, ink).apply { setTextIsSelectable(true) })
+        })
+    }
+
+    private fun openOnline() {
+        val term = query.text.toString().trim()
+        if (term.isEmpty()) return
+        val uri = Uri.parse("https://zh.wiktionary.org/w/index.php").buildUpon()
+            .appendQueryParameter("search", term).build()
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, "未找到可打开链接的浏览器", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onDestroy() {
+        revision++
+        query.removeCallbacks(search)
+        worker.execute { dictionary.close() }
+        worker.shutdown()
+        super.onDestroy()
+    }
+}
