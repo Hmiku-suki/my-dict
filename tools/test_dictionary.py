@@ -2,25 +2,48 @@ from collections import defaultdict
 import sqlite3
 import unittest
 
-from build_dictionary import ASSETS, DB, FIELDS, SOURCE, digest, entries, keys, normalize
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from build_dictionary import PACK, ROOT, FIELDS, SOURCE, digest, entries, keys, normalize, stage
+from pack import pack
+from verify_pack import verify
+
+REFERENCE = ROOT / "tools/reference"
 
 
 class DictionaryTest(unittest.TestCase):
     def setUp(self):
-        self.db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.source = Path(temporary.name) / "stage.db"
+        stage(self.source)
+        self.db = sqlite3.connect(self.source)
         self.addCleanup(self.db.close)
-        self.exact = (ASSETS / "lookup.sql").read_text(encoding="utf-8")
-        self.prefix = (ASSETS / "prefix.sql").read_text(encoding="utf-8")
+        self.exact = (REFERENCE / "lookup.sql").read_text(encoding="utf-8")
+        self.prefix = (REFERENCE / "prefix.sql").read_text(encoding="utf-8")
 
     def test_database_matches_source(self):
         self.assertEqual(self.db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
         self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
         metadata = dict(self.db.execute("SELECT * FROM metadata"))
         self.assertEqual(metadata["tsv_sha256"], digest(SOURCE))
-        self.assertEqual(DB.with_suffix(".sha256").read_text().strip(), digest(DB))
+        verify(self.source, PACK)
         expected = {(key, row["id"]) for row in entries() for key in keys(row)}
         actual = set(self.db.execute("SELECT term, id FROM lookup JOIN senses ON sense=ordinal"))
         self.assertEqual(expected, actual)
+
+    def test_round_trip_across_blocks(self):
+        path = self.source.with_suffix(".syd")
+        self.db.execute("INSERT INTO lookup VALUES('𠮷',1)")
+        self.db.execute("INSERT INTO lookup SELECT '同形',ordinal FROM senses")
+        self.db.commit()
+        pack(self.source, path, index_rows=2, sense_rows=3)
+        verify(self.source, path)
+        # Missing end of the directory must be detected.
+        import zlib
+        path.write_bytes(path.read_bytes()[:-1])
+        with self.assertRaises(zlib.error):
+            verify(self.source, path)
 
     def test_all_exact_results_and_every_prefix(self):
         index = defaultdict(list)
