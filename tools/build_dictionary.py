@@ -37,8 +37,15 @@ def entries():
             yield row
 
 
+def digest(path):
+    sha = hashlib.sha256()
+    with path.open("rb") as src:
+        for block in iter(lambda: src.read(1024 * 1024), b""):
+            sha.update(block)
+    return sha.hexdigest()
+
+
 def build(destination=DB):
-    rows = list(entries())
     tmp = destination.with_suffix(".new")
     tmp.unlink(missing_ok=True)
     db = sqlite3.connect(tmp)
@@ -60,19 +67,22 @@ def build(destination=DB):
         with db:
             db.executemany("INSERT INTO metadata VALUES(?, ?)", [
                 ("source", "三语词典自编示例"), ("version", "demo-1"),
-                ("tsv_sha256", hashlib.sha256(SOURCE.read_bytes()).hexdigest())
+                ("tsv_sha256", digest(SOURCE))
             ])
-            for n, row in enumerate(rows, 1):
+            for n, row in enumerate(entries(), 1):
                 db.execute("INSERT INTO senses VALUES(?,?,?,?,?,?,?,?,?)",
                            [n] + [row[field] for field in FIELDS])
                 db.executemany("INSERT INTO lookup VALUES(?,?)",
                                [(key, n) for key in keys(row)])
+        db.execute("VACUUM")
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("SQLite integrity check failed")
-        print(f"{len(rows)} senses, {db.execute('SELECT count(*) FROM lookup').fetchone()[0]} index rows")
+        count = db.execute("SELECT count(*) FROM senses").fetchone()[0]
+        print(f"{count} senses, {db.execute('SELECT count(*) FROM lookup').fetchone()[0]} index rows")
     finally:
         db.close()
     tmp.replace(destination)
+    destination.with_suffix('.sha256').write_text(digest(destination) + '\n', encoding='ascii')
 
 
 if __name__ == "__main__":

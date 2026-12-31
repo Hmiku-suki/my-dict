@@ -22,11 +22,3 @@ fun normalize(text: String): String = buildString {
         }
     }
 }
-
-// The index returns exact keys first. Collapse alternative spellings of one sense.
-fun selectResults(key: String, rows: List<Pair<String, Sense>>): Results {
-    val exact = rows.firstOrNull()?.first == key
-    val matches = if (exact) rows.takeWhile { it.first == key } else rows
-    val senses = matches.map { it.second }.distinctBy { it.id }
-    return Results(exact, if (exact) senses else senses.take(5))
-}

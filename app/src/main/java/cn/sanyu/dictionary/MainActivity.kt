@@ -25,38 +25,19 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
 class MainActivity : Activity() {
-    private val worker = Executors.newSingleThreadExecutor()
-    private val dictionary by lazy { LocalDictionary(applicationContext) }
+    private lateinit var searches: SearchController
     private lateinit var query: EditText
     private lateinit var clear: View
     private lateinit var content: LinearLayout
     private lateinit var scroll: ScrollView
-    private var revision = 0
     private val ink = Color.parseColor("#172F2A")
     private val muted = Color.parseColor("#5C7069")
     private val green = Color.parseColor("#106554")
     private val rule = Color.parseColor("#E0E8E3")
     private val Int.dp get() = (this * resources.displayMetrics.density).roundToInt()
-    private val search = Runnable {
-        val text = query.text.toString().trim()
-        val current = revision
-        worker.execute {
-            val result = runCatching { dictionary.find(text) }
-            runOnUiThread {
-                if (revision == current && !isFinishing && !isDestroyed) {
-                    result.onSuccess { showResults(it) }.onFailure {
-                        Log.e("LocalDictionary", "Local lookup failed", it)
-                        heading("词库读取失败")
-                        message("请确认设备有可用空间，再重新输入。")
-                    }
-                }
-            }
-        }
-    }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -65,6 +46,15 @@ class MainActivity : Activity() {
         clear = findViewById(R.id.clear)
         content = findViewById(R.id.content)
         scroll = findViewById(R.id.scroll)
+        searches = SearchController(applicationContext) { outcome ->
+            if (!isFinishing && !isDestroyed) {
+                outcome.onSuccess { showResults(it) }.onFailure {
+                    Log.e("LocalDictionary", "Local lookup failed", it)
+                    heading("词库读取失败")
+                    message("请确认设备有可用空间，再重新输入。")
+                }
+            }
+        }
         clear.setOnClickListener {
             query.text.clear()
             query.requestFocus()
@@ -84,16 +74,11 @@ class MainActivity : Activity() {
     }
 
     private fun refresh() {
-        revision++
-        query.removeCallbacks(search)
+        searches.submit(query.text.toString())
         clear.visibility = if (query.text.isEmpty()) View.GONE else View.VISIBLE
         content.removeAllViews()
         scroll.scrollTo(0, 0)
-        if (query.text.isBlank()) {
-            showExamples()
-        } else {
-            query.postDelayed(search, 90)
-        }
+        if (query.text.isBlank()) showExamples()
     }
 
     private fun hideKeyboard() {
@@ -176,14 +161,22 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun showResults(results: Results) {
+    internal fun showResults(results: Results) {
+        content.removeAllViews()
         if (results.senses.isEmpty()) {
             heading("未找到匹配词")
             message("示例词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
             return
         }
         heading(if (results.exact) "本地 · ${results.senses.size} 个义项" else "前缀匹配 · 相关词")
-        results.senses.forEachIndexed { i, sense ->
+        appendCards(results.senses, 0)
+    }
+
+    // Avoid constructing hundreds of views on the UI thread for a common reading.
+    private fun appendCards(senses: List<Sense>, start: Int) {
+        val end = minOf(start + 10, senses.size)
+        for (i in start until end) {
+            val sense = senses[i]
             val box = card()
             box.addView(label("${(i + 1).toString().padStart(2, '0')}   ${sense.label}", 14, green, true).apply {
                 setPadding(0, 7.dp, 0, 11.dp)
@@ -192,6 +185,16 @@ class MainActivity : Activity() {
             box.translation("中", sense.zh, sense.pinyin)
             box.translation("英", sense.en, sense.ipa)
             box.translation("日", sense.ja, sense.kana)
+        }
+        if (end < senses.size) {
+            content.addView(label("显示更多义项", 15, green, true).apply {
+                minimumHeight = 48.dp
+                gravity = Gravity.CENTER
+                setOnClickListener {
+                    content.removeView(it)
+                    appendCards(senses, end)
+                }
+            })
         }
     }
 
@@ -222,10 +225,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        revision++
-        query.removeCallbacks(search)
-        worker.execute { dictionary.close() }
-        worker.shutdown()
+        searches.close()
         super.onDestroy()
     }
 }

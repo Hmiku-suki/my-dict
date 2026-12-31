@@ -2,55 +2,55 @@ package cn.sanyu.dictionary
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.util.LruCache
 import java.io.Closeable
-import java.io.File
 
-/** All calls, including close, run on one worker. The APK is the source of truth. */
+/** One read-only connection and a short-lived cache, confined to the search worker. */
 class LocalDictionary(private val context: Context) : Closeable {
     private var db: SQLiteDatabase? = null
-    private val sql by lazy { context.assets.open("lookup.sql").bufferedReader().use { it.readText() } }
+    private val recent = LruCache<String, Results>(32)
+    private val exact by lazy { sql("lookup.sql") }
+    private val prefix by lazy { sql("prefix.sql") }
 
-    @Suppress("DEPRECATION")
-    private fun open(): SQLiteDatabase {
-        val updated = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
-        val dir = File(context.noBackupFilesDir, "lexicon").apply { mkdirs() }
-        val file = File(dir, "dictionary-$updated.db")
-        if (!file.exists()) {
-            val temp = File.createTempFile("install", ".tmp", dir)
-            try {
-                context.assets.open("dictionary.db").use { input ->
-                    temp.outputStream().use { input.copyTo(it) }
-                }
-                check(temp.renameTo(file) || file.exists()) { "Could not install local dictionary" }
-            } finally {
-                temp.delete()
-            }
-        }
-        val flags = SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS
-        val opened = SQLiteDatabase.openDatabase(file.path, null, flags)
-        dir.listFiles()?.filter { it != file && it.name.startsWith("dictionary-") && it.extension == "db" }
-            ?.forEach { it.delete() }
-        return opened
+    private fun sql(asset: String) = context.assets.open(asset).bufferedReader().use { it.readText() }
+
+    private fun connection() = db ?: DictionaryAsset.open(context).also { db = it }
+
+    fun prepare() {
+        connection()
     }
 
     fun find(query: String): Results {
         val key = normalize(query)
         if (key.isEmpty()) return Results(false, emptyList())
-        val database = db ?: open().also { db = it }
-        val rows = mutableListOf<Pair<String, Sense>>()
-        database.rawQuery(sql, arrayOf(key, key)).use { cursor ->
+        recent.get(key)?.let { return it }
+
+        val database = connection()
+        val hits = database.read(exact, key)
+        val result = if (hits.isNotEmpty()) {
+            Results(true, hits)
+        } else {
+            Results(false, database.read(prefix, key))
+        }
+        if (result.senses.size <= 10) recent.put(key, result)
+        return result
+    }
+
+    private fun SQLiteDatabase.read(sql: String, key: String): List<Sense> {
+        val senses = ArrayList<Sense>()
+        rawQuery(sql, arrayOf(key)).use { cursor ->
             while (cursor.moveToNext()) {
-                rows += cursor.getString(0) to Sense(
-                    cursor.getString(1), cursor.getString(2), cursor.getString(3),
-                    cursor.getString(4), cursor.getString(5), cursor.getString(6),
-                    cursor.getString(7), cursor.getString(8)
-                )
+                senses.add(Sense(
+                    cursor.getString(0), cursor.getString(1), cursor.getString(2), cursor.getString(3),
+                    cursor.getString(4), cursor.getString(5), cursor.getString(6), cursor.getString(7)
+                ))
             }
         }
-        return selectResults(key, rows)
+        return senses
     }
 
     override fun close() {
+        recent.evictAll()
         db?.close()
         db = null
     }
