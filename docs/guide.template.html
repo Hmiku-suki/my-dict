@@ -99,7 +99,7 @@ th,td{padding:10px 4px;font-size:14px}
 <path fill="#f8cb7c" d="M20 13Q19 9 15 8Q20 8 20 4Q21 8 25 8Q21 9 20 13Z"/>
 </symbol></svg>
 <div class="wrap">
-<header class="bar"><div class="flex"><svg width="30" height="30"><use href="#mark"/></svg><strong>三语词典</strong></div><span>Android 首版框架　/　v0.1</span></header>
+<header class="bar"><div class="flex"><svg width="30" height="30"><use href="#mark"/></svg><strong>三语词典</strong></div><span>Android 首版框架　/　v0.2</span></header>
 <main>
 <section class="hero">
 <div class="intro">
@@ -185,9 +185,20 @@ function render(){
   node(result,'p','','示例词库含 '+entries.length+' 个义项，也可以用拼音或假名查词。');
   return;
  }
- const hits=key?index.filter(row=>row.key.startsWith(key)).slice(0,100):[];
- const exact=hits[0]?.key===key;
- const ids=[...new Set(hits.filter(row=>!exact||row.key===key).map(row=>row.i))].slice(0,exact?100:5);
+ let lo=0,hi=index.length;
+ while(lo<hi){
+  const mid=(lo+hi)>>>1;
+  if(index[mid].key<key)lo=mid+1;else hi=mid;
+ }
+ const exact=index[lo]?.key===key;
+ const seen=new Set();
+ for(let i=lo;key&&i<index.length;i++){
+  const row=index[i];
+  if(exact?row.key!==key:!row.key.startsWith(key))break;
+  seen.add(row.i);
+  if(!exact&&seen.size===5)break;
+ }
+ const ids=[...seen];
  node(header,'span','',!ids.length?'未找到匹配词':exact?'本地 · '+ids.length+' 个义项':'前缀匹配 · 相关词');
  const link=node(header,'a','','查维基词典 ↗');
  link.target='_blank';link.rel='noopener noreferrer';

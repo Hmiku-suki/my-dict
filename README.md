@@ -1,4 +1,4 @@
-# 三语词典 · Android 首版框架
+# 三语词典 · Android v0.2
 
 打开后直接输入中文、英文或日文。每种意思单独列出三语对应词和已有的读音标注。搜索、结果和在线补查都在同一页完成。首版不需要账号，不记录历史，不加资讯、打卡或课程入口。
 
@@ -15,15 +15,17 @@
 | libr | library | 没有精确匹配时提供前缀结果 |
 | 未收录的词 | 提示未找到，保留在线入口 | 查不到也不自动联网 |
 
-Android 应用没有申请 INTERNET 权限。首次启动无需下载词库，首次查词会把安装包中的只读数据库复制到应用私有目录。点「查维基词典」才会把当前查询交给外部浏览器，打开中文版维基词典搜索。外部站点的可用性取决于当地网络，浏览器可能记录访问历史。返回后可继续离线查词。本版未接入应用内在线 API，也不会自动缓存外部内容。
+Android 应用没有申请 INTERNET 权限。首次启动无需下载词库，首次启动在后台解压并校验只读词库，之后直接复用私有目录中的文件。点「查维基词典」才会把当前查询交给外部浏览器，打开中文版维基词典搜索。外部站点的可用性取决于当地网络，浏览器可能记录访问历史。返回后可继续离线查词。本版未接入应用内在线 API，也不会自动缓存外部内容。
 
 ## 从查词页到本地词库
 
 | 模块 | 位置 | 职责 |
 | --- | --- | --- |
-| 单页界面 | `MainActivity.kt`、`res/layout/activity_main.xml` | 搜索框、清空、示例、义项列表和外部跳转。输入停顿 90 毫秒后查词，丢弃已过期的响应 |
+| 单页界面 | `MainActivity.kt`、`res/layout/activity_main.xml` | 搜索框、清空、示例和外部跳转。每批显示 10 个义项，长列表可继续展开 |
+| 查询调度 | `SearchController.kt` | 输入后立即在单个后台线程处理，取消排队中的旧请求，在主线程仅展示最新结果 |
 | 检索规则 | `Lookup.kt` | 统一全半角、大小写及部分假名，优先精确匹配，按义项去重 |
-| 本地数据 | `LocalDictionary.kt`、`assets/lookup.sql` | 单线程在后台查 SQLite。按索引取最多 100 条记录，精确匹配为空时展示最多 5 个前缀义项 |
+| 本地数据 | `LocalDictionary.kt`、`lookup.sql`、`prefix.sql` | 先按索引精确查词，完整保留所有命中。无精确结果时，按索引取前 5 个不同义项 |
+| 安装词库 | `DictionaryAsset.kt` | 按词库文件内容识别版本。首次写入临时文件时校验摘要，校验通过后原子替换。应用更新且词库未变时复用现有文件 |
 | 词库制作 | `data/senses.tsv`、`tools/build_dictionary.py` | 根据已审核的三语义项和别名生成 SQLite 文件，建索引、检查完整性 |
 | 交互说明 | `docs/guide.template.html`、`tools/build_guide.py` | 用同一份词表生成独立 HTML 原型，不需要后端 |
 
@@ -34,6 +36,14 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 - `metadata` 记录来源、版本和源文件摘要。当前只有一份自编数据。
 
 当前简繁、英文变形和日语活用仅覆盖表里显式列出的形式。片假名会统一为平假名。示例采用少量规范化规则和手工关联，尚未包含完整的词形分析器、模糊纠错、例句或词库扩展管理。
+
+## 体积与响应速度
+
+使用 Android 系统界面组件、系统 SQLite 和外部浏览器跳转能力。发布构建开启 R8 和资源压缩。基础词库与索引都随 APK 交付，不需要后台服务、账号或首次联网。
+
+同一次打开查词页期间，最多缓存 32 个查询的结果。超过 10 个义项的结果不进入缓存。缓存使用规范化检索词作为键，离开页面销毁时释放，不保存到磁盘。
+
+[查看架构决策、测试条件和测量结果](docs/architecture.md)
 
 ## 正式词库怎样扩充
 
@@ -58,10 +68,11 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
 
 ```sh
-./gradlew :app:assembleDebug :app:testDebugUnitTest
+./gradlew :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:testReleaseUnitTest
+python3 tools/check_apk.py
 ```
 
-APK 生成在 `app/build/outputs/apk/debug/app-debug.apk`。Windows 使用 `gradlew.bat`。调试包仅用于试用。正式发布前请更换应用 ID、使用自己的发布签名并按目标商店要求重新检查 SDK 版本。
+调试包生成在 `app/build/outputs/apk/debug/app-debug.apk`。精简后的未签名安装包位于 `app/build/outputs/apk/release/app-release-unsigned.apk`。Windows 使用 `gradlew.bat`。调试包仅用于试用。正式发布前请更换应用 ID、使用自己的发布签名并按目标商店要求重新检查 SDK 版本。
 
 修改词表时，使用 UTF-8 和制表符分隔，各行按表头填写。最后的 aliases 可省略，多个别名用竖线分隔。确保一种含义只占一行，保留已有义项的 ID。以下命令使用 Python 3.9 或更高版本，无第三方依赖。
 
@@ -71,4 +82,4 @@ python3 tools/test_dictionary.py
 python3 tools/build_guide.py
 ```
 
-新词库写入 `app/src/main/assets/dictionary.db`，需要重新打包。交互说明生成在 `build/SanYu.html`，可直接用浏览器打开。更换演示数据规模时请同步更新界面和说明中的示例数量。
+新词库和内容摘要分别写入 `app/src/main/assets/dictionary.db` 和同目录的 `dictionary.sha256`，两个文件需一起提交并重新打包。交互说明生成在 `build/SanYu.html`，可直接用浏览器打开。更换演示数据规模时请同步更新界面和说明中的示例数量。
