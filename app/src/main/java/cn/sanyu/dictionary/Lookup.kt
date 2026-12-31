@@ -23,20 +23,45 @@ fun normalize(text: String): String = buildString {
     }
 }
 
+// A reverse hit displays the original article, not an asserted equivalent in both directions.
+internal fun Sense.isReverse(key: String): Boolean {
+    val gloss = when {
+        id.startsWith("wzj:") -> zh
+        id.startsWith("wjz:") -> ja
+        else -> return false
+    }
+    if (gloss.length !in 2..10) return false
+    val head = if (id.startsWith("wzj:")) ja else zh
+    return normalize(gloss.removeSuffix("。").removeSuffix(".")) == key && normalize(head) != key
+}
+
+internal fun Sense.reverseCandidate() = copy(label = "整词反查候选 · $label")
+
+private fun Sense.usageRank(key: String): Int = when {
+    "人名音译" in label -> 3
+    key == normalize(zh) || key == normalize(ja) || key == normalize(en) -> 0
+    key == normalize(kana) -> 2
+    else -> 1
+}
+
 // Reserve space for different translation directions before displaying further senses.
 internal fun combine(key: String, results: List<Results>): Results {
     val exact = results.any { it.exact }
     val latin = key.firstOrNull() in 'a'..'z'
     val groups = results.filter { it.exact == exact }.flatMap { it.senses }
-        .groupBy { it.id.substringBefore(':', "core") }
+        .groupBy { if (it.label.startsWith("整词反查候选") || exact && it.isReverse(key)) "reverse" else it.id.substringBefore(':', "core") }
     val ordered = mutableListOf<Sense>()
-    for (source in listOf("core", "expr", "pick")) ordered.addAll(groups[source].orEmpty())
+    ordered.addAll(groups["core"].orEmpty())
+    val usage = groups["expr"].orEmpty().sortedBy { it.usageRank(key) }
+    // Keep non-name meanings ahead of transliterations when they share a spelling.
+    ordered.addAll(usage)
+    ordered.addAll(groups["pick"].orEmpty())
     val priority = if (latin) listOf("wze", "wje", "wn", "cc", "jm")
         else if (key.length == 1 && key.first() in '一'..'鿿')
             listOf("wzz", "wjj", "wjz", "wzj", "cc", "jm", "wn", "cow", "wnja")
         else listOf("wzz", "wjj", "wzj", "wjz", "cc", "jm", "wn", "cow", "wnja")
     val sources = (priority + groups.keys).distinct().mapNotNull { source ->
-        if (source in listOf("core", "expr", "pick")) return@mapNotNull null
+        if (source in listOf("core", "expr", "pick", "reverse")) return@mapNotNull null
         groups[source]?.sortedBy { s ->
             when {
                 " · 古" in s.label || " · 旧" in s.label || " · 罕" in s.label -> 3
@@ -51,5 +76,14 @@ internal fun combine(key: String, results: List<Results>): Results {
     }
     sources.forEach { ordered.add(it.first()) }
     sources.forEach { ordered.addAll(it.drop(1)) }
+    // Protect the first three senses and the original article links in both directions.
+    val reverse = groups["reverse"].orEmpty().map { if (exact) it.reverseCandidate() else it }
+    if (reverse.isNotEmpty()) {
+        val firstZh = ordered.indexOfFirst { it.id.startsWith("wzj:") }
+        val firstJa = ordered.indexOfFirst { it.id.startsWith("wjz:") }
+        val position = maxOf(3, firstZh + 1, firstJa + 1).coerceAtMost(ordered.size)
+        ordered.add(position, reverse.first())
+        ordered.addAll(reverse.drop(1))
+    }
     return Results(exact, if (exact) ordered else ordered.take(5))
 }

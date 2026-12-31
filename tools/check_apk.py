@@ -31,6 +31,8 @@ def check(path, full=False):
         size = data.compress_size + phrases.compress_size
         if full or any(name.startswith("assets/") and name not in {data.filename, phrases.filename} for name in apk.namelist()):
             manifest = json.loads(apk.read("assets/manifest.json"))
+            if not manifest["stats"]["wiktionary"].get("reverse_postings"):
+                raise ValueError("Missing bilingual reverse index")
             locked = json.loads((ROOT / "data/sources.lock.json").read_text(encoding="utf-8"))
             if manifest["sources"] != locked:
                 raise ValueError("Dictionary sources differ from the lock file")

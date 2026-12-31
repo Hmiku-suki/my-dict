@@ -1,0 +1,301 @@
+lang	query	target	match	top3_ids	top3_signal	pair_signal	direct_card
+zh	管	manage|control|tube	exact	pick:13901321-n,wjz:41522:1,wzj:132245:1	false		true
+zh	接下来	next|follow	exact	cc:48070,wn:00127948-a	true		false
+zh	多么	how|such	exact	wjz:89585:1,cc:27636,wn:00146594-r	true		true
+zh	藏	hide|store	exact	pick:02144835-v,pick:02145814-v,wjz:49958:1	true		true
+zh	恭喜	congratulations|congratulate	exact	expr:579,wjz:87883:1,cc:42143	true		true
+zh	银行	bank	exact	bank-money,wjz:47561:2,cc:112227	true		true
+zh	吓	frighten|scare	exact	wjz:118886:1,cc:23605,wn:01779165-v	true		true
+zh	呼吸	breathe|breathing	exact	expr:705,wzj:460303:1,wjz:129802:1	true		true
+zh	什么样	what|kind	exact	expr:539,cc:6056	true		true
+zh	电视	television|TV	exact	pick:06277280-n,wjz:32328:1,cc:117637	true		true
+zh	立刻	immediately|instantly	exact	expr:592,wjz:89536:1,cc:82831	true		true
+zh	黑	black	exact	pick:00392812-a,wjz:49827:1,cc:124596	true		true
+zh	权利	right|rights	exact	pick:13341756-n,wjz:33310:1,cc:60155	true		true
+zh	经过	pass|through|process	exact	wjz:89538:1,cc:86427,wn:02050132-v	true		true
+zh	失败	failure|fail	exact	expr:637,wjz:99850:1,cc:29371	true		true
+zh	动	move|act	exact	wjz:57365:1,cc:15636,wn:01831531-v	true		true
+zh	搬	move|carry	exact	wjz:45564:1,cc:48937,wn:01850315-v	true		true
+zh	因	because|cause	exact	wjz:42735:1,wzj:122525:1,cc:24133	true		true
+zh	吻	kiss	exact	wjz:48213:1,cc:20857,jm:2434660:1	true		true
+zh	生日	birthday	exact	pick:15252422-n,wzj:59439:1,wjz:13367:1	true		true
+zh	躲	hide|avoid	exact	wjz:111040:1,cc:106150,wn:02145814-v	true		true
+zh	其它	other	exact	wjz:97994:1,cc:12288,wn:02069355-a	true		true
+zh	不介意	mind	miss		false		false
+zh	造成	cause|create	exact	wzj:776354:1,wjz:122600:1,cc:108425	true		true
+zh	老公	husband	exact	expr:167,cc:88921,jm:1840440:1	true		true
+zh	一句	sentence|phrase	exact	wzj:978614:1,cc:474,jm:1161970:1	true		false
+zh	不让	let|allow	miss		false		false
+zh	一把	handful|one	exact	jm:1165640:1,wn:13767350-n	true		false
+zh	可惜	pity|unfortunately	exact	wjz:63564:1,cc:19276,jm:1577210:1	true		true
+zh	彼得	Peter	exact	expr:809,cc:40018	true		true
+zh	比如	example|such	exact	wjz:105968:1,cc:61788,cc:61789	true		true
+zh	队长	captain|leader	exact	wjz:111005:2,cc:115895,wjz:111007:2	true		true
+zh	抱	hug|hold	exact	wjz:45767:1,cc:45951,wn:01424456-v	true		true
+zh	一點	little|bit	exact	expr:465,expr:962,wzj:97430:1	true		true
+zh	未	not	exact	wjz:20396:1,cc:55818,jm:1527090:1	true		true
+zh	同	same|with	exact	wjz:31121:1,cc:20092,jm:1451730:1	true		true
+zh	狗屎	dog|shit|bullshit	exact	cc:72540	true		false
+zh	某个	certain|some	exact	expr:1001	true		true
+zh	楷体	script|typeface	exact	cc:58888	true		false
+zh	疯子	madman|crazy	exact	wjz:96848:1,cc:76271,wn:09974496-n	true		true
+zh	查	check|investigate|look	exact	wjz:91032:1,cc:57276,wn:00788564-v	true		true
+zh	关闭	close|shut	exact	expr:790,wjz:140623:1,cc:114650	true		true
+zh	天使	angel	exact	pick:09538915-n,wzj:102864:1,cc:28784	true		false
+zh	表示	show|express	exact	pick:01061481-v,wzj:407701:1,wjz:62048:1	true		true
+zh	好事	good	exact	wzj:450308:1,wjz:19907:1,cc:30172	true		true
+zh	上床	bed|sleep	exact	wjz:622722:1,cc:1689,jm:2088125:1	true		true
+zh	无聊	bored|boring|tedious	exact	wjz:87892:1,cc:70360,wn:02018649-a	true		true
+zh	干掉	kill|eliminate	exact	cc:38223,wn:00471711-v,wn:02350175-v	true		false
+zh	超级	super	exact	wjz:117945:1,cc:105066,wn:00046299-r	true		true
+zh	手上	hand	miss		false		false
+zh	尤其	especially|particularly	exact	wjz:82979:1,cc:35142	true		true
+zh	恐怖	terror|horror	exact	wzj:476029:1,wjz:54911:1,cc:41979	true		true
+zh	離開	depart|leave	exact	expr:452,wjz:64335:1,cc:116964	true		true
+zh	四	four	exact	cc:23789,jm:1579470:1,wn:13744304-n	true		false
+zh	地址	address	exact	wjz:31501:1,cc:25123,wn:06787150-n	true		true
+zh	似的	similar|like	exact	wjz:129372:1,cc:7074,cow:80001839-v	true		true
+zh	演出	perform|performance	exact	expr:233,wzj:758645:1,wjz:97720:1	false		true
+zh	丹尼	Danny	exact	expr:821,cc:3893	true		true
+zh	好处	benefit|advantage	exact	wjz:89598:1,cc:30276,wn:05142641-n	true		true
+zh	喝一杯	drink	miss		false		false
+zh	之中	among|in	exact	wjz:96025:1,cc:4152,wn:08588699-n	true		true
+zh	从不	never	exact	expr:979,wjz:125839:1,cc:40470	true		true
+zh	只不过	only|merely	exact	expr:958,cc:19131,wn:00004722-r	true		true
+zh	作	do|make	exact	cc:7439,jm:1297240:1,wn:00912960-n	false		false
+zh	邪恶	evil	exact	wjz:327248:1,cc:110083,wn:14563564-n	true		true
+zh	手下	subordinate|under	exact	wzj:816272:1,wjz:100485:1,cc:44519	true		true
+zh	茶	tea	exact	tea,wjz:29883:1,wzj:785204:1	true		true
+zh	餐厅	restaurant	exact	wjz:84300:1,cc:120561,wn:02935891-n	true		true
+zh	那樣	like|that	exact	expr:559,wjz:83305:1,cc:110047	true		true
+zh	眔	look|tears	miss		false		false
+zh	见过	seen|met	exact	expr:387	true		true
+zh	暂时	temporarily|temporary	exact	wjz:67791:1,cc:54361,wn:01755627-a	true		true
+zh	部队	army|troops|unit	exact	expr:671,wjz:103967:2,cc:110222	true		true
+zh	张	sheet|surname|spread	exact	wjz:83158:1,cc:39428,cow:76100030-x	true		true
+zh	条件	conditions|condition	exact	expr:721,wzj:1659136:1,cc:58162	true		true
+zh	演员	actor|actress	exact	pick:09765278-n,wjz:45402:1,cc:68117	true		true
+zh	係	be|is|connect	exact	wjz:40736:1,wzj:978364:1,cc:8019	true		true
+zh	想着	think|thinking	exact	wn:01977155-a	false		false
+zh	莎拉	Sarah|Sara	exact	expr:808,cc:94660	true		true
+zh	神秘	mystery|mysterious	exact	wjz:100818:1,cc:80939,jm:1364830:1	true		true
+zh	禁止	ban|prohibit|prohibition|forbid	exact	expr:701,wzj:782964:1,wjz:66516:1	true		true
+zh	边	side|edge	exact	wjz:83055:1,cc:109912,wn:02902250-n	true		true
+zh	找出	find|discover	exact	cc:45408,wn:02128066-v,wn:02154312-v	true		false
+zh	睡着	asleep|sleep	exact	cc:79017,wn:00187736-a	true		false
+zh	过程	process	exact	wjz:52186:1,cc:109095,wn:01023820-n	true		true
+zh	女生	girl|female	exact	wzj:519134:1,wjz:267556:1,cc:30031	true		true
+zh	观众	audience|spectator	exact	wjz:91276:1,cc:100481,wn:08221897-n	true		true
+zh	导演	director	exact	wjz:111690:1,cc:34472,wn:01710317-v	true		true
+zh	小伙子	young|lad	exact	wjz:102545:1,cc:34594	true		true
+zh	赌	bet|gamble	exact	expr:679,cc:104396,wn:02544348-v	true		true
+zh	惊讶	surprised|surprise|astonished	exact	expr:279,wjz:95898:1,cc:121832	true		true
+zh	无辜	innocent	exact	cc:70420,wn:13989627-n,wn:01319874-a	true		false
+zh	练习	practice|practise|exercise	exact	expr:733,wjz:95040:1,cc:87134	true		true
+zh	聚会	party|gather	exact	wjz:95933:1,cc:89738,wn:01229938-n	true		true
+zh	罪犯	criminal	exact	pick:09977660-n,wjz:127552:1,cc:87877	true		true
+zh	启动	start|startup|launch	exact	expr:717,cc:22416,wn:00348746-v	true		true
+zh	小时候	childhood|young	exact	cc:34713	true		false
+zh	估计	estimate|guess	exact	wjz:65441:1,cc:7004,wn:05803379-n	true		true
+zh	声	sound|voice	exact	wjz:25334:1,wzj:123180:1,cc:89927	true		true
+zh	欧洲	Europe	exact	cc:60492,jm:1181190:1,wn:09275473-n	true		false
+en	continue	继续|繼續	exact	wje:111194:1,wn:00781000-v,cc:1943	true		false
+en	james	詹姆斯|詹姆士	exact	wn:06446711-n,wn:11078982-n,wn:11079252-n	false		false
+en	cash	现金|現金	exact	wje:17081:1,wn:13386465-n,cc:10906	false		false
+en	eating	吃|食	exact	eat,wze:3186:1,wje:23063:1	true		true
+en	grab	抓|抢|搶	exact	wze:150225:1,wje:223270:1,wn:01439190-v	true		false
+en	colonel	上校	exact	wje:223177:1,wn:09937250-n,cc:1726	true		false
+en	computer	电脑|電腦|计算机|計算機	exact	pick:03082979-n,wje:9437:1,wn:03082979-n	true		false
+en	arrest	逮捕|拘留	exact	expr:616,wje:17252:1,wn:14010927-n	true		true
+en	knock	敲|击|擊	exact	wje:62836:1,wn:00826509-v,cc:19118	false		false
+en	fat	胖|肥|脂肪	exact	wje:13661:1,wn:04999401-n,cc:29782	true		false
+en	arms	手臂|胳膊|武器	exact	wze:110572:9,wje:8902:1,wn:03058726-n	false		false
+en	de	德|的	exact	wn:09069862-n,cc:218,jm:2854413:1	false		false
+en	blame	责|責|怪	exact	expr:788,wze:21333:1,wje:72235:1	true		true
+en	race	竞赛|競賽|种族|種族|比赛|比賽	exact	wje:49631:1,wn:07458453-n,cc:52694	true		false
+en	arrived	到|抵	exact	wje:17254:1,wje:135072:1	false		false
+en	smile	笑	exact	pick:06878071-n,wze:2615:1,wje:17603:1	true		false
+en	feelings	感觉|感覺|感情	exact	wje:97334:1,wn:07513035-n,cc:42397	false		false
+en	guilty	有罪|内疚|內疚	exact	wje:210412:1,wn:00154583-a,cc:55371	true		false
+en	destroy	破坏|破壞|毁|毀	exact	wje:17418:1,wn:01564144-v,cc:10105	true		false
+en	closed	闭|閉|关|關	exact	wje:17319:1,wn:01652782-a,cc:113918	true		false
+en	ways	方式|方法|路	exact	wze:73763:1,wje:28209:1,wn:04565039-n	false		false
+en	favorite	最爱|最愛|最喜|偏爱|偏愛	exact	wze:27373:1,wje:45114:1,wn:05790758-n	true		false
+en	form	形式|表|形状|形狀	exact	wje:24510:1,wn:00027807-n,cc:22839	false		false
+en	lock	锁|鎖	exact	wje:63129:1,wn:03682487-n,cc:49432	true		false
+en	video	录像|錄像|视频|視頻|影像	exact	wze:75247:1,wje:55861:1,wn:04534127-n	true		false
+en	reading	读|讀	exact	read,wje:4719:1,wn:05808794-n	true		true
+en	memory	记忆|記憶|回忆|回憶	exact	expr:638,pick:05935060-n,wze:45211:1	true		true
+en	ray	雷|光线|光線|射线|射線	exact	expr:835,wje:38899:1,wn:11428023-n	true		true
+en	nature	自然|本性	exact	wje:66637:1,wn:04623113-n,cc:21616	true		false
+en	van	货车|貨車|厢型车|廂型車	exact	wze:29835:1,wje:9959:1,wn:04520170-n	true		false
+en	billy	比利	exact	wn:02416880-n,wn:04491388-n	false		false
+en	majesty	陛下|威严|威嚴	exact	expr:654,wje:57774:1,wn:04729984-n	true		true
+en	local	当地|當地|本地	exact	wze:21637:1,wje:73980:1,wn:03680942-n	true		false
+en	plenty	很多|大量|充足	exact	wje:153339:1,wn:13774404-n,cc:10304	false		false
+en	beg	求|乞	exact	expr:210,wze:42556:1,wje:17331:1	true		true
+en	cook	烹|做饭|做飯|厨|廚	exact	wze:40003:1,wje:17513:1,wn:09963320-n	true		false
+en	necessary	必要|必须|必須	exact	expr:220,wze:91147:1,wje:80365:1	true		true
+en	agreed	同意|约定|約定	exact	expr:971,wze:2556077:1,wje:36289:1	true		true
+en	stars	星	exact	wze:2595:1,wje:8616:1,cc:53395	true		false
+en	leaves	离开|離開|叶|葉	exact	wze:39097:1,wje:31221:1,wn:00053097-n	true		false
+en	tells	告诉|告訴|说|說	exact	expr:373,wze:9696:1,wje:32682:1	true		true
+en	murdered	谋杀|謀殺|杀害|殺害	exact	wze:91708:1,wje:106943:1,wn:00097906-a	true		false
+en	eddie	埃迪|艾迪	miss		false		false
+en	milk	奶	exact	wze:9790:1,wje:16874:1,wn:07844042-n	true		false
+en	minister	部长|部長|大臣|牧师|牧師	exact	wze:21656:1,wn:09983572-n,cc:11794	true		false
+en	martin	马丁|馬丁	exact	wn:01595624-n,jm:1177350:1,wn:11159698-n	false		false
+en	meat	肉	exact	wze:3146:1,wje:16820:1,wn:05921123-n	true		false
+en	monster	怪物	exact	expr:689,wze:28131:1,wje:489045:1	true		true
+en	arrested	逮捕|被捕	exact	expr:616,wze:1571873:1,wje:17253:1	true		true
+en	ideas	想法|主意|观念|觀念	exact	expr:217,wje:397912:1,cc:41174	true		true
+en	example	例	exact	wze:9880:1,wje:26737:1,wn:05820620-n	true		false
+en	teeth	牙	exact	wze:3164:1,wje:16689:1,wn:02155872-n	true		false
+en	feed	喂|餵|饲|飼	exact	wze:77605:1,wje:53618:1,wn:01178565-v	true		false
+en	belong	属于|屬於	exact	wje:17279:1,wn:02301680-v,wje:17279:2	true		false
+en	credit	信用|信贷|信貸|功劳|功勞	exact	wje:28590:1,wn:00065855-n,cc:8406	true		false
+en	roger	罗杰|羅傑|收到	exact	cc:88001,jm:1553310:2,jm:2120570:1	true		false
+en	recognize	识别|識別|认出|認出|承认|承認	exact	wje:46250:1,wn:00592883-v,cc:45474	true		false
+en	guest	客	exact	pick:10150940-n,wze:41838:1,wje:129830:1	true		false
+en	cards	卡|牌	exact	wze:52797:1,wje:46605:1,wn:00488225-n	true		false
+en	soldier	士兵|军人|軍人	exact	pick:10622053-n,wje:104024:1,wn:10622053-n	true		false
+en	male	男|雄	exact	wze:52937:1,wje:42479:1,wn:09624168-n	true		false
+en	create	创|創|造	exact	pick:01753788-v,wze:9834:1,wje:17397:1	true		false
+en	realized	意识|意識|实现|實現	exact	expr:529,expr:1002,wje:23126:1	true		true
+en	opened	开|開	exact	wje:32759:1,wn:01654377-a,wje:32759:2	false		false
+en	exist	存在	exact	expr:972,wje:26765:1,wn:02603699-v	true		true
+en	lately	最近|近来|近來	exact	expr:635,wze:90654:1,wje:31885:1	true		true
+en	issue	问题|問題|发行|發行	exact	expr:498,wje:62704:1,wn:01103614-n	true		true
+en	tiny	小	exact	wze:1002546:1,wje:24680:1,wn:01392249-a	true		false
+en	bite	咬	exact	wje:17281:1,wn:00838816-n,cc:21448	false		false
+en	ancient	古	exact	wze:982395:1,wje:23452:1,wn:01644847-a	true		false
+en	fate	命运|命運|宿命	exact	wje:19662:1,wn:14473222-n,cc:21224	true		false
+en	signed	签|簽	exact	wje:33646:1,wn:02160878-a,jm:2267940:1	true		false
+en	access	访问|訪問|进入|進入|通道|使用权|使用權	exact	wze:20919:1,wje:42130:1,wn:02671062-n	true		false
+en	fingers	指	exact	wje:16695:1,jm:1328010:1,wje:16696:1	false		false
+en	al	阿尔|阿爾|铝|鋁	exact	wze:2850:1,wn:09053185-n,wn:14627820-n	true		false
+en	lake	湖	exact	wze:3289:1,wje:16918:1,wn:09328904-n	true		false
+en	sugar	糖	exact	pick:07859284-n,wze:39361:1,wje:16860:1	true		false
+en	nah	不|没|沒	miss		false		false
+en	showing	显|顯|展|表演	exact	expr:232,wze:2486:1,wje:42143:1	true		true
+en	trade	贸易|貿易|交易	exact	wze:21866:1,wje:43769:1,wn:00606370-n	true		false
+en	reality	现实|現實|实际|實際	exact	pick:13955461-n,wze:9131:1,wje:26562:1	true		false
+en	coat	外套|大衣	exact	pick:03057021-n,wje:92559:1,wn:03057021-n	true		false
+en	storm	风暴|風暴|暴风|暴風	exact	wze:13722:1,wje:17066:1,wn:11462526-n	true		false
+en	forest	森林	exact	wze:1944:1,wje:34694:1,wn:09284015-n	true		false
+en	legal	法	exact	wje:60211:1,wn:01400562-a,cc:19865	true		false
+en	loss	损失|損失|失去|输|輸	exact	expr:305,wje:58380:1,wn:13327231-n	true		true
+en	painting	画|畫|绘|繪	exact	wje:134876:1,wn:03876519-n,cc:3926	true		false
+en	runs	跑|运行|運行|经营|經營	exact	run,operate,wze:20083:1	true		true
+en	goodness	善|天哪	exact	wje:620825:1,wn:04849241-n,cc:40806	true		false
+en	winter	冬	exact	pick:15237782-n,wze:26009:1,wje:9231:1	true		false
+en	tour	旅行|旅游|旅遊|巡演	exact	wje:496694:1,wn:00310666-n,cc:21086	false		false
+en	boring	无聊|無聊|乏味	exact	wje:3576:1,wn:01345307-a,cc:63451	false		false
+en	bedroom	卧室|臥室|寝室|寢室	exact	wje:9796:1,wn:02821627-n,cc:11178	true		false
+en	shape	形	exact	wze:92533:1,wje:49933:1,wn:00027807-n	true		false
+en	reached	到达|到達|达到|達到	exact	wje:69855:1,wje:69855:2,wje:69855:3	false		false
+en	grown	长大|長大|成长|成長|种植|種植	exact	wze:2545773:1,wje:40372:1,wn:00125841-v	false		false
+en	political	政治	exact	wze:53069:1,wje:61943:1,wn:01814385-a	true		false
+en	younger	年轻|年輕|年幼|更小	exact	wje:4730:1,wn:01646941-a,jm:1468230:1	false		false
+en	hired	雇|僱|聘	exact	wje:135016:1,wn:00360041-a,cc:18664	true		false
+en	pity	可怜|可憐|遗憾|遺憾|同情	exact	wze:1592:1,wje:35540:1,wn:04829550-n	true		false
+ja	カール	卡尔|卡爾|卷|捲	exact	wzj:546024:1,jm:1036750:1,wn:05257737-n	true	true	true
+ja	倉庫	仓库|倉庫	exact	cc:8579,jm:1399120:1,wn:03443543-n	true	true	false
+ja	じゃん	不是|嘛|吧	exact	jm:1984400:1,jm:2135280:1	false	false	false
+ja	クビ	解雇|开除|開除|脖子	exact	jm:1592270:1,wn:05538625-n,jm:1592270:2	false	false	false
+ja	小屋	小屋|棚	exact	wzj:760246:1,cc:34641,jm:1347830:1	true	true	true
+ja	間違え	弄错|弄錯|错|錯	exact	jm:2017170:1,wn:00070965-n,jm:2017170:2	true	true	false
+ja	もたら	带来|帶來|造成	miss		false	false	false
+ja	作業	工作|作业|作業	exact	wzj:801342:1,wjz:53007:2,cc:7489	true	true	true
+ja	じっと	不动|不動|静静|靜靜|盯	exact	wzj:1504030:1,jm:1005870:1,wn:00229568-r	true	true	true
+ja	階段	楼梯|樓梯	exact	wzj:767248:1,wjz:57193:1,cc:115914	true	true	true
+ja	関心	关心|關心|兴趣|興趣	exact	wzj:776089:1,jm:1215870:1,wn:05670710-n	true	true	true
+ja	憶え	记|記	exact	wn:05651399-n,wn:05761918-n	true	true	false
+ja	巨大	巨大|庞大|龐大	exact	wjz:24675:1,cc:36751,jm:1232180:1	true	false	false
+ja	ラボ	实验室|實驗室	exact	wzj:589119:1,jm:1139750:1,wn:03629986-n	true	true	true
+ja	存知	知道|认识|認識	exact	jm:1581370:1,wn:00594621-v,jm:2258150:1	true	true	false
+ja	恐らく	恐怕|大概|可能	exact	wzj:1709002:1,jm:1236650:1,wn:00138611-r	true	true	true
+ja	身元	身份|身分|来历|來歷	exact	jm:1365670:1,wn:04921417-n,jm:1365670:2	false	false	false
+ja	数え	数|數	exact	jm:2660910:1	false	false	false
+ja	義務	义务|義務	exact	wzj:779472:1,wjz:59347:1,cc:88542	true	false	true
+ja	メアリー	玛丽|瑪麗	exact	expr:845	true	true	true
+ja	単純	单纯|單純|简单|簡單	exact	wzj:782883:1,jm:1417550:1,wn:04766059-n	true	true	true
+ja	注文	订|訂|点菜|點菜|要求	exact	wzj:788372:1,wjz:249529:1,jm:1426650:1	true	true	true
+ja	乗れ	乘|坐	derived	wzj:761524:1,wzj:761524:2,wzj:761524:3	true	true	true
+ja	パン	面包|麵包	exact	wzj:579022:1,jm:1103090:1,wn:07679356-n	true	true	true
+ja	いらっしゃ	再来|再來|来|來|去|在	miss		false	false	false
+ja	バイ	再见|再見|拜拜	exact	wzj:577581:1,jm:1097450:1,wn:01940736-n	false	false	true
+ja	主張	主张|主張	exact	wzj:815636:1,wjz:36739:1,cc:3985	true	true	true
+ja	ディーン	迪恩|院长|院長	exact	wzj:569695:1,jm:2482670:1,wn:10926066-n	false	false	true
+ja	オリビア	奥利维亚|奧利維亞	miss		false	false	false
+ja	リック	里克|瑞克	exact	jm:2003940:1	false	false	false
+ja	人形	人偶|娃娃|玩偶	exact	wzj:763681:1,cc:5785,jm:1367120:1	true	true	true
+ja	今後	今后|今後|以后|以後|将来|將來	exact	wzj:795805:1,cc:6135,jm:1289140:1	true	true	true
+ja	ブルー	蓝|藍	exact	wzj:581192:1,jm:1114310:1,wn:02703692-n	true	true	true
+ja	道具	工具|道具	exact	wzj:427234:1,wjz:37302:1,cc:109165	true	true	true
+ja	レストラン	餐厅|餐廳|餐馆|餐館|饭店|飯店	exact	pick:04081281-n,wzj:590876:1,jm:1145310:1	true	true	true
+ja	ケイト	凯特|凱特	exact	jm:1249770:1,wn:04599235-n,jm:1533860:1	false	false	false
+ja	ケビン	凯文|凱文	exact	jm:1041770:1,wn:02932019-n,wn:02932227-n	false	false	false
+ja	訴え	诉|訴|控告	exact	jm:1397710:1,wn:01181902-n,wn:01182654-n	true	true	false
+ja	最善	最好|最佳|尽力|盡力	exact	wzj:799700:1,jm:1294160:1,wn:00127531-n	true	true	true
+ja	エマ	艾玛|艾瑪	exact	wzj:1092252:1,jm:1577420:1	false	false	true
+ja	危機	危机|危機	exact	wzj:776552:1,wjz:63122:2,cc:17769	true	false	true
+ja	吸血	吸血	exact	cc:20797,jm:1228300:1	true	false	false
+ja	ショック	冲击|衝擊|震惊|震驚|休克	exact	wzj:557571:1,jm:1062660:1,wn:07298982-n	true	true	true
+ja	ナンバー	号码|號碼|编号|編號	exact	wzj:574892:1,jm:1090860:1,wn:06596978-n	false	false	true
+ja	年代	年代|时代|時代	exact	pick:15248564-n,wzj:517439:1,wjz:142607:1	true	true	true
+ja	ゴミ	垃圾	exact	wzj:123046:1,jm:1369900:1,wn:14856263-n	true	true	true
+ja	放送	广播|廣播|播放	exact	wzj:450436:1,wjz:53990:1,cc:50663	true	true	true
+ja	感覚	感觉|感覺|感官	exact	pick:05651971-n,wzj:769438:1,jm:1212330:1	true	true	true
+ja	対応	应对|應對|对应|對應|处理|處理	exact	wzj:779141:1,jm:1409840:1,wn:02657219-v	true	true	true
+ja	演奏	演奏	exact	wzj:758652:1,wjz:31743:1,cc:68121	true	false	true
+ja	航空	航空|飞行|飛行	exact	cc:93092,jm:1281270:1,wn:00301192-n	true	false	false
+ja	真剣	认真|認真|严肃|嚴肅|真刀	exact	expr:260,wzj:763170:1,jm:1363650:1	true	true	true
+ja	国民	国民|國民|公民	exact	wzj:1065477:1,wjz:36622:1,cc:24459	true	true	true
+ja	ハロー	你好|喂|哈啰|哈囉	exact	wzj:578965:1,jm:1096350:1,wn:03496612-n	false	false	true
+ja	ルーク	卢克|盧克	exact	wzj:1342491:1,jm:2184350:1,wn:02980625-n	false	false	true
+ja	屋根	屋顶|屋頂	exact	wzj:759447:1,jm:1182700:1,wn:03546235-n	true	true	true
+ja	うんざり	厌烦|厭煩|厌倦|厭倦|受够|受夠	exact	wzj:543991:1,jm:1001110:1,wn:00076114-v	false	false	true
+ja	スペイン	西班牙	exact	jm:1766800:1,wn:09023321-n,wjz:54108:1	true	true	false
+ja	哀れ	可怜|可憐|悲哀	exact	wzj:754348:1,jm:1150110:1,wn:02347086-a	true	true	true
+ja	リスク	风险|風險	exact	wzj:1923680:1,jm:1141440:1,wn:00802238-n	true	true	true
+ja	パソコン	电脑|電腦|计算机|計算機	exact	jm:1101570:1,wn:03918480-n,jm:2223560:1	false	false	false
+ja	アーロン	亚伦|亞倫|艾伦|艾倫	exact	wn:10806841-n,wn:10807016-n	true	true	false
+ja	故郷	故乡|故鄉|家乡|家鄉	exact	wzj:788525:1,jm:1592250:1,jm:1592250:2	true	true	true
+ja	寝室	卧室|臥室|寝室|寢室	exact	wzj:1069441:1,cc:33492,jm:1360140:1	true	true	true
+ja	何事	什么事|什麼事	exact	wzj:457580:1,wjz:247382:1,jm:1188740:1	true	true	true
+ja	かわいそう	可怜|可憐	exact	wzj:1121513:1,jm:1590740:1,wn:00905181-a	true	true	true
+ja	ケンカ	吵架|打架|争吵|爭吵	exact	wzj:470297:1,jm:1257040:1,wn:01170962-n	true	true	true
+ja	そちら	那边|那邊|你	exact	wzj:564351:1,jm:1006780:1,wnja:77000071-n	true	true	true
+ja	海岸	海岸	exact	wzj:446607:1,cc:65573,jm:1201280:1	true	false	true
+ja	いやいや	不愿|不願|勉强|勉強	exact	jm:1000620:1,wn:01774136-v,wnja:80001931-x	false	false	false
+ja	ノア	诺亚|諾亞	exact	jm:1093690:1,wn:08129883-n,jm:5741774:1	false	false	false
+ja	当局	当局|當局	exact	wzj:426309:1,wjz:60083:1,cc:75777	true	true	true
+ja	ビーチ	海滩|海灘|沙滩|沙灘	exact	pick:09217230-n,wzj:579292:1,jm:1104370:1	true	true	true
+ja	邪悪	邪恶|邪惡	exact	wzj:814874:1,jm:1323430:1,wn:07550666-n	true	true	true
+ja	相当	相当|相當|适当|適當	exact	expr:572,wzj:109199:1,wjz:62125:1	true	true	true
+ja	アレ	那个|那個	exact	wzj:98618:1,jm:1000580:1,wn:13513747-n	true	true	true
+ja	悲劇	悲剧|悲劇	exact	wzj:828358:1,cc:42312,jm:1483280:1	true	true	true
+ja	イン	里面|裏面|内|內|旅馆|旅館	exact	wzj:122525:1,jm:1022130:1,wn:00007846-n	false	false	true
+ja	医学	医学|醫學	exact	cc:111016,jm:1159810:1,wn:00612160-n	true	true	false
+ja	ランド	土地|陆地|陸地	exact	wzj:589256:1,jm:1140190:1,wn:09334396-n	true	true	true
+ja	苦痛	痛苦|疼痛	exact	expr:975,wzj:476750:1,cc:94035	true	true	true
+ja	紳士	绅士|紳士	exact	pick:10127273-n,wzj:763303:1,wjz:118658:1	true	true	true
+ja	馬鹿げ	愚蠢|荒唐|可笑	derived	jm:2009470:1	false	false	false
+ja	金融	金融	exact	wzj:783952:1,cc:111783,jm:1243290:1	true	true	true
+ja	意志	意志|意愿|意願	exact	cc:42813,jm:1156560:1,wn:04862005-n	true	true	false
+ja	援助	援助|帮助|幫助	exact	expr:687,wzj:758599:1,wjz:123702:1	true	true	true
+ja	支え	支持|支撑|支撐	exact	wzj:807625:1,jm:1310080:1,wn:01212519-n	true	true	true
+ja	ハッキング	黑客|駭客|入侵	exact	wzj:578100:1,jm:1095930:1,wn:00526441-v	false	false	true
+ja	ルーシー	露西	exact	wn:02476736-n	true	true	false
+ja	物事	事物|事情	exact	wzj:831049:1,cc:72054,jm:1502550:1	true	true	true
+ja	公式	公式|正式|官方	exact	wzj:434199:1,wjz:50206:1,cc:11910	true	true	true
+ja	ガソリン	汽油	exact	pick:14686913-n,wzj:547062:1,jm:1040250:1	true	true	true
+ja	コース	课程|課程|路线|路線|跑道	exact	wzj:552190:1,jm:1048830:1,wn:00884466-n	true	true	true
+ja	夫婦	夫妇|夫婦|夫妻	exact	wzj:830109:1,cc:29290,jm:1583640:1	true	true	true
+ja	選手	选手|選手|运动员|運動員	exact	wzj:773969:1,cc:109655,jm:1392250:1	true	true	true
+ja	撤退	撤退|撤出	exact	wjz:114131:1,cc:49462,jm:1437740:1	true	false	false
+ja	申し出	提议|提議|申请|申請|提出	exact	wzj:1507450:1,jm:1362920:1	true	true	true
+ja	生き延び	幸存|倖存|活下	derived	jm:1378530:1	false	false	false
+ja	マネ	模仿	exact	wzj:585637:1,jm:1363740:1,wn:00549472-n	true	true	true
+ja	使命	使命|任务|任務	exact	cc:7643,jm:1306160:1,jm:1306160:2	true	false	false

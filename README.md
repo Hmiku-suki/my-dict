@@ -1,15 +1,20 @@
-# 三语词典 · Android v0.5
+# 三语词典 · Android v0.6
 
 打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。查词结果按来源和含义分卡，已有读音以文字显示。缺少可靠对译时仅展示来源提供的语言。
 
-**真实词库版**含四个外部词包，合计 893,321 条记录，另有 50 个基础义项和 200 张自编专题卡。新增 177,856 条中日直接释义，500 张三语优选卡复用已有词网概念。不同来源有重叠，候选词和释义仍需人工复核。已签名测试 APK 约 47.93 MB。
+[下载 Android v0.6.0 测试版](https://github.com/Hmiku-suki/my-dict/releases/tag/v0.6.0) · [本次改动与评测](docs/v0.6.md) · [来源与许可](docs/lexicons.md)
 
-**从 Git 克隆的工程**默认可运行自编词库。完整构建需先导入对应版本的词库 ZIP 或从源文件重建。不要把旧版词包直接用于新版。详见[中日对译与审校报告](docs/quality.md)、[v0.4 数据源及许可记录](docs/lexicons.md)和[新来源清单](data/sources.lock.json)。
+**真实词库版**随安装包提供四个外部词包，共 893,322 条记录，包括 177,856 条中日直接释义。另有 50 个自编基础义项与 1,180 张专题卡。记录可能覆盖同一个词的不同意思或不同来源。自编内容及反查候选仍需人工审校。
+
+**从 Git 克隆的工程**默认运行自编词库。完整构建需先导入 v0.6 词库 ZIP 或从源文件重建。旧版词包缺少整词反查索引。上游快照与许可见[数据锁](data/sources.lock.json)，上版的评测记录见 [v0.5 报告](docs/quality.md)。
 
 ## 先试几次查询
 
 | 输入 | 预期结果 | 验证什么 |
 | --- | --- | --- |
+| 辛苦了、お疲れ様でした、check please | 工作问候和餐厅结账 | 日常表达 |
+| charge、free、pick up | 分别查看不同语境下的前三条意思 | 多义词和短语动词 |
+| バー、リース | 酒吧和横杆，租赁和花环 | 同形外来语 |
 | 猫の手も借りたい、井底之蛙 | 查看使用场景和对译 | 日语惯用语、中文成语 |
 | break the ice、a piece of cake | 打破僵局、小菜一碟 | 英语习语 |
 | 勉強、手紙 | 区分汉字相同的不同含义 | 语境辨义 |
@@ -102,10 +107,10 @@ kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon}.
 java -Xmx128m -jar build/evaluate.jar
 ```
 
-对比旧版本时，将 v0.4 的 wordnet.syd、cedict.syd、jmdict.syd 放到 build/v04/，再执行以下命令。输出审校包为 build/review.zip。
+v0.5 的对照结果及 93 项历史回退保存在 data/eval。第二组查询与主回归集无重合，首轮结果和补词后结果单列统计。审校包输出到 `build/review.zip`，构建时核对历史回退的预期义项编号和原始提示词。
 
 ```sh
-java -Xmx128m -jar build/evaluate.jar --v04
+java -Xmx128m -jar build/evaluate.jar --extra
 python3 tools/verify_concepts.py
 python3 tools/review_kit.py
 ```

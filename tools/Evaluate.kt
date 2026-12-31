@@ -13,20 +13,18 @@ private fun containsTarget(senses: List<Sense>, language: String, anchors: List<
     }
 
 fun main(args: Array<String>) {
-    val baseline = "--v04" in args
-    val version = if (baseline) "v04" else "v05"
-    val dir = File(if (baseline) "build/v04" else "build/lexicon/assets")
-    val files = listOf(File("app/src/main/assets/dictionary.syd")) +
-        (if (baseline) emptyList() else listOf(File("app/src/main/assets/phrases.syd"))) +
-        listOf("wordnet", "cedict", "jmdict").map { File(dir, "$it.syd") } +
-        (if (baseline) emptyList() else listOf(File(dir, "wiktionary.syd")))
+    val dir = File("build/lexicon/assets")
+    val files = listOf("dictionary", "phrases").map { File("app/src/main/assets/$it.syd") } +
+        listOf("wordnet", "cedict", "jmdict", "wiktionary").map { File(dir, "$it.syd") }
+    val extra = "--extra" in args
+    val version = if (extra) "extra" else "v06"
     val readers = files.map { PackedLexicon(it.inputStream().channel, 0, it.length(), 1024 * 1024 / files.size) }
     val japaneseTargets = File("data/eval/zh-ja.tsv").readLines().associate {
         it.substringBefore('\t') to it.substringAfter('\t')
     }
     check(japaneseTargets.size == 100)
     try {
-        if (!baseline) {
+        if (!extra) {
             var probes = 0
             var top3 = 0
             for (line in File("data/phrases.tsv").readLines().drop(1)) {
@@ -47,18 +45,20 @@ fun main(args: Array<String>) {
             var target = 0
             var forms = 0
             var bilingual = 0
+            var directCards = 0
             var wiki = 0
             var checked = 0
             var matched = 0
-            val queries = File("data/eval/$lang.tsv").readLines()
-            check(queries.size == 1000 && queries.map { normalize(it.substringBefore('\t')) }.distinct().size == 1000)
+            val queries = File(if (extra) "data/eval/extra-$lang.tsv" else "data/eval/$lang.tsv").readLines()
+            val size = if (extra) 100 else 1000
+            check(queries.size == size && queries.map { normalize(it.substringBefore('\t')) }.distinct().size == size)
             val output = File("build/$version-$lang-review.tsv")
-            output.printWriter().use { out ->
-                out.println("query\ttarget\tmatch\ttop3_signal\ttop3_ids\treviewer1\treviewer2\tdecision\twiki_direction\tpair_signal")
+            output.printWriter(Charsets.UTF_8).use { out ->
+                out.println("query\ttarget\tmatch\ttop3_signal\ttop3_ids\treviewer1\treviewer2\tdecision\twiki_direction\tpair_signal\tdirect_card\treverse_ids")
                 for (line in queries) {
                     val (term, anchors) = line.split('\t')
                     val key = normalize(term)
-                    val hit = if (baseline) v04(key, readers.map { it.find(key) }) else search(key, readers)
+                    val hit = search(key, readers)
                     val derived = hit.baseForms.isNotEmpty()
                     val eligible = hit.exact || derived
                     if (eligible) found++
@@ -68,9 +68,17 @@ fun main(args: Array<String>) {
                     // Only score entries carrying both languages. A Japanese headword matching
                     // a Chinese query is not itself a Japanese translation, and vice versa.
                     val prefix = when (lang) { "zh" -> "wjz:"; "ja" -> "wzj:"; else -> null }
-                    val direct = prefix != null && top.any { it.id.startsWith(prefix) }
+                    val direct = prefix != null && top.any { it.id.startsWith(prefix) && !it.isReverse(key) }
+                    val directCard = direct || top.any { (it.id.startsWith("expr:") || ':' !in it.id) &&
+                        it.zh.isNotEmpty() && it.ja.isNotEmpty() }
+                    if (directCard) directCards++
+                    val reverse = top.filter { it.isReverse(key) }.joinToString(",") { it.id }
                     if (direct) wiki++
-                    val alternate = if (lang == "ja") anchors else if (lang == "zh") japaneseTargets[term] else null
+                    val alternate = when {
+                        lang == "ja" -> anchors
+                        lang == "zh" && !extra -> japaneseTargets[term]
+                        else -> null
+                    }
                     val pair = alternate?.let { cues ->
                         checked++
                         val match = top.any { s ->
@@ -86,28 +94,12 @@ fun main(args: Array<String>) {
                     if (signal) target++
                     val kind = if (derived) "derived" else if (hit.exact) "exact" else "miss"
                     val ids = top.joinToString(",") { it.id }
-                    out.println("$term\t$anchors\t$kind\t$signal\t$ids\t\t\tpending\t$direct\t${pair ?: ""}")
+                    out.println("$term\t$anchors\t$kind\t$signal\t$ids\t\t\tpending\t$direct\t${pair ?: ""}\t$directCard\t$reverse")
                 }
             }
-            println("$lang found=$found derived=$forms top3_signal=$target zh_ja_top3=$bilingual / 1000 wiki=$wiki pair=$matched/$checked")
+            println("$lang found=$found derived=$forms top3_signal=$target zh_ja_top3=$bilingual / $size wiki=$wiki direct_cards=$directCards pair=$matched/$checked")
         }
     } finally {
         readers.forEach { it.close() }
     }
-}
-
-// v0.4 ranking frozen at 04b7d76. Use with the original packs only.
-private fun v04(key: String, results: List<Results>): Results {
-    val exact = results.any { it.exact }
-    val latin = key.firstOrNull() in 'a'..'z'
-    val ordered = results.filter { it.exact == exact }.flatMap { it.senses }.sortedBy {
-        when {
-            ':' !in it.id -> 0
-            it.id.startsWith("cc:") || it.id.startsWith("jm:") -> if (latin) 2 else 1
-            it.zh.isNotEmpty() && it.ja.isNotEmpty() -> 1
-            it.zh.isNotEmpty() || it.ja.isNotEmpty() -> 2
-            else -> 3
-        }
-    }
-    return Results(exact, if (exact) ordered else ordered.take(5))
 }
