@@ -12,8 +12,8 @@ class LocalDictionary(private val context: Context) : Closeable {
     fun prepare() {
         if (packs.isNotEmpty()) return
         val files = if (BuildConfig.FULL_LEXICON) {
-            listOf("dictionary.syd", "wordnet.syd", "cedict.syd", "jmdict.syd")
-        } else listOf("dictionary.syd")
+            listOf("dictionary.syd", "phrases.syd", "wordnet.syd", "cedict.syd", "jmdict.syd", "wiktionary.syd")
+        } else listOf("dictionary.syd", "phrases.syd")
         try {
             for (file in files) packs.add(DictionaryAsset.open(context, file, 1024 * 1024 / files.size))
         } catch (failure: Throwable) {
@@ -27,7 +27,7 @@ class LocalDictionary(private val context: Context) : Closeable {
         if (key.isEmpty()) return Results(false, emptyList())
         recent.get(key)?.let { return it }
         prepare()
-        val result = combine(key, packs.map { it.find(key) })
+        val result = search(key, packs)
         if (result.senses.size <= 10) recent.put(key, result)
         return result
     }

@@ -54,5 +54,19 @@
     "license": "JMdict documentation",
     "url": "https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html",
     "sha256": "873d4730db9b07f5f2554628f30969147e5054ad1f3bc1d528418d1b4961b791"
+  },
+  "zhwiktionary.gz": {
+    "name": "zh.wiktionary.org contributors / Kaikki.org Wiktextract",
+    "version": "2026-12-01 / 2026-12-18",
+    "license": "CC BY-SA 4.0",
+    "url": "https://kaikki.org/zhwiktionary/raw-wiktextract-data.jsonl.gz",
+    "sha256": "037edd53828056d99459b1a0c627acf7136607ca04bf48e1655fa2477e777b93"
+  },
+  "jawiktionary.gz": {
+    "name": "ja.wiktionary.org contributors / Kaikki.org Wiktextract",
+    "version": "2026-12-01 / 2026-12-19",
+    "license": "CC BY-SA 4.0",
+    "url": "https://kaikki.org/jawiktionary/raw-wiktextract-data.jsonl.gz",
+    "sha256": "d3931547868727cb7ab19e4c31043b91282a0147b983747fec87430efb018619"
   }
 }

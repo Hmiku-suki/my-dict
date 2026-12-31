@@ -1,11 +1,14 @@
 """Stream dictionary releases into SYD records, preserving each source's sense boundaries."""
 from collections import defaultdict
+import csv
 import gzip
+import hashlib
+import unicodedata
 import re
 import tarfile
 import xml.etree.ElementTree as ET
 
-from build_dictionary import normalize
+from build_dictionary import ROOT, normalize
 
 
 def unique(values):
@@ -21,7 +24,24 @@ def english_keys(glosses):
                 yield text[3:]
 
 
+def mark_tone(match):
+    syllable = match[1].replace("u:", "ü").replace("U:", "Ü").lower()
+    if match[2] == "5":
+        return syllable
+    index = next((syllable.index(v) for v in ("a", "e", "ou") if v in syllable), None)
+    if index is None:
+        index = max((syllable.rfind(v) for v in "iouümn" if v in syllable), default=-1)
+        vowels = [i for i, c in enumerate(syllable) if c in "iouü"]
+        if vowels:
+            index = vowels[-1]
+    if index < 0:
+        return match[0]
+    mark = "\u0304\u0301\u030c\u0300"[int(match[2]) - 1]
+    return unicodedata.normalize("NFC", syllable[:index+1] + mark + syllable[index+1:])
+
+
 def pinyin_keys(pinyin):
+    yield re.sub(r"([a-zA-Z:üÜ]+)([1-5])", mark_tone, pinyin)
     untoned = re.sub("[1-5]", "", pinyin)
     for form in (pinyin, untoned):
         yield form
@@ -163,7 +183,27 @@ def can_join(chinese, japanese):
     return not ids or (len(set(ids)) == 1 and re.fullmatch(r"i\d+", ids[0] or "") is not None)
 
 
+def selections():
+    with (ROOT / "data/concepts.tsv").open(encoding="utf-8") as file:
+        chosen = {row["synset"]: row for row in csv.DictReader(file, delimiter="\t")}
+    if len(chosen) != 500:
+        raise ValueError("Unexpected concept selection size")
+    return chosen
+
+
+def selected_record(record, choice):
+    wid, label, chinese, _, english, definition, japanese, _ = record
+    zh, ja = chinese.split("、")[int(choice["zh"])], japanese.split("、")[int(choice["ja"])]
+    en = english.split(", ")[0]
+    digest = hashlib.sha256("\t".join((zh, ja, en, definition)).encode()).hexdigest()
+    if digest[:24] != choice["fingerprint"]:
+        raise ValueError(f"Changed source for {wid}, review required")
+    label = label.replace("同概念候选", "三语优选")
+    return ("pick:" + wid[3:], label, zh, "", en, definition, ja, ""), [zh, ja, en]
+
+
 def wordnet(source, stats, heads):
+    selected = selections()
     zh = lexical_network(source, "cow", "1.1")
     ja = lexical_network(source, "wnja", "2.1")
     pos = {"n": "名词", "v": "动词", "a": "形容词", "r": "副词", "s": "形容词", "x": "其他"}
@@ -197,7 +237,13 @@ def wordnet(source, stats, heads):
             chinese = japanese = None
         if chinese and japanese:
             stats["trilingual_synsets"] += 1
-        yield row(key, "wn:" + key, en, definition, en + forms, chinese, japanese)
+        result = row(key, "wn:" + key, en, definition, en + forms, chinese, japanese)
+        if key in selected:
+            yield selected_record(result[0], selected.pop(key))
+            stats["selected_concepts"] += 1
+        yield result
+    if selected:
+        raise ValueError(f"Missing selected synsets: {list(selected)[:5]}")
 
     for code, remaining in (("cow", zh), ("wnja", ja)):
         for key, data in remaining.items():

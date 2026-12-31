@@ -4,6 +4,7 @@ import sqlite3
 
 from build_dictionary import entries, keys, normalize
 from build_lexicons import OUTPUT
+from build_phrases import expressions
 
 SAMPLES = {
     "cedict": ("zh", "zh", "／"),
@@ -38,6 +39,8 @@ def main():
                     break
             if len(seen) != 1000:
                 raise ValueError(f"Insufficient sample in {name}")
+        hand.extend((record[0], terms) for record, terms in expressions())
+        connections["wiktionary"] = sqlite3.connect((OUTPUT / "wiktionary.db").as_uri() + "?mode=ro", uri=True)
         rng.shuffle(queries)
         with (OUTPUT / "queries.tsv").open("w", encoding="utf-8") as file:
             for language, word in queries:

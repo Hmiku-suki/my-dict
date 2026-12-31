@@ -11,7 +11,7 @@ import android.widget.TextView
 internal fun Activity.showSources() {
     val dialog = AlertDialog.Builder(this).setTitle(R.string.sources)
     if (!BuildConfig.FULL_LEXICON) {
-        dialog.setMessage("开发示例版 · 50 个自编三语义项。未载入第三方数据。")
+        dialog.setMessage("开发示例版 · 内置基础义项和自编专题词卡。未载入第三方数据。")
             .setPositiveButton("关闭", null).show()
         return
     }

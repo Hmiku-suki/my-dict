@@ -1,4 +1,4 @@
-"""Build and verify the three independent third-party packs. Network is opt-in."""
+"""Build and verify the four independent third-party packs. Network is opt-in."""
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
@@ -16,6 +16,8 @@ from build_dictionary import ROOT, create_tables, digest
 from import_lexicons import cedict, jmdict, member, wordnet, indexed
 from pack import pack
 from verify_pack import verify
+from wiki_lexicon import wiktionary
+from verify_concepts import report
 
 LOCK = ROOT / "data/sources.lock.json"
 SOURCE = ROOT / "build/sources"
@@ -24,6 +26,7 @@ ASSETS = OUTPUT / "assets"
 PACKS = {
     "cedict": (cedict, ["cedict.gz"]),
     "jmdict": (jmdict, ["JMdict_e.gz"]),
+    "wiktionary": (wiktionary, ["zhwiktionary.gz", "jawiktionary.gz"]),
     "wordnet": (wordnet, ["pwn.tar.gz", "cow.tar.xz", "wnja.tar.xz"]),
 }
 
@@ -40,7 +43,7 @@ def fetch(folder, sources, review):
             continue
         temp = folder / (name + ".part")
         request = urllib.request.Request(info["url"], headers={
-            "User-Agent": "SanYuDictionary/0.4 (+https://github.com/Hmiku-suki/my-dict)"})
+            "User-Agent": "SanYuDictionary/0.5 (+https://github.com/Hmiku-suki/my-dict)"})
         with urllib.request.urlopen(request, timeout=120) as stream, temp.open("wb") as file:
             shutil.copyfileobj(stream, file)
         actual = digest(temp)
@@ -55,6 +58,10 @@ def fetch(folder, sources, review):
         with gzip.open(folder / "JMdict_e.gz", "rt", encoding="utf-8") as file:
             date = next(line for line in file if line.startswith("<!-- JMdict created: "))
             sources["JMdict_e.gz"]["version"] = date.split()[3]
+        for language in ("zh", "ja"):
+            name = language + "wiktionary.gz"
+            if sources[name]["sha256"] != json.loads(LOCK.read_text(encoding="utf-8"))[name]["sha256"]:
+                sources[name]["version"] = "REVIEW dump and extraction dates on Kaikki rawdata.html"
         save_json(folder / LOCK.name, sources)
 
 
@@ -77,6 +84,8 @@ def build_one(folder, sources, name, assets, heads):
         with db:
             db.executemany("INSERT INTO metadata VALUES(?,?)",
                            [(file, json.dumps(sources[file], sort_keys=True)) for file in files])
+            if name == "wordnet":
+                db.execute("INSERT INTO metadata VALUES(?,?)", ("concepts", digest(ROOT / "data/concepts.tsv")))
             for record, terms in parser(folder, stats, heads):
                 keys = indexed(terms)
                 if not keys or any("\0" in field for field in record):
@@ -120,7 +129,18 @@ This application uses the Japanese and English components of the JMdict dictiona
 {sources['jmproject.html']['url']}
 {sources['edrdg.html']['url']}
 
-以上两份改编数据均可按 CC BY-SA 4.0 复制、修改和再分发。请保留原署名、许可、改动说明和免责声明，后续改编沿用相同或兼容许可。未加密的词包、许可证和来源清单可从 APK 的 assets 目录解包取得。
+维基词典 · wiktionary.syd
+中文维基词典贡献者 {sources['zhwiktionary.gz']['version']}
+日文维基词典贡献者 {sources['jawiktionary.gz']['version']}
+https://zh.wiktionary.org/wiki/
+https://ja.wiktionary.org/wiki/
+每张维基词典词卡可打开对应原词条及其编辑历史。按上面的地址加上原词头也可访问。释义按源页面语言显示，保留部分词性、用法标记和异体写法，去掉例句、音频、图片、重复及缺少释义的条目，编制离线索引并压缩。原贡献者保留版权，改编词包按 CC BY-SA 4.0 提供，不作担保。
+数据由 Kaikki.org 提供，来自原始 Wiktextract 导出。Tatu Ylonen (2022), Wiktextract: Wiktionary as Machine-Readable Structured Data.
+https://kaikki.org/zhwiktionary/rawdata.html
+https://kaikki.org/jawiktionary/rawdata.html
+https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+
+以上三份改编数据均可按 CC BY-SA 4.0 复制、修改和再分发。请保留原署名、许可、改动说明和免责声明，后续改编沿用相同或兼容许可。未加密的词包、许可证和来源清单可从 APK 的 assets 目录解包取得。
 https://creativecommons.org/licenses/by-sa/4.0/
 
 WordNet · wordnet.syd
@@ -130,7 +150,7 @@ Chinese Open Wordnet 1.1 · Shan Wang and Francis Bond (2013), Building the Chin
 https://bond-lab.github.io/cow/
 Japanese WordNet 2.1 · Hitoshi Isahara, Francis Bond, Kiyotaka Uchimoto, Masao Utiyama and Kyoko Kanzaki (2008), Development of Japanese WordNet.
 https://bond-lab.github.io/wnja/
-选取词头、部分读法、英语不规则词形和释义，按概念编号与词性核对，编制索引、压缩。本包保留三份原许可和免责声明。各来源均未为本应用背书。
+优选卡是从同一概念中选取的三语词头，经过机器交叉检查，尚未经过双人审校。选取词头、部分读法、英语不规则词形和释义，按概念编号与词性核对，编制索引、压缩。本包保留三份原许可和免责声明。各来源均未为本应用背书。
 
 CC-CEDICT 原始文件头
 {''.join(header(folder))}""", encoding="utf-8")
@@ -138,7 +158,7 @@ CC-CEDICT 原始文件头
 
 def build(folder, sources):
     for name, info in sources.items():
-        if digest(folder / name) != info["sha256"]:
+        if info.get("version", "").startswith("REVIEW") or digest(folder / name) != info["sha256"]:
             raise ValueError(f"Unreviewed source: {name}")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=OUTPUT) as temp:
@@ -146,6 +166,7 @@ def build(folder, sources):
         notices(folder, sources, assets)
         heads = defaultdict(set)
         stats = {name: build_one(folder, sources, name, assets, heads) for name in PACKS}
+        stats["wordnet"]["dual_evidence"] = report(OUTPUT)
         expected = next(int(line.split("=")[1]) for line in header(folder) if line.startswith("#! entries="))
         if expected != stats["cedict"]["entries"]:
             raise ValueError("CC-CEDICT count differs from header")
