@@ -21,7 +21,7 @@ import java.time.Duration
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class DictionaryTest {
-    @Test fun worksFromBundledDatabase() {
+    @Test fun worksFromBundledPack() {
         LocalDictionary(RuntimeEnvironment.getApplication()).use { dictionary ->
             fun ids(term: String) = dictionary.find(term).senses.map { it.id }
             assertEquals(listOf("bank-money", "bank-river"), ids(" ＢＡＮＫ "))
@@ -52,18 +52,17 @@ class DictionaryTest {
         }
     }
 
-    @Test fun dictionaryIsReusedAndLegacyCopyIsRetired() {
+    @Test fun directAccessRetiresOnlyOldGeneratedCopies() {
         val context = RuntimeEnvironment.getApplication()
         val directory = File(context.noBackupFilesDir, "lexicon").apply { mkdirs() }
-        val legacy = File(directory, "dictionary-123.db").apply { writeText("legacy") }
-        val digest = context.assets.open("dictionary.sha256").bufferedReader().use { it.readText().trim() }
-        val installed = File(directory, "dictionary-$digest.db")
+        val legacy = File(directory, "dictionary-1720123456789.db").apply { writeText("legacy") }
+        val v02 = File(directory, "dictionary-" + "a".repeat(64) + ".db").apply { writeText("v0.2") }
+        val user = File(directory, "dictionary-custom.db").apply { writeText("custom") }
         LocalDictionary(context).use { assertTrue(it.find("bank").exact) }
-        assertTrue(installed.isFile)
         assertFalse(legacy.exists())
-        assertTrue(installed.setLastModified(1000000000000L))
+        assertFalse(v02.exists())
         LocalDictionary(context).use { assertTrue(it.find("食べる").exact) }
-        assertEquals(1000000000000L, installed.lastModified())
+        assertEquals(listOf(user), directory.listFiles()!!.toList())
     }
 
     private fun texts(view: View): List<TextView> = when (view) {

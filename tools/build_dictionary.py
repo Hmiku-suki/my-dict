@@ -1,14 +1,17 @@
-"""Build the Android SQLite asset from the reviewed, sense-aligned TSV."""
+"""Build the seekable Android word pack from the reviewed, sense-aligned TSV."""
 import csv
 import hashlib
 from pathlib import Path
 import sqlite3
 import unicodedata
+from tempfile import TemporaryDirectory
+
+from pack import pack
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app/src/main/assets"
 SOURCE = ROOT / "data/senses.tsv"
-DB = ASSETS / "dictionary.db"
+PACK = ASSETS / "dictionary.syd"
 FIELDS = "id label zh pinyin en ipa ja kana".split()
 
 
@@ -45,7 +48,7 @@ def digest(path):
     return sha.hexdigest()
 
 
-def build(destination=DB):
+def stage(destination):
     tmp = destination.with_suffix(".new")
     tmp.unlink(missing_ok=True)
     db = sqlite3.connect(tmp)
@@ -82,7 +85,13 @@ def build(destination=DB):
     finally:
         db.close()
     tmp.replace(destination)
-    destination.with_suffix('.sha256').write_text(digest(destination) + '\n', encoding='ascii')
+
+
+def build(destination=PACK):
+    with TemporaryDirectory(dir=ROOT) as folder:
+        db = Path(folder) / "staging.db"
+        stage(db)
+        pack(db, destination)
 
 
 if __name__ == "__main__":
