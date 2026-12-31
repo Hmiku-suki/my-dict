@@ -65,13 +65,15 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for key in ("reference", "first", "second"):
         cli.add_argument(key, type=Path)
+    cli.add_argument("--extra", action="store_true", help="Include the separate 100 queries per language")
     args = cli.parse_args()
     locations = [args.reference, args.first, args.second]
     if len({p.resolve() for p in locations}) != 3:
         cli.error("Use the original template and two separate review folders")
-    for name in FILES:
+    extra = ("extra-zh", "extra-en", "extra-ja") if args.extra else ()
+    for name in FILES + extra:
         data = [read(folder / (name + ".tsv"), name == "concepts") for folder in locations]
-        expected = 500 if name == "concepts" else 1000
+        expected = 500 if name == "concepts" else (100 if name in extra else 1000)
         if len(data[0]) != expected:
             raise ValueError(f"Expected {expected} rows for {name}")
         result = compare(*data)

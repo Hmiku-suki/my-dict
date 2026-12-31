@@ -1,5 +1,5 @@
 """Use only the two original Wiktextract editions. Never join through an English gloss."""
-from collections import defaultdict
+from build_dictionary import normalize
 import gzip
 import json
 import re
@@ -76,6 +76,7 @@ def wiki_rows(edition, line, item):
             continue
         gloss = " / ".join(dict.fromkeys(sense.get("glosses", []))).strip()
         gloss = re.sub(r"^" + re.escape(word) + r"【[ぁ-ヿー]+】\s*", "", gloss)
+        gloss = re.split(r"(?:例句|例文)[:：]", gloss, maxsplit=1)[0].strip()
         gloss = " ".join(gloss.split())
         if not gloss or gloss in visited or len(gloss) > 220 or BAD.search(gloss):
             continue
@@ -101,10 +102,35 @@ def wiki_rows(edition, line, item):
                fields["en"], "", fields["ja"], note if edition == "ja" else ""), terms
 
 
+def reverse_key(record, terms, dictionary_heads):
+    """Index a single complete gloss only if independently attested as a word."""
+    wid, label, zh, _, _, _, ja, _ = record
+    if not wid.startswith(("wjz:", "wzj:")):
+        return
+    if any(mark in label for mark in (" · 古", " · 旧", " · 罕", " · 方言")):
+        return
+    language, text = ("zh", zh) if wid.startswith("wzj:") else ("ja", ja)
+    word = text.removesuffix("。").removesuffix(".")
+    if not re.fullmatch("[一-鿿ぁ-ヺー]{2,8}", word) or word not in dictionary_heads[language]:
+        return
+    if normalize(word) not in {normalize(term) for term in terms}:
+        return word
+
+
 def wiktionary(folder, stats, heads):
+    # CC-CEDICT and JMdict were imported first. Do not validate a gloss against itself.
+    dictionary_heads = {lang: frozenset(heads[lang]) for lang in ("zh", "ja")}
+    reverse = {"zh": set(), "ja": set()}
     for edition in ("zh", "ja"):
         for line, item in articles(folder, edition):
             for record, terms in wiki_rows(edition, line, item):
                 stats[item["lang_code"] + "_to_" + edition] += 1
                 heads[item["lang_code"]].add(item["word"])
+                key = reverse_key(record, terms, dictionary_heads)
+                if key:
+                    terms = [*terms, key]
+                    reverse[edition].add(normalize(key))
+                    stats["reverse_postings"] += 1
                 yield record, terms
+    for lang, words in reverse.items():
+        stats["reverse_keys_" + lang] = len(words)

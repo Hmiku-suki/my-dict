@@ -129,6 +129,7 @@ internal class PackedLexicon(
         if (key.isEmpty()) return Results(false, emptyList())
         val query = key.toByteArray(Charsets.UTF_8)
         val ids = LinkedHashSet<Int>()
+        val prefixes = mutableMapOf<Int, String>()
         var exact = false
         var term = ByteArray(64)
         search@ for (b in firstBlock(query) until anchors.size) {
@@ -154,13 +155,16 @@ internal class PackedLexicon(
                     id = (id shl 8) or (bytes[4 + lane * count + row].toInt() and 255)
                 }
                 require(id in 0 until senseCount)
-                ids.add(id)
+                if (ids.add(id) && !exact) prefixes[id] = String(term, 0, size, Charsets.UTF_8)
                 if (!exact && ids.size == 5) break@search
             }
             // The writer never splits the posting list for a single term.
             if (exact) break
         }
-        return Results(exact, ids.map { sense(it) })
+        return Results(exact, ids.map { id ->
+            val result = sense(id)
+            if (!exact && result.isReverse(prefixes.getValue(id))) result.reverseCandidate() else result
+        })
     }
 
     private fun sense(id: Int): Sense {

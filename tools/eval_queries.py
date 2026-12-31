@@ -15,7 +15,7 @@ NOISE = {
 }
 
 
-def sample(lang, path):
+def sample(lang, path, limit=1000):
     seen = set()
     for line in path.read_text(encoding="utf-8").splitlines():
         word = line.rsplit(" ", 1)[0]
@@ -28,7 +28,7 @@ def sample(lang, path):
         if key not in seen:
             yield word
             seen.add(key)
-        if len(seen) == 1000:
+        if len(seen) == limit:
             return
 
 
@@ -41,5 +41,9 @@ if __name__ == "__main__":
         test = ROOT / "data/eval" / (lang + ".tsv")
         if test.exists():
             assert terms == [s.split("\t")[0] for s in test.read_text(encoding="utf-8").splitlines()]
+        extra = ROOT / "data/eval" / ("extra-" + lang + ".tsv")
+        if extra.exists():
+            assert list(sample(lang, file, 2000))[1004::10] == [
+                r.split("\t")[0] for r in extra.read_text(encoding="utf-8").splitlines()]
         for n in range(0, len(terms), 20):
             print(n, " ".join(terms[n:n+20]))

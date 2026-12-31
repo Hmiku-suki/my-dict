@@ -151,6 +151,56 @@ class DictionaryTest {
         assertEquals(listOf("white", "surname Bai"), combined.senses.map { it.en })
     }
 
+    @Test fun dailyExpressionsAndCommonSensesSurvivePacking() {
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            for ((term, expected) in listOf(
+                "等等" to listOf("等等"),
+                "ファン" to listOf("粉丝", "风扇"),
+                "パソコン" to listOf("个人电脑"),
+                "cash" to listOf("现金"),
+                "form" to listOf("表格", "形式", "形成"),
+                "charge" to listOf("收费", "充电", "指控"),
+                "free" to listOf("自由的", "免费的", "有空的"),
+                "リース" to listOf("租赁", "花环"),
+                "pick up" to listOf("接人", "捡起", "学会"),
+                "行ってらっしゃい" to listOf("路上小心"),
+                "お疲れ様でした" to listOf("辛苦了"),
+                "お会計お願いします" to listOf("结账"),
+                "call back" to listOf("回电话"),
+                "食言" to listOf("食言"))) {
+                val hit = dict.find(term)
+                assertTrue(term, hit.exact)
+                assertTrue(term, hit.senses.take(3).map { it.zh }.containsAll(expected))
+            }
+            assertTrue(dict.find("等等").senses.take(3).map { it.ja }.containsAll(
+                listOf("ちょっと待って", "など")))
+            if (BuildConfig.FULL_LEXICON) {
+                assertTrue(dict.find("取り戻しました").senses.take(3).any { it.zh == "取回" })
+                assertTrue(dict.find("見つけました").senses.take(3).any { it.zh == "发现" })
+            }
+        }
+    }
+
+    @Test fun reverseLookupKeepsArticleDirectionAndExactSourceFirst() {
+        val original = Sense("wzj:1:3", "维基词典 · 日→中", "酒吧", "", "", "", "バー", "")
+        val direct = Sense("wjz:2:1", "维基词典 · 中→日", "酒吧", "", "", "", "バー。", "")
+        val hits = combine("酒吧", listOf(Results(true, listOf(original, direct)))).senses
+        assertEquals(direct, hits[0])
+        assertTrue(hits[1].label.startsWith("整词反查候选"))
+        assertEquals(original.id, hits[1].id)
+        val others = listOf(original, direct, direct.copy(id = "cc:123"), direct.copy(id = "wn:345"))
+        val many = combine("酒吧", listOf(Results(true, others))).senses
+        assertEquals(4, many.size)
+        assertEquals(original.id, many.last().id)
+        val featured = (1..3).map { direct.copy(id = "expr:$it") }
+        val links = combine("酒吧", listOf(Results(true, featured + others))).senses
+        assertEquals(featured, links.take(3))
+        assertEquals(direct, links[3])
+        assertEquals(original.id, links[4].id)
+        assertFalse(original.isReverse("酒"))
+        assertFalse(original.isReverse(normalize("バー")))
+    }
+
     @Test fun fallbackRequiresAValidLemmaAndPartOfSpeech() {
         if (!BuildConfig.FULL_LEXICON) return
         LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->

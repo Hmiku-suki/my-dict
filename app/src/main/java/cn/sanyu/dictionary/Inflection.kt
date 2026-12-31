@@ -55,12 +55,19 @@ private fun japanese(word: String): List<Form> = buildList {
         break
     }
     // Mixed kanji/kana stems occur in clipped text. Keep only POS-checked suggestions.
-    if (isEmpty() && word.any { it in '一'..'鿿' }) {
+    if (word.any { it in '一'..'鿿' } && word.any { it in 'ぁ'..'ゖ' }) {
         base(word + "る", "Ichidan")
         base(word + "る", "Godan")
         base(word + "い", "keiyoushi")
         val eIndex = "えけげせてねべめれ".indexOf(word.last())
         if (eIndex >= 0) base(word.dropLast(1) + endings[eIndex], "Godan")
+        // Some Japanese tokenizers remove the entire final syllable of a godan verb.
+        // Require a mixed-script stem and a matching JMdict part of speech below.
+        for (ending in "くすうむ") base(word + ending, "Godan")
+    } else if (word.length >= 3 && word.all { it in 'ぁ'..'ゖ' }) {
+        base(word + "い", "keiyoushi")
+        base(word + "る", "Ichidan")
+        base(word + "く", "Godan")
     }
 }
 
@@ -86,7 +93,7 @@ private fun english(word: String): List<Form> = buildList {
 
 private val separators = Regex("[、。，,！？!?；;…]+")
 private val latin = Regex("[a-z]+")
-private val kanaEnd = Regex(".*[ぁ-ゖ]")
+private val japaneseText = Regex("[ぁ-ゖ一-鿿ー]*[ぁ-ゖ][ぁ-ゖ一-鿿ー]*")
 
 internal fun search(key: String, packs: List<PackedLexicon>): Results {
     fun lookup(word: String) = combine(word, packs.map { it.find(word) })
@@ -100,7 +107,7 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
     val isEnglish = latin.matches(plain)
     val forms = when {
         isEnglish -> english(plain)
-        kanaEnd.matches(plain) -> japanese(plain)
+        japaneseText.matches(plain) -> japanese(plain)
         else -> return direct
     }
     val matches = linkedMapOf<String, Sense>()
@@ -119,9 +126,17 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
         val permitted = candidates.filter { candidate ->
             confirmed.any { s -> if (isEnglish) s.id.last() in candidate.tag else candidate.tag in s.label }
         }
+        val usage = hit.senses.filter { s ->
+            s.id.startsWith("expr:") && !isEnglish &&
+                (normalize(s.ja) == word || normalize(s.kana) == word) &&
+                permitted.any { candidate ->
+                    val pos = if (candidate.tag == "keiyoushi") "日语形容词" else "日语动词"
+                    pos in s.label
+                }
+        }
         val source = if (isEnglish) listOf("wze:", "wje:") else listOf("wzj:")
         val translations = hit.senses.filter { s ->
-            source.any(s.id::startsWith) && when {
+            source.any(s.id::startsWith) && !s.isReverse(word) && when {
                 isEnglish -> normalize(s.en) == word && permitted.any {
                     ("v" in it.tag && " · 动" in s.label) || ("n" in it.tag && " · 名" in s.label) ||
                         ("a" in it.tag && " · 形" in s.label)
@@ -131,7 +146,7 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
                 }
             }
         }
-        for (s in translations + confirmed) matches[s.id] = s
+        for (s in usage + translations + confirmed) matches[s.id] = s
     }
     return if (matches.isEmpty()) direct else Results(false, matches.values.toList(), lemmas)
 }

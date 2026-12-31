@@ -43,7 +43,7 @@ def fetch(folder, sources, review):
             continue
         temp = folder / (name + ".part")
         request = urllib.request.Request(info["url"], headers={
-            "User-Agent": "SanYuDictionary/0.5 (+https://github.com/Hmiku-suki/my-dict)"})
+            "User-Agent": "SanYuDictionary/0.6 (+https://github.com/Hmiku-suki/my-dict)"})
         with urllib.request.urlopen(request, timeout=120) as stream, temp.open("wb") as file:
             shutil.copyfileobj(stream, file)
         actual = digest(temp)
@@ -134,7 +134,7 @@ This application uses the Japanese and English components of the JMdict dictiona
 日文维基词典贡献者 {sources['jawiktionary.gz']['version']}
 https://zh.wiktionary.org/wiki/
 https://ja.wiktionary.org/wiki/
-每张维基词典词卡可打开对应原词条及其编辑历史。按上面的地址加上原词头也可访问。释义按源页面语言显示，保留部分词性、用法标记和异体写法，去掉例句、音频、图片、重复及缺少释义的条目，编制离线索引并压缩。原贡献者保留版权，改编词包按 CC BY-SA 4.0 提供，不作担保。
+每张维基词典词卡可打开对应原词条及其编辑历史。按上面的地址加上原词头也可访问。释义按源页面语言显示，保留部分词性、用法标记和异体写法，过滤例句、音频、图片、重复及缺少释义的条目，编制离线索引并压缩。用独立词头核对单条中日短释义后增加反查索引，反查仅提供原方向释义作为候选，未借用其他词典的译文。原贡献者保留版权，改编词包按 CC BY-SA 4.0 提供，不作担保。
 数据由 Kaikki.org 提供，来自原始 Wiktextract 导出。Tatu Ylonen (2022), Wiktextract: Wiktionary as Machine-Readable Structured Data.
 https://kaikki.org/zhwiktionary/rawdata.html
 https://kaikki.org/jawiktionary/rawdata.html

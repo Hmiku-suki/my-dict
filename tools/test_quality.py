@@ -1,3 +1,6 @@
+import csv
+from collections import Counter
+from unittest.mock import patch
 import unittest
 import sqlite3
 from contextlib import closing
@@ -5,7 +8,7 @@ from contextlib import closing
 from build_dictionary import ROOT, normalize
 from build_phrases import expressions
 from import_lexicons import pinyin_keys, selections, selected_record
-from wiki_lexicon import wiki_rows
+from wiki_lexicon import wiki_rows, wiktionary, reverse_key
 from verify_concepts import evidence
 from score_reviews import compare
 
@@ -69,10 +72,52 @@ class QualityTest(unittest.TestCase):
             db.execute("UPDATE senses SET zh='工作，职务'")
             self.assertEqual(evidence(db, row), {"ja-zh": "wzj:1:1"})
 
+    def test_reverse_terms_belong_to_one_sense_only(self):
+        article = dict(word="バー", pos="noun", lang_code="ja",
+                       senses=[{"glosses": [g]} for g in ("酒吧", "横杆", "长条状物体", "木棒，铁棒")])
+        heads = {"zh": {"酒吧", "横杆", "木棒"}, "ja": {"バー"}}
+        with patch("wiki_lexicon.articles", side_effect=[[(10, article)], []]):
+            stats = Counter()
+            output = list(wiktionary(None, stats, heads))
+        self.assertEqual([keys for _, keys in output],
+                         [["バー", "酒吧"], ["バー", "横杆"], ["バー"], ["バー"]])
+        self.assertEqual(stats["reverse_postings"], 2)
+        # A later entry cannot legitimize its own gloss.
+        self.assertIsNone(reverse_key(("wzj:1:1", "名 · 古", "木棒", "", "", "", "棒", ""),
+                                      ["棒"], heads))
+
+    def test_v05_regression_index(self):
+        with (ROOT / "data/eval/regressions-v05.tsv").open(encoding="utf-8") as file:
+            rows = list(csv.DictReader(file, delimiter="\t"))
+        self.assertEqual(Counter(zh=20, en=52, ja=21), Counter(r["lang"] for r in rows))
+        indexed = {s[0]: terms for s, terms in expressions()}
+        for case in rows:
+            for wid in case["expected"].split(","):
+                self.assertIn(normalize(case["query"]), indexed[wid])
+
+    def test_supplementary_queries_do_not_overlap(self):
+        with (ROOT / "data/eval/extra-before-v06.tsv").open(encoding="utf-8") as file:
+            baseline = list(csv.DictReader(file, delimiter="\t"))
+        self.assertEqual(300, len(baseline))
+        for lang in ("en", "ja", "zh"):
+            def inputs(prefix):
+                with (ROOT / f"data/eval/{prefix}{lang}.tsv").open(encoding="utf-8") as file:
+                    result = set()
+                    for word, hints in csv.reader(file, delimiter="\t"):
+                        self.assertTrue(all(hints.split("|")))
+                        result.add(normalize(word))
+                    return result
+            with (ROOT / f"data/eval/extra-{lang}.tsv").open(encoding="utf-8") as file:
+                self.assertEqual(list(csv.reader(file, delimiter="\t")),
+                                 [[r["query"], r["target"]] for r in baseline if r["lang"] == lang])
+            extra = inputs("extra-")
+            self.assertEqual(len(extra), 100)
+            self.assertTrue(inputs("").isdisjoint(extra))
+
     def test_concepts_and_phrases(self):
         self.assertEqual(500, len(selections()))
         rows = list(expressions())
-        self.assertEqual(200, len({row[0] for row, terms in rows}))
+        self.assertEqual(1180, len({row[0] for row, terms in rows}))
         for row, terms in rows:
             self.assertTrue(all(normalize(row[i]) in terms for i in (2, 4, 6, 7)))
         with self.assertRaises(ValueError):
