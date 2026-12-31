@@ -1,15 +1,19 @@
-# 三语词典 · Android v0.4
+# 三语词典 · Android v0.5
 
 打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。查词结果按来源和含义分卡，已有读音以文字显示。缺少可靠对译时仅展示来源提供的语言。
 
-**真实词库版**内置 501,877 条外部数据记录和 50 个自编三语义项。外部词包合计 35.78 MB，包含 22,800 个有中英日三种词头的词网概念候选。查「海豚」「dolphin」「ドルフィン」可以找到同一动物概念。候选仍需审校，部分释义仅有英语。
+**真实词库版**含四个外部词包，合计 893,321 条记录，另有 50 个基础义项和 200 张自编专题卡。新增 177,856 条中日直接释义，500 张三语优选卡复用已有词网概念。不同来源有重叠，候选词和释义仍需人工复核。已签名测试 APK 约 47.93 MB。
 
-**从 Git 克隆的工程**不含第三方数据快照。仅构建源代码时使用 50 个自编义项。正式词库需要先制作或导入词包，再使用 `-PfullLexicon=true` 构建。详见[词库来源、许可、离线构建和后续优化流程](docs/lexicons.md)。
+**从 Git 克隆的工程**默认可运行自编词库。完整构建需先导入对应版本的词库 ZIP 或从源文件重建。不要把旧版词包直接用于新版。详见[中日对译与审校报告](docs/quality.md)、[v0.4 数据源及许可记录](docs/lexicons.md)和[新来源清单](data/sources.lock.json)。
 
 ## 先试几次查询
 
 | 输入 | 预期结果 | 验证什么 |
 | --- | --- | --- |
+| 猫の手も借りたい、井底之蛙 | 查看使用场景和对译 | 日语惯用语、中文成语 |
+| break the ice、a piece of cake | 打破僵局、小菜一碟 | 英语习语 |
+| 勉強、手紙 | 区分汉字相同的不同含义 | 语境辨义 |
+| 泳ぎませんでした、recalculated、yǔ zhòu | 泳ぐ、recalculate、宇宙 | 真实词库的活用、词形、声调 |
 | bank | 银行／銀行，河岸／川岸 | 把同一个英文词的不同意思分开 |
 | 大丈夫 | 中文的有气节的男子，日语的没事 | 共享汉字保留两个方向的解释 |
 | 苹果、蘋果、ping guo、りんご、apple | 同一个水果义项 | 简繁、拼音、假名和英文都能查 |
@@ -17,13 +21,14 @@
 | libr | library | 没有精确匹配时提供前缀结果 |
 | 未收录的词 | 提示未找到，保留在线入口 | 查不到也不自动联网 |
 
-Android 应用没有申请 INTERNET 权限。首次启动就能离线查词。程序读取 APK 内的词库目录，查词时按需解压所需的几个数据块。手机无需另外存放完整词库副本。点「查维基词典」才会把当前查询交给外部浏览器，打开中文版维基词典搜索。外部站点的可用性取决于当地网络，浏览器可能记录访问历史。返回后可继续离线查词。本版未接入应用内在线 API，也不会自动缓存外部内容。
+Android 应用没有申请 INTERNET 权限。首次启动就能离线查词。程序读取 APK 内的词库目录，查词时按需解压所需的几个数据块。手机无需另外存放完整词库副本。点击「查维基词典」后才会将当前查询交给外部浏览器。点击「原词条与贡献者」可打开对应的原始页面，查询出处和编辑历史。外部站点的可用性取决于当地网络，浏览器可能记录访问历史。返回后可继续离线查词。本版未接入应用内在线 API，也不会自动缓存外部内容。
 
 ## 从查词页到本地词库
 
 | 模块 | 位置 | 职责 |
 | --- | --- | --- |
 | 单页界面 | `MainActivity.kt`、`res/layout/activity_main.xml` | 搜索框、清空、示例和外部跳转。每批显示 10 个义项，长列表可继续展开 |
+| 词形分析 | `Inflection.kt` | 无精确结果时尝试少量原形，再用原词条的词性验证 |
 | 查询调度 | `SearchController.kt` | 输入后立即在单个后台线程处理，取消排队中的旧请求，在主线程仅展示最新结果 |
 | 检索规则 | `Lookup.kt` | 统一全半角、大小写及部分假名，优先精确匹配，按义项去重 |
 | 本地数据 | `LocalDictionary.kt`、`PackedLexicon.kt` | 二分定位索引块，完整保留精确命中。无精确结果时按顺序取前 5 个不同的前缀义项 |
@@ -38,7 +43,7 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 - `lookup` 将规范化检索词映射到一个或多个义项，使用 `(term, sense)` 作为主键。既支持精确查找，也支持按开头查找。
 - `metadata` 记录来源、版本和源文件摘要。第三方包分别记录来源快照，来源与原许可可在首页右上角查阅。
 
-真实词库版可查简繁、数字或无调拼音、假名、部分英语不规则词形以及部分英文释义。片假名统一为平假名。通用日语活用还原、完整模糊纠错及应用内词包管理尚未实现。
+真实词库版可查简繁、数字拼音、无调或带调拼音、假名、部分英语词形及日语活用。片假名统一为平假名。未做任意句子切分、完整模糊纠错及应用内词包管理。
 
 ## 体积与响应速度
 
@@ -52,13 +57,15 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 
 真实词库版使用 [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) 社区维护、MDBG 发布的中英数据，以及 James William BREEN 与 Electronic Dictionary Research and Development Group 享有版权的 [JMdict](https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html) 日英数据。两份词典经筛选、索引和压缩，分别按照 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分发。另请参阅 [EDRDG 许可及更新要求](https://www.edrdg.org/edrdg/licence.html)。
 
+[中文维基词典](https://zh.wiktionary.org/)和[日文维基词典](https://ja.wiktionary.org/)的文字由各自贡献者提供，使用 [Kaikki.org](https://kaikki.org/) 的原始 Wiktextract 导出。经过筛选、按义拆分、编索引和压缩，改编包按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布。评测语料来源和许可见 [data/eval](data/eval/README.md)。
+
 WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许可提供。第三方词库与代码许可分开。许可全文、来源链接、改动说明和项目文档在 APK 及独立词库包中均可离线读取。各词包边界和发行注意事项见[授权记录](docs/lexicons.md)。
 
 ## 运行与修改
 
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
 
-如有独立词库 ZIP，解到 `build/lexicon/` 后跳过第一行。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
+带词包的工程 ZIP 已包含 `build/lexicon/assets/`。如有独立词库 ZIP，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
 
 ```sh
 python3 tools/build_lexicons.py --fetch
@@ -79,9 +86,51 @@ python3 tools/check_apk.py
 
 ```sh
 python3 tools/build_dictionary.py
-python3 tools/test_dictionary.py
-python3 tools/test_imports.py
+python3 tools/build_phrases.py
+python3 -m unittest discover -s tools
 python3 tools/build_guide.py
 ```
 
-新词库写入 `app/src/main/assets/dictionary.syd`，与源词表一起提交并重新打包。APK 将该文件作为 ZIP 的存储条目直接读取，文件内部已有按块压缩。交互说明生成在 `build/SanYu.html`，可直接用浏览器打开。更换演示数据规模时请同步更新界面和说明中的示例数量。
+基础词库和专题词库分别写入 `app/src/main/assets/dictionary.syd`、`app/src/main/assets/phrases.syd`，与源词表一起提交并重新打包。APK 将该文件作为 ZIP 的存储条目直接读取，文件内部已有按块压缩。交互说明生成在 `build/SanYu.html`，可直接用浏览器打开。更换演示数据规模时请同步更新界面和说明中的示例数量。
+
+## 复现评测与审校包
+
+最新原始词库全部导入后，可使用 JDK 17 和 Kotlin 命令行编译器执行评测。若只有成品词库，前三条自动评测仍可运行。生成含完整卡片和对译证据的审校包需要导入过程生成的 SQLite 中间表。
+
+```sh
+kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon}.kt tools/Evaluate.kt -jvm-target 17 -include-runtime -d build/evaluate.jar
+java -Xmx128m -jar build/evaluate.jar
+```
+
+对比旧版本时，将 v0.4 的 wordnet.syd、cedict.syd、jmdict.syd 放到 build/v04/，再执行以下命令。输出审校包为 build/review.zip。
+
+```sh
+java -Xmx128m -jar build/evaluate.jar --v04
+python3 tools/verify_concepts.py
+python3 tools/review_kit.py
+```
+
+复测三语各 1,000 条词库内抽样检索的 ID 一致性与速度时，使用相同的 Kotlin 源码和所有词包。以下命令使用 Bash。
+
+```sh
+python3 tools/sample_lexicons.py
+kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon}.kt tools/Benchmark.kt -jvm-target 17 -include-runtime -d build/benchmark.jar
+java -Xmx128m -jar build/benchmark.jar build/lexicon/queries.tsv --combined app/src/main/assets/{dictionary,phrases}.syd build/lexicon/assets/{wordnet,cedict,jmdict,wiktionary}.syd
+```
+
+## 飞行模式真机测试
+
+测试探针只进入单独的 androidTest 包，主程序无额外测试依赖。用专用测试机，打开飞行模式并关闭 Wi-Fi，解锁屏幕，允许本机 USB 调试。若已安装不同签名的同包名应用，请另用测试机。下面的命令会安装本机编译的调试包和测试包。
+
+```sh
+./gradlew -PfullLexicon=true :app:assembleDebug :app:assembleDebugAndroidTest
+adb install -r -t app/build/outputs/apk/debug/app-debug.apk
+adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w cn.sanyu.dictionary.test/cn.sanyu.dictionary.OfflineProbe
+```
+
+测试要求首次输入“海豚”得到 dolphin，再循环输入 10 个短词、熟语和多义词，共 100 次，逐次检查目标文本。记录 launch_first_us 和 repeated_p95_us，单位为微秒。前者从启动 Activity 测到首查结果即将绘制，不含启动测试进程耗时。后者包含主线程排队和结果视图布局，允许缓存命中。没有测量显示器实际呈现时间。保留设备型号、系统版本、实际安装占用和峰值内存，补做真实冷启动、不同输入序列及升级后首查。
+
+## 更新
+
+滚动数据源的上游版本可能在克隆后发生变化。先运行 `python3 tools/build_lexicons.py --candidate`，核对数据、许可和适用语言，再替换锁文件。两份维基词典的大文件须在各自 rawdata.html 页面核对快照和提取日期，修改候选版本中的 REVIEW 提示后方可入库。词网概念变化时也需复核 data/concepts.tsv。每月及发布前执行，更新通过发布新 APK 交付。用户端不设联网更新要求。

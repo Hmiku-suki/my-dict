@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED
 
-from build_dictionary import PACK, ROOT
+from build_dictionary import PACK, ROOT, ASSETS
 
 
 def check(path, full=False):
@@ -25,13 +25,16 @@ def check(path, full=False):
                     raise ValueError("Packaged dictionary differs from the local build")
                 if not chunk:
                     break
-        size = data.compress_size
-        if full or any(name.startswith("assets/") and name != data.filename for name in apk.namelist()):
+        phrases = apk.getinfo("assets/phrases.syd")
+        if phrases.compress_type != ZIP_STORED or apk.read(phrases) != (ASSETS / "phrases.syd").read_bytes():
+            raise ValueError("Phrase pack mismatch")
+        size = data.compress_size + phrases.compress_size
+        if full or any(name.startswith("assets/") and name not in {data.filename, phrases.filename} for name in apk.namelist()):
             manifest = json.loads(apk.read("assets/manifest.json"))
             locked = json.loads((ROOT / "data/sources.lock.json").read_text(encoding="utf-8"))
             if manifest["sources"] != locked:
                 raise ValueError("Dictionary sources differ from the lock file")
-            names = {"cedict.syd", "jmdict.syd", "wordnet.syd", "licenses/sources.txt",
+            names = {"cedict.syd", "jmdict.syd", "wordnet.syd", "wiktionary.syd", "licenses/sources.txt",
                      "licenses/edrdg.html", "licenses/jmproject.html", "licenses/cc.txt",
                      "licenses/cow.txt", "licenses/pwn.txt", "licenses/wnja.txt"}
             if names != set(manifest["sha256"]):
@@ -48,7 +51,7 @@ def check(path, full=False):
                         checksum.update(block)
                     if checksum.hexdigest() != manifest["sha256"][name]:
                         raise ValueError(f"Bad digest for {name}")
-            print("All three external packs and seven license/document files verified.")
+            print("All four external packs and seven license/document files verified.")
         if any(name.endswith(".kotlin_builtins") for name in apk.namelist()):
             raise ValueError("Unexpected Kotlin reflection metadata")
         dex = sum(i.compress_size for i in apk.infolist() if i.filename.endswith(".dex"))

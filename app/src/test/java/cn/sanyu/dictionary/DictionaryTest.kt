@@ -103,6 +103,77 @@ class DictionaryTest {
         }
     }
 
+    @Test fun idiomsDisambiguationAndSourceLinks() {
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            for ((q, expected) in listOf("井底之蛙" to "井の中の蛙", "一石两鸟" to "一石二鳥",
+                    "break the ice" to "場を和ませる", "自然语言处理" to "自然言語処理")) {
+                val result = dict.find(q)
+                assertTrue(q, result.exact && expected in result.senses.first().ja)
+            }
+            assertEquals("忙得不可开交", dict.find("猫の手も借りたい").senses.first().zh)
+            assertEquals("小菜一碟", dict.find("a piece of cake!").senses.first().zh)
+            assertEquals("小心", dict.find("小心").senses.first().zh)
+            if (BuildConfig.FULL_LEXICON) {
+                assertTrue(dict.find("手紙").senses.any { it.id.startsWith("wzj:") && "信" in it.zh })
+                assertTrue(dict.find("手紙").senses.any { it.id.startsWith("wjz:") && "トイレット" in it.ja })
+                assertTrue(dict.find("工作").senses.take(3).any { it.ja == "仕事" && it.id.startsWith("pick:") })
+                assertTrue(dict.find("yǔ zhòu").senses.any { it.zh == "宇宙" })
+            }
+        }
+        if (!BuildConfig.FULL_LEXICON) return
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            activity.findViewById<EditText>(R.id.query).setText("手紙")
+            val link = activity.waitFor("原词条与贡献者")
+            assertNull(shadowOf(activity).nextStartedActivity)
+            link.performClick()
+            val page = shadowOf(activity).nextStartedActivity.data!!
+            assertTrue(page.host in setOf("zh.wiktionary.org", "ja.wiktionary.org"))
+            assertEquals("手紙", page.lastPathSegment)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun commonUsageAndHomographsAreVisible() {
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            assertEquals("电话", dict.find("phone").senses.first().zh)
+            assertEquals("妨碍", dict.find("邪魔").senses.first().zh)
+            assertEquals("～か", dict.find("吗").senses.first().ja)
+            assertEquals("装乖", dict.find("猫を被る").senses.first().zh)
+            assertEquals(listOf("先生", "老师"), dict.find("先生").senses.take(2).map { it.zh })
+            assertEquals(listOf("丈夫", "结实"), dict.find("丈夫").senses.take(2).map { it.zh })
+        }
+        fun entry(id: String, gloss: String) = Sense(id, "", "白", "", gloss, "", "", "")
+        val combined = combine("白", listOf(Results(true, listOf(entry("cc:1", "surname Bai"),
+            entry("cc:2", "white")))))
+        assertEquals(listOf("white", "surname Bai"), combined.senses.map { it.en })
+    }
+
+    @Test fun fallbackRequiresAValidLemmaAndPartOfSpeech() {
+        if (!BuildConfig.FULL_LEXICON) return
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            for ((word, lemma) in listOf("泳ぎませんでした" to "泳ぐ", "読みました" to "読む",
+                    "遊んでいます" to "遊ぶ", "書いた" to "書く", "行っている" to "行く",
+                    "勉強しました" to "勉強", "来ません" to "来る", "高くなかった" to "高い",
+                    "食べていました" to "食べる", "見なかった" to "見る")) {
+                val hit = dict.find(word)
+                assertTrue("$word -> " + hit.baseForms, lemma in hit.baseForms ||
+                    hit.exact && hit.senses.any { lemma in it.ja })
+            }
+            for ((word, lemma) in listOf("photocopying" to "photocopy", "telephones" to "telephone",
+                    "happier" to "happy", "recalculated" to "recalculate", "recomputed" to "recompute", "rollbacks" to "rollback", "stopped" to "stop")) {
+                val hit = dict.find(word)
+                assertTrue(word + hit.baseForms, lemma in hit.baseForms ||
+                    hit.exact && hit.senses.any { lemma in it.en })
+            }
+            assertTrue(dict.find("xxxqzings").baseForms.isEmpty())
+            assertTrue(dict.find("図書館ました").baseForms.isEmpty())
+            assertTrue(dict.find("bank").baseForms.isEmpty())
+        }
+    }
+
     @Test fun directAccessRetiresOnlyOldGeneratedCopies() {
         val context = RuntimeEnvironment.getApplication()
         val directory = File(context.noBackupFilesDir, "lexicon").apply { mkdirs() }
