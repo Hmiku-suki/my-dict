@@ -48,25 +48,29 @@ def digest(path):
     return sha.hexdigest()
 
 
+def create_tables(db):
+    db.executescript("""
+        PRAGMA user_version = 1;
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE senses(
+            ordinal INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL,
+            label TEXT NOT NULL, zh TEXT NOT NULL, pinyin TEXT NOT NULL,
+            en TEXT NOT NULL, ipa TEXT NOT NULL, ja TEXT NOT NULL, kana TEXT NOT NULL
+        );
+        CREATE TABLE lookup(
+            term TEXT NOT NULL, sense INTEGER NOT NULL REFERENCES senses(ordinal),
+            PRIMARY KEY (term, sense)
+        ) WITHOUT ROWID;
+        CREATE TABLE metadata(name TEXT PRIMARY KEY, value TEXT NOT NULL);
+    """)
+
+
 def stage(destination):
     tmp = destination.with_suffix(".new")
     tmp.unlink(missing_ok=True)
     db = sqlite3.connect(tmp)
     try:
-        db.executescript("""
-            PRAGMA user_version = 1;
-            PRAGMA foreign_keys = ON;
-            CREATE TABLE senses(
-                ordinal INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL,
-                label TEXT NOT NULL, zh TEXT NOT NULL, pinyin TEXT NOT NULL,
-                en TEXT NOT NULL, ipa TEXT NOT NULL, ja TEXT NOT NULL, kana TEXT NOT NULL
-            );
-            CREATE TABLE lookup(
-                term TEXT NOT NULL, sense INTEGER NOT NULL REFERENCES senses(ordinal),
-                PRIMARY KEY (term, sense)
-            ) WITHOUT ROWID;
-            CREATE TABLE metadata(name TEXT PRIMARY KEY, value TEXT NOT NULL);
-        """)
+        create_tables(db)
         with db:
             db.executemany("INSERT INTO metadata VALUES(?, ?)", [
                 ("source", "三语词典自编示例"), ("version", "demo-1"),

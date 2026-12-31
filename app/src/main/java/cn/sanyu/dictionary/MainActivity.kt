@@ -55,6 +55,7 @@ class MainActivity : Activity() {
                 }
             }
         }
+        findViewById<View>(R.id.sources).setOnClickListener { showSources() }
         clear.setOnClickListener {
             query.text.clear()
             query.requestFocus()
@@ -137,7 +138,8 @@ class MainActivity : Activity() {
                 }
             })
         }
-        message("示例词库含 50 个义项，也可以用拼音或假名查词。")
+        message(if (BuildConfig.FULL_LEXICON) "词库已内置，可离线查词。试试拼音、假名或英文原形。"
+                else "示例词库含 50 个义项，也可以用拼音或假名查词。")
     }
 
     private fun message(text: String) {
@@ -165,10 +167,10 @@ class MainActivity : Activity() {
         content.removeAllViews()
         if (results.senses.isEmpty()) {
             heading("未找到匹配词")
-            message("示例词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
+            message("本地词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
             return
         }
-        heading(if (results.exact) "本地 · ${results.senses.size} 个义项" else "前缀匹配 · 相关词")
+        heading(if (results.exact) "本地 · ${results.senses.size} 条结果" else "前缀匹配 · 相关词")
         appendCards(results.senses, 0)
     }
 
@@ -178,13 +180,16 @@ class MainActivity : Activity() {
         for (i in start until end) {
             val sense = senses[i]
             val box = card()
-            box.addView(label("${(i + 1).toString().padStart(2, '0')}   ${sense.label}", 14, green, true).apply {
+            val title = if (BuildConfig.FULL_LEXICON && ':' !in sense.id) "自编 · ${sense.label}" else sense.label
+            box.addView(label("${(i + 1).toString().padStart(2, '0')}   $title", 14, green, true).apply {
                 setPadding(0, 7.dp, 0, 11.dp)
             })
             box.divider()
+            val japaneseFirst = sense.id.startsWith("jm:")
+            if (japaneseFirst) box.translation("日", sense.ja, sense.kana)
             box.translation("中", sense.zh, sense.pinyin)
             box.translation("英", sense.en, sense.ipa)
-            box.translation("日", sense.ja, sense.kana)
+            if (!japaneseFirst) box.translation("日", sense.ja, sense.kana)
         }
         if (end < senses.size) {
             content.addView(label("显示更多义项", 15, green, true).apply {
@@ -199,6 +204,7 @@ class MainActivity : Activity() {
     }
 
     private fun LinearLayout.translation(language: String, word: String, reading: String) {
+        if (word.isEmpty()) return
         val text = SpannableStringBuilder(word)
         if (word != reading && reading.isNotEmpty()) {
             text.append("   ").append(reading)

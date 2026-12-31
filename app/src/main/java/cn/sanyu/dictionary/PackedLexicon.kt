@@ -13,7 +13,8 @@ import java.util.zip.Inflater
 internal class PackedLexicon(
     private val channel: FileChannel,
     private val base: Long,
-    private val length: Long
+    private val length: Long,
+    private val cacheBytes: Int = 1024 * 1024
 ) : Closeable {
     private val sensesPerBlock: Int
     private val senseCount: Int
@@ -90,9 +91,9 @@ internal class PackedLexicon(
         val size = ByteBuffer.wrap(bytes).int
         require(size in 1..(8 shl 20))
         val decoded = inflate(bytes, 4, size, if (index >= anchors.size) seed else null)
-        if (size <= CACHE_BYTES) {
+        if (size <= cacheBytes) {
             val iterator = cache.entries.iterator()
-            while (cacheSize + size > CACHE_BYTES) {
+            while (cacheSize + size > cacheBytes) {
                 cacheSize -= iterator.next().value.size
                 iterator.remove()
             }
@@ -212,9 +213,5 @@ internal class PackedLexicon(
             skip(count)
             System.arraycopy(data, start, dest, offset, count)
         }
-    }
-
-    private companion object {
-        const val CACHE_BYTES = 1024 * 1024
     }
 }

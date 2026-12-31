@@ -22,3 +22,19 @@ fun normalize(text: String): String = buildString {
         }
     }
 }
+
+// An exact match in any pack suppresses suggestions from every other pack.
+internal fun combine(key: String, results: List<Results>): Results {
+    val exact = results.any { it.exact }
+    val latin = key.firstOrNull() in 'a'..'z'
+    val ordered = results.filter { it.exact == exact }.flatMap { it.senses }.sortedBy {
+        when {
+            ':' !in it.id -> 0 // hand-aligned trilingual entries
+            it.id.startsWith("cc:") || it.id.startsWith("jm:") -> if (latin) 2 else 1
+            it.zh.isNotEmpty() && it.ja.isNotEmpty() -> 1
+            it.zh.isNotEmpty() || it.ja.isNotEmpty() -> 2
+            else -> 3
+        }
+    }
+    return Results(exact, if (exact) ordered else ordered.take(5))
+}

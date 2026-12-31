@@ -1,8 +1,10 @@
-# 三语词典 · Android v0.3
+# 三语词典 · Android v0.4
 
-打开后直接输入中文、英文或日文。每种意思单独列出三语对应词和已有的读音标注。搜索、结果和在线补查都在同一页完成。首版不需要账号，不记录历史，不加资讯、打卡或课程入口。
+打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。查词结果按来源和含义分卡，已有读音以文字显示。缺少可靠对译时仅展示来源提供的语言。
 
-**当前是可试用的开发样例。** APK 内置 50 个自编义项，包含 424 条检索索引。一个词可以有多个意思，一个意思可以对应多个写法。三种语言都可以作为入口。界面采用简体中文，最低支持 Android 8.0。发音信息采用文字，未加入音频。
+**真实词库版**内置 501,877 条外部数据记录和 50 个自编三语义项。外部词包合计 35.78 MB，包含 22,800 个有中英日三种词头的词网概念候选。查「海豚」「dolphin」「ドルフィン」可以找到同一动物概念。候选仍需审校，部分释义仅有英语。
+
+**从 Git 克隆的工程**不含第三方数据快照。仅构建源代码时使用 50 个自编义项。正式词库需要先制作或导入词包，再使用 `-PfullLexicon=true` 构建。详见[词库来源、许可、离线构建和后续优化流程](docs/lexicons.md)。
 
 ## 先试几次查询
 
@@ -27,15 +29,16 @@ Android 应用没有申请 INTERNET 权限。首次启动就能离线查词。�
 | 本地数据 | `LocalDictionary.kt`、`PackedLexicon.kt` | 二分定位索引块，完整保留精确命中。无精确结果时按顺序取前 5 个不同的前缀义项 |
 | 打开词库 | `DictionaryAsset.kt` | 用系统文件描述符读取 APK 中的指定区间。打开新目录后清理旧版生成的数据库副本 |
 | 词库制作 | `data/senses.tsv`、`tools/build_dictionary.py` | 从三语义项和别名构建临时索引，再由 `tools/pack.py` 编译成只读词库 |
+| 数据导入 | `tools/build_lexicons.py`、`tools/import_lexicons.py` | 核对快照，按来源拆分、建索引、打包和全量回读校验 |
 | 交互说明 | `docs/guide.template.html`、`tools/build_guide.py` | 用同一份词表生成独立 HTML 原型，不需要后端 |
 
 Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/src/main/`。制作词库时，SQLite 用作临时排序和校验工具。以下三张中间表仅用于构建。
 
-- `senses` 每行一个已确认含义。稳定 ID、中文提示、中文及拼音、英文及音标、日文及读法放在一起。
+- `senses` 每行一个来源记录。自编数据使用义项 ID、中文提示、三种语言及读音。词网复用各语言的副文本字段展示定义。
 - `lookup` 将规范化检索词映射到一个或多个义项，使用 `(term, sense)` 作为主键。既支持精确查找，也支持按开头查找。
-- `metadata` 记录来源、版本和源文件摘要。当前只有一份自编数据。
+- `metadata` 记录来源、版本和源文件摘要。第三方包分别记录来源快照，来源与原许可可在首页右上角查阅。
 
-当前简繁、英文变形和日语活用仅覆盖表里显式列出的形式。片假名会统一为平假名。示例采用少量规范化规则和手工关联，尚未包含完整的词形分析器、模糊纠错、例句或词库扩展管理。
+真实词库版可查简繁、数字或无调拼音、假名、部分英语不规则词形以及部分英文释义。片假名统一为平假名。通用日语活用还原、完整模糊纠错及应用内词包管理尚未实现。
 
 ## 体积与响应速度
 
@@ -45,30 +48,28 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 
 [百万级词库存储设计和实测结果](docs/storage.md) · [v0.2 的应用架构和历史测试](docs/architecture.md)
 
-## 正式词库怎样扩充
+## 第三方来源
 
-**第一步，先量出缺词情况。** 建议每种输入语言各准备 1,000 条独立常用查询，三语分别统计前 3 个结果里包含正确目标义项的查询占比。可把每种语言 95% 作为首轮目标，该目标尚未实测。另按词形、短语、人地名、专业术语和中日同形词统计漏查与错配。三语对照完整率单独统计，避免通过重复收录别名抬高数字。
+真实词库版使用 [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) 社区维护、MDBG 发布的中英数据，以及 James William BREEN 与 Electronic Dictionary Research and Development Group 享有版权的 [JMdict](https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html) 日英数据。两份词典经筛选、索引和压缩，分别按照 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分发。另请参阅 [EDRDG 许可及更新要求](https://www.edrdg.org/edrdg/licence.html)。
 
-**第二步，分别验证词库来源。**
-
-| 方向 | 候选数据与说明 | 需要补的工作 |
-| --- | --- | --- |
-| 中文与英文 | [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) | 英文释义拆分、反向查词质量、英语音标和动词变形 |
-| 日文与英文 | [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) 及 [EDRDG 许可页](https://www.edrdg.org/edrdg/licence.html) | 保留读音与写法限制、词性和义项范围，补日语活用还原 |
-| 中文与日文 | 可离线再分发的中日双语词库，或独立编写并人工审校 | 优先确认常用义、同形词和固定搭配。只把英文相同的条目列为候选，逐义核对后再关联 |
-
-上面两个公开词库的许可说明均列出 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。接入前应核对所用数据文件、版本和附加内容的具体条件，保留来源、作者、许可链接及改动说明，按要求以相同许可分发改编数据。这里没有打包它们的词条。在线网站的内容也应单独核对授权。
-
-**第三步，把词库包和程序版本分开。** 大库导入时将各语言的词形、读法、单语义项、跨语言对应关系及来源分别保存。允许一个义项有多个对应表达，缺少可靠对译时显示已核实的两种语言。端上继续读取预编译索引。基础包随安装提供，专业词、人名和地名包可选，支持本地文件导入。新包通过版本、文件完整性与数据库检查后再切换，失败保留旧包。需要应用内在线查询时，再添加独立服务，明确展示来源与可缓存范围。
-
-**第四步，用真机验收。** 在全新安装、飞行模式、网络超时、低存储、旋转屏幕和更新中断场景下回归。记录下载体积、安装占用、首次查词耗时、连续查词的第 95 百分位耗时。按实际设备表现确定基础词库的体量。
+WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许可提供。第三方词库与代码许可分开。许可全文、来源链接、改动说明和项目文档在 APK 及独立词库包中均可离线读取。各词包边界和发行注意事项见[授权记录](docs/lexicons.md)。
 
 ## 运行与修改
 
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
 
+如有独立词库 ZIP，解到 `build/lexicon/` 后跳过第一行。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
+
 ```sh
-./gradlew :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:testReleaseUnitTest
+python3 tools/build_lexicons.py --fetch
+./gradlew -PfullLexicon=true :app:assembleRelease :app:testDebugUnitTest :app:testReleaseUnitTest
+python3 tools/check_apk.py --full
+```
+
+只运行自编示例和基础回归测试时可用以下命令。
+
+```sh
+./gradlew -PfullLexicon=false :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:testReleaseUnitTest
 python3 tools/check_apk.py
 ```
 
@@ -79,6 +80,7 @@ python3 tools/check_apk.py
 ```sh
 python3 tools/build_dictionary.py
 python3 tools/test_dictionary.py
+python3 tools/test_imports.py
 python3 tools/build_guide.py
 ```
 

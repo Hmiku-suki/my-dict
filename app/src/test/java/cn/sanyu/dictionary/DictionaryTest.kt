@@ -1,6 +1,7 @@
 package cn.sanyu.dictionary
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Looper
 import android.view.View
@@ -15,6 +16,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowAlertDialog
 import java.io.File
 import java.time.Duration
 
@@ -23,7 +25,7 @@ import java.time.Duration
 class DictionaryTest {
     @Test fun worksFromBundledPack() {
         LocalDictionary(RuntimeEnvironment.getApplication()).use { dictionary ->
-            fun ids(term: String) = dictionary.find(term).senses.map { it.id }
+            fun ids(term: String) = dictionary.find(term).senses.map { it.id }.filter { ':' !in it }
             assertEquals(listOf("bank-money", "bank-river"), ids(" ＢＡＮＫ "))
             assertEquals(listOf("man", "fine"), ids("大丈夫"))
             assertEquals(listOf("eat"), ids("食べました"))
@@ -40,15 +42,64 @@ class DictionaryTest {
 
     @Test fun aliasesAreDeduplicatedAndRepeatedLookupsStayInMemory() {
         LocalDictionary(RuntimeEnvironment.getApplication()).use { dictionary ->
-            val result = dictionary.find("b")
+            val prefix = if (BuildConfig.FULL_LEXICON) "librar" else "b"
+            val result = dictionary.find(prefix)
             assertFalse(result.exact)
             assertEquals(5, result.senses.size)
             assertEquals(5, result.senses.distinctBy { it.id }.size)
-            assertSame(result, dictionary.find(" Ｂ "))
-            val exact = dictionary.find("bank")
+            assertSame(result, dictionary.find(" " + prefix.uppercase() + " "))
+            val exact = dictionary.find("食べました")
             assertTrue(exact.exact)
-            assertSame(exact, dictionary.find("BANK"))
-            assertEquals(listOf("letter", "paper"), dictionary.find("手紙").senses.map { it.id })
+            assertSame(exact, dictionary.find(" 食べました "))
+            assertEquals(listOf("letter", "paper"), dictionary.find("手紙").senses.take(2).map { it.id })
+        }
+    }
+
+    @Test fun licensedDictionariesAreLocalAndSeparate() {
+        val context = RuntimeEnvironment.getApplication()
+        LocalDictionary(context).use { dictionary ->
+            if (!BuildConfig.FULL_LEXICON) {
+                assertFalse(dictionary.find("海豚").exact)
+                return
+            }
+            val results = dictionary.find("海豚")
+            assertTrue(results.exact)
+            assertTrue(results.senses.any { it.id.startsWith("cc:") && it.en == "dolphin" && it.ja.isEmpty() })
+            assertTrue(results.senses.any { it.id.startsWith("jm:") && "いるか" in it.ja && it.zh.isEmpty() })
+            assertTrue(dictionary.find("ｵﾆｷﾞﾘ").senses.any { "rice ball" in it.en })
+            assertTrue(dictionary.find("yu3 zhou4").senses.any { it.zh == "宇宙" })
+            assertTrue(dictionary.find("人工智能").senses.any { "artificial intelligence" in it.en })
+            for (query in listOf("海豚", "dolphin", "ドルフィン")) {
+                assertTrue(query, dictionary.find(query).senses.any {
+                    it.id == "wn:02068974-n" && it.zh == "海豚" && it.en == "dolphin" && "ドルフィン" in it.ja
+                })
+            }
+            assertTrue(dictionary.find("mice").senses.any { it.id.startsWith("wn:") && "mouse" in it.en })
+            assertTrue(dictionary.find("bank").senses.size > 10)
+            assertTrue(dictionary.find("bank").senses.none { "bankrupt" in it.en })
+        }
+    }
+
+    @Test fun creditsRemainAccessibleFromSearch() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            activity.findViewById<View>(R.id.sources).performClick()
+            val list = ShadowAlertDialog.getLatestAlertDialog()
+            if (BuildConfig.FULL_LEXICON) {
+                shadowOf(list).clickOnItem(0)
+                val page = ShadowAlertDialog.getLatestAlertDialog()
+                val text = page.findViewById<TextView>(android.R.id.message).text.toString()
+                for (source in listOf("JMdict", "CC-CEDICT", "WordNet", "CC BY-SA 4.0")) {
+                    assertTrue(source, source in text)
+                }
+                page.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                shadowOf(Looper.getMainLooper()).idle()
+                assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing)
+            } else assertTrue(list.isShowing)
+            assertNull(shadowOf(activity).nextStartedActivity)
+        } finally {
+            controller.pause().stop().destroy()
         }
     }
 

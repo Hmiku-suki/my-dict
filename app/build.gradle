@@ -3,6 +3,12 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def lexiconDir = rootProject.file('build/lexicon/assets')
+def full = providers.gradleProperty('fullLexicon').map {
+    if (!(it in ['true', 'false'])) throw new GradleException('Use -PfullLexicon=true or false')
+    it.toBoolean()
+}.getOrElse(lexiconDir.exists())
+
 android {
     namespace 'cn.sanyu.dictionary'
     compileSdk 35
@@ -10,8 +16,13 @@ android {
         applicationId 'cn.sanyu.dictionary'
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '0.3.0'
+        versionCode 4
+        versionName '0.4.0'
+        buildConfigField 'boolean', 'FULL_LEXICON', full.toString()
+    }
+    buildFeatures { buildConfig true }
+    if (full) {
+        sourceSets.main.assets.srcDir(lexiconDir)
     }
     // The pack is internally compressed. openFd requires a stored ZIP entry.
     androidResources { noCompress += 'syd' }
@@ -35,4 +46,31 @@ android {
 dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
+}
+
+if (full) {
+    def verifyLexicon = tasks.register('verifyLexicon') {
+        inputs.dir(lexiconDir)
+        inputs.file(rootProject.file('data/sources.lock.json'))
+        doLast {
+            def parser = new groovy.json.JsonSlurper()
+            def manifest = parser.parse(new File(lexiconDir, 'manifest.json'))
+            def locked = parser.parse(rootProject.file('data/sources.lock.json'))
+            if (manifest.sources != locked) throw new GradleException('Lexicon source lock mismatch')
+            def expected = ['cedict.syd', 'jmdict.syd', 'wordnet.syd',
+                            'licenses/sources.txt', 'licenses/edrdg.html', 'licenses/jmproject.html',
+                            'licenses/cc.txt', 'licenses/cow.txt', 'licenses/pwn.txt', 'licenses/wnja.txt']
+            if (manifest.sha256.keySet() != expected.toSet()) throw new GradleException('Incomplete lexicon manifest')
+            expected.each { name ->
+                def hash = java.security.MessageDigest.getInstance('SHA-256')
+                new File(lexiconDir, name).withInputStream { stream ->
+                    stream.eachByte(65536) { bytes, size -> hash.update(bytes, 0, size) }
+                }
+                if (hash.digest().encodeHex().toString() != manifest.sha256[name]) {
+                    throw new GradleException("Damaged lexicon asset: $name")
+                }
+            }
+        }
+    }
+    tasks.named('preBuild').configure { dependsOn(verifyLexicon) }
 }
