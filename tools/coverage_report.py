@@ -10,7 +10,7 @@ from trilingual import authored
 
 
 def measure(old, current):
-    # v0.6.1 and v0.7 share the same authored TSV files. Use exact old lookup
+    # v0.6.1 through v0.8 share the same authored TSV files. Use exact old lookup
     # keys (including readings and spelling aliases), never prefix suggestions.
     extras = {term for _, terms in authored() for term in terms}
     japanese = re.compile("[一-鿿ぁ-ヺ々ー]+")

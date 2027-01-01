@@ -1,12 +1,14 @@
-# 三语词典 · Android v0.7.0
+# 三语词典 · Android v0.8.0
 
 打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。右上角的月亮或太阳按钮可选择「跟随系统」「日间模式」「夜间模式」。默认跟随系统，手动选择会保存在本机。切换外观时保留当前搜索词。
 
-[v0.7 的数据、授权和验证范围](docs/v0.7.md) · [上一版公开测试包](https://github.com/Hmiku-suki/my-dict/releases/tag/v0.6.0)
+[v0.8 的补译明细、授权和验证](docs/v0.8.md) · [上一版公开测试包](https://github.com/Hmiku-suki/my-dict/releases/tag/v0.6.0)
 
 **完整词库版**只需一个离线索引。输入「焼き芋」「やきいも」「烤红薯」或「roasted sweet potato」，都能看到同一条中日英释义。查词页按含义展示，数据来源、改动说明与许可在右上角「关于」里。
 
-**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v0.7 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
+**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v0.8 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
+
+**v0.8 补齐 58,244 条双语记录的第三种语言。** 保留 898,304 条原记录，三语字段齐全的记录从 276,342 条增至 334,586 条（37.25%）。 其中原有 19,066 个待补中文的日英义项已补 9,259 个，剩余 9,807 个。试试「猫に小判」「モード」「milk tea」「辞書」。统计按来源义项计数，包含标注为名称直译的专名。字段齐全不代表已经逐条审校。
 
 ## 速览和全部
 
@@ -67,11 +69,13 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 
 ## 第三方来源
 
-新增的日中释义来自 [Jitendex](https://jitendex.org/) 对应的[社区中文译本](https://github.com/greyindex/jitendex-yomitan-zh)，按 CC BY-SA 4.0 分发，含模型翻译和模型复核。部分专名取自 [Wikidata](https://www.wikidata.org/) 的 CC0 结构化标签，快照保留实体编号。语言字段齐全并不保证译文正确。参见[取舍规则](docs/v0.7.md)。
+新增的日中释义来自 [Jitendex](https://jitendex.org/) 对应的[社区中文译本](https://github.com/greyindex/jitendex-yomitan-zh)，按 CC BY-SA 4.0 分发，含模型翻译和模型复核。部分专名取自 [Wikidata](https://www.wikidata.org/) 的 CC0 结构化标签，快照保留实体编号。语言字段齐全并不保证译文正确。参见[取舍规则](docs/v0.8.md)。
 
 真实词库版使用 [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) 社区维护、MDBG 发布的中英数据，以及 James William BREEN 与 Electronic Dictionary Research and Development Group 享有版权的 [JMdict](https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html) 日英数据。两份词典经筛选、索引和压缩，分别按照 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分发。另请参阅 [EDRDG 许可及更新要求](https://www.edrdg.org/edrdg/licence.html)。
 
 [中文维基词典](https://zh.wiktionary.org/)和[日文维基词典](https://ja.wiktionary.org/)的文字由各自贡献者提供，使用 [Kaikki.org](https://kaikki.org/) 的原始 Wiktextract 导出。经过筛选、按义拆分、编索引和压缩，改编包按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布。评测语料来源和许可见 [data/eval](data/eval/README.md)。
+
+英文维基词典贡献者的同义项翻译表和日文维基百科贡献者的多语标题链接用于离线交叉核对。相关新增对译按 CC BY-SA 4.0 分发，原始快照、许可和逐条核对办法见 [v0.8 补译记录](docs/v0.8.md)。
 
 WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许可提供。第三方词库与代码许可分开。许可全文、来源链接、改动说明和项目文档在 APK 及独立词库包中均可离线读取。各词包边界和发行注意事项见[授权记录](docs/lexicons.md)。
 

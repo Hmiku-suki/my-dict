@@ -16,7 +16,7 @@ fun main(args: Array<String>) {
     val dir = File("build/lexicon/assets")
     val files = listOf(File(dir, "trilingual.syd"))
     val extra = "--extra" in args
-    val version = if (extra) "extra" else "v07"
+    val version = if (extra) "extra" else "v08"
     val readers = files.map { PackedLexicon(it.inputStream().channel, 0, it.length(), 1024 * 1024 / files.size, prefixWindow = 64) }
     val japaneseTargets = File("data/eval/zh-ja.tsv").readLines().associate {
         it.substringBefore('\t') to it.substringAfter('\t')

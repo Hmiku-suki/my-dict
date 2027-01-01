@@ -1,16 +1,19 @@
 """Project all approved sources into one address space, preserving stable sense IDs."""
 from contextlib import closing
+import json
 import sqlite3
 
 from align import augment
 from build_dictionary import ROOT, FIELDS, create_tables, digest, entries, keys
 from build_phrases import expressions
+from fill_gaps import fill
 from pack import pack
 from verify_pack import verify
 
 
 def local_hashes():
-    return {name: digest(ROOT / "data" / name) for name in ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv")}
+    names = ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv", "jm-zh-v08.tsv", "wn-zh-v08.tsv")
+    return {name: digest(ROOT / "data" / name) for name in names}
 
 
 def authored():
@@ -19,7 +22,7 @@ def authored():
     yield from expressions()
 
 
-def integrate(output, assets):
+def integrate(output, assets, folder, proposals, sources):
     path = output / "trilingual.db"
     path.unlink(missing_ok=True)
     with closing(sqlite3.connect(path)) as db:
@@ -27,6 +30,9 @@ def integrate(output, assets):
         db.execute("PRAGMA cache_size = -131072")
         with db:
             db.executemany("INSERT INTO metadata VALUES(?,?)", local_hashes().items())
+            db.executemany("INSERT INTO metadata VALUES(?,?)", (
+                (name, json.dumps(info, sort_keys=True)) for name, info in sources.items()
+                if name.startswith(("enwiktionary-", "jawiki-"))))
             for number, (row, terms) in enumerate(authored(), 1):
                 db.execute("INSERT INTO senses VALUES(?,?,?,?,?,?,?,?,?)", (number, *row))
                 db.executemany("INSERT INTO lookup VALUES(?,?)", [(term, number) for term in terms])
@@ -41,6 +47,8 @@ def integrate(output, assets):
             db.execute("DETACH DATABASE src")
         with db:
             linked = augment(db, output / "alignments.tsv")
+        with db:
+            coverage = fill(db, output, folder, proposals)
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("Combined database failed integrity check")
         total, complete = db.execute("SELECT count(*),sum(zh<>'' AND en<>'' AND ja<>'') FROM senses").fetchone()
@@ -48,4 +56,4 @@ def integrate(output, assets):
     dest = assets / "trilingual.syd"
     pack(path, dest)
     verify(path, dest)
-    return dict(records=total, complete=complete, keys=terms, postings=postings, filled=linked, bytes=dest.stat().st_size)
+    return dict(records=total, complete=complete, keys=terms, postings=postings, filled=linked, coverage=coverage, bytes=dest.stat().st_size)

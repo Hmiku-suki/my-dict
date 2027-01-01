@@ -89,5 +89,40 @@
     "license": "CC BY-SA 4.0",
     "url": "https://raw.githubusercontent.com/greyindex/jitendex-yomitan-zh/64409f025ea4a3f8ad830e6678ad325c8b016405/reports/2026-09-27/uncertain.csv",
     "sha256": "f17391c9ad9db1226fbea7cc771ff9a27d6f0c2c8cb46ee72f213961cb814a5c"
+  },
+  "enwiktionary-en.gz": {
+    "name": "English Wiktionary contributors, via Kaikki.org / Wiktextract",
+    "version": "2026-10-01 / 2026-10-30",
+    "license": "CC BY-SA 4.0",
+    "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+    "sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
+  },
+  "jawiki-20261201-langlinks.sql.gz": {
+    "name": "Japanese Wikipedia contributors, langlinks",
+    "version": "2026-12-01",
+    "license": "CC BY-SA 4.0",
+    "url": "https://dumps.wikimedia.org/jawiki/20261201/jawiki-20261201-langlinks.sql.gz",
+    "sha256": "4f7a0ecebbfdfd38c0639cebdf2bbc55277d6ec425627721805ee2e76657842e"
+  },
+  "jawiki-20261201-page.sql.gz": {
+    "name": "Japanese Wikipedia contributors, page",
+    "version": "2026-12-01",
+    "license": "CC BY-SA 4.0",
+    "url": "https://dumps.wikimedia.org/jawiki/20261201/jawiki-20261201-page.sql.gz",
+    "sha256": "dc19d15c3fcfd980629c0649ca1d1e9520c90d3ac270b48490a9d757bd2bc964"
+  },
+  "jawiki-20261201-page_props.sql.gz": {
+    "name": "Japanese Wikipedia contributors, page_props",
+    "version": "2026-12-01",
+    "license": "CC BY-SA 4.0",
+    "url": "https://dumps.wikimedia.org/jawiki/20261201/jawiki-20261201-page_props.sql.gz",
+    "sha256": "0482368aae44d6eb58a26ce8580403cbe6fe6d064f1cc5a0eb5ca24b76e32160"
+  },
+  "jawiki-20261201-redirect.sql.gz": {
+    "name": "Japanese Wikipedia contributors, redirect",
+    "version": "2026-12-01",
+    "license": "CC BY-SA 4.0",
+    "url": "https://dumps.wikimedia.org/jawiki/20261201/jawiki-20261201-redirect.sql.gz",
+    "sha256": "720b23914e6270a5a3a0e41fee73100f4ba8a55cb7a22cac32676f20d4b71f41"
   }
 }

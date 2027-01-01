@@ -300,7 +300,15 @@ class MainActivity : Activity() {
         senses.forEachIndexed { index, sense ->
             if (index > 0 || source != null) box.divider()
             if (!sense.authored) {
-                box.externalSummary(sense, key)
+                // An enriched record may repeat the word already shown above the definitions.
+                // Keep a different spelling or reading visible even for the same search key.
+                val repeated = source?.takeIf { language ->
+                    val (word, reading) = sense.summaryForm(language, key)
+                    val header = authored.first()
+                    sense.complete && word == header.word(language) &&
+                        (reading.isEmpty() || reading == header.reading(language))
+                }
+                box.externalSummary(sense, key, repeated)
                 return@forEachIndexed
             }
             val primary = targets.first()
@@ -325,7 +333,7 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun LinearLayout.externalSummary(sense: Sense, key: String) {
+    private fun LinearLayout.externalSummary(sense: Sense, key: String, repeated: Language?) {
         val direction = sense.direction(key)
         if (direction != null) {
             val (from, to) = direction
@@ -346,13 +354,12 @@ class MainActivity : Activity() {
             return
         }
         val network = sense.label.startsWith("WordNet")
-        val languages = Language.entries.filter { sense.word(it).isNotEmpty() }
+        val languages = Language.entries.filter { it != repeated && sense.word(it).isNotEmpty() }
         if (sense.label.startsWith("整词反查候选") || network && sense.id.startsWith("wn:")) {
             addView(label(sense.caption, 13, muted, true).apply { setPadding(0, 9.dp, 0, 0) })
         }
         for (language in languages) {
-            val (word, reading) = if (language == Language.JA) sense.shortJapanese(key)
-                else sense.word(language) to sense.reading(language)
+            val (word, reading) = sense.summaryForm(language, key)
             val primary = language == Language.ZH && sense.complete
             val extra = if (network && languages.size > 1) "" else reading
             translation(language.title, word, extra, if (primary) 21 else 17, primary, compact = true)

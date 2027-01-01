@@ -62,7 +62,7 @@ def paired(en, zh):
             yield " / ".join(a), tuple(dict.fromkeys(b))
 
 
-def candidates(folder):
+def candidates(folder, *, include_review=False):
     """Key on sequence, spelling, reading and the ENTIRE English gloss group."""
     with (folder / "jitendex-review.csv").open(encoding="utf-8-sig", newline="") as stream:
         excluded = {int(row["jmdict_id"]) for row in csv.DictReader(stream)}
@@ -78,7 +78,7 @@ def candidates(folder):
                 if en is None or zh is None:
                     raise ValueError("Different term counts in " + name)
                 sequence = en[6]
-                if sequence <= 0 or sequence in excluded:
+                if sequence <= 0 or (sequence in excluded and not include_review):
                     continue
                 for group, meaning in paired(en, zh):
                     meanings[(sequence, en[0], en[1] or en[0], group)].add(meaning)
@@ -110,8 +110,8 @@ def resolve(lookup, seq, word, english):
     return "、".join(t for t in first if all(t in choice for choice in matches))
 
 
-def corrections():
-    with (ROOT / "data/jm-zh.tsv").open(encoding="utf-8") as stream:
+def corrections(name="jm-zh.tsv"):
+    with (ROOT / "data" / name).open(encoding="utf-8") as stream:
         result = {}
         for row in csv.DictReader(stream, delimiter="\t"):
             if row["id"] in result or not HAN.search(row["zh"]) or BAD.search(row["zh"]):
@@ -120,8 +120,9 @@ def corrections():
         return result
 
 
-def enrich(folder, db):
-    lookup, excluded = candidates(folder)
+def enrich(folder, db, proposals):
+    from reconcile import disputes, rerank
+    lookup, excluded = candidates(folder, include_review=True)
     stats = Counter(excluded_ids=len(excluded))
     edits = corrections()
     records = db.execute("SELECT ordinal,id,ja,en FROM senses ORDER BY ordinal").fetchall()
@@ -134,7 +135,7 @@ def enrich(folder, db):
                 raise ValueError("Recheck changed JM sense: " + wid)
             stats["editorial"] += 1
         else:
-            translation = resolve(lookup, seq, word, english)
+            translation = "" if seq in excluded else resolve(lookup, seq, word, english)
         if not translation:
             reason = "upstream_review" if seq in excluded else "no_unique_match"
             stats[reason] += 1
@@ -149,4 +150,5 @@ def enrich(folder, db):
         stats["translated"] += 1
     if edits:
         raise ValueError("Missing corrected JM senses: " + str(sorted(edits)))
+    proposals.update(rerank(lookup, disputes(folder), pending, records))
     return stats, pending
