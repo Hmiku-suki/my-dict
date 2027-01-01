@@ -1,4 +1,4 @@
-"""Check every original field and posting against v0.7 or v0.8, then export the evidence and backlog."""
+"""Check every original field and posting against a previous version, then export the evidence and backlog."""
 import argparse
 from collections import Counter
 from contextlib import closing
@@ -55,6 +55,42 @@ def audit(db, changes, stats, since_v08=False):
     print(f"Verified {same} original records, all old postings, {count} changed fields and {len(expressions)} direct phrases.")
 
 
+def audit_v1(baseline, folder, stats, titles, tables):
+    """Replay the upgrade on a private v0.9 copy. Compare every field and index entry."""
+    from tempfile import TemporaryDirectory
+    from shutil import copyfile
+    from trilingual import local_hashes, upgrade
+    from fill_gaps import gaps
+
+    previous = json.loads((baseline / "assets/manifest.json").read_text(encoding="utf-8"))
+    current = json.loads((folder / "assets/manifest.json").read_text(encoding="utf-8"))
+    local = local_hashes()
+    if (current["local"] != local or current["sources"] != previous["sources"]
+            or previous["stats"]["trilingual"]["records"] != 898464
+            or any(local.get(k) != v for k, v in previous["local"].items())):
+        raise ValueError("Expected matching v0.9 sources and v1.0 inputs")
+    with TemporaryDirectory(dir=folder) as temp:
+        path = Path(temp) / "expected.db"
+        copyfile(baseline / "trilingual.db", path)
+        with closing(sqlite3.connect(path.resolve().as_uri(), uri=True)) as db:
+            db.execute("PRAGMA cache_size=-131072")
+            with db:
+                db.executemany("INSERT OR REPLACE INTO metadata VALUES(?,?)", local.items())
+                replay = upgrade(db, titles, tables)
+                replay["remaining"] = dict(gaps(db))
+            if replay != stats["v1"]:
+                raise ValueError("Audit totals differ")
+            db.execute("ATTACH DATABASE ? AS actual", ((folder / "trilingual.db").resolve().as_uri() + "?mode=ro",))
+            for table in ("metadata", "senses", "lookup"):
+                for a, b in (("main", "actual"), ("actual", "main")):
+                    if db.execute(f"SELECT * FROM {a}.{table} EXCEPT SELECT * FROM {b}.{table} LIMIT 1").fetchone():
+                        raise ValueError("Unexpected difference in " + table)
+            if db.execute("SELECT count(*),sum(zh<>'' AND en<>'' AND ja<>'') FROM senses").fetchone() != (
+                    stats["records"], stats["complete"]):
+                raise ValueError("Coverage mismatch")
+    print("Verified v0.9 upgrade, every field, posting and metadata row.", stats["v1"])
+
+
 def export(baseline, folder=OUTPUT, sources=SOURCE):
     def read(name):
         with (folder / name).open(encoding="utf-8", newline="") as stream:
@@ -63,6 +99,9 @@ def export(baseline, folder=OUTPUT, sources=SOURCE):
     assets = folder / "assets"
     manifest = json.loads((assets / "manifest.json").read_text(encoding="utf-8"))
     stats = manifest["stats"]["trilingual"]
+    if "v1" in stats:
+        from web_terms import entities, translation_tables
+        return audit_v1(baseline, folder, stats, entities(sources), translation_tables(sources))
     header, *changes = read("coverage.tsv")
     with closing(sqlite3.connect((folder / "trilingual.db").as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("ATTACH DATABASE ? AS old", ((baseline.resolve() / "trilingual.db").as_uri() + "?mode=ro",))
@@ -120,7 +159,7 @@ def export(baseline, folder=OUTPUT, sources=SOURCE):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("baseline", type=Path, help="directory containing the v0.7 or v0.8 trilingual.db")
+    cli.add_argument("baseline", type=Path, help="directory containing the previous trilingual.db (v0.9 for v1)")
     cli.add_argument("--source", type=Path, default=SOURCE)
     args = cli.parse_args()
     export(args.baseline, sources=args.source)

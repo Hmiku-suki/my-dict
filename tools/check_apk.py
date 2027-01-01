@@ -27,7 +27,7 @@ def check(path, full=False):
                      "licenses/edrdg.html", "licenses/jmproject.html", "licenses/cc.txt",
                      "licenses/cow.txt", "licenses/pwn.txt", "licenses/wnja.txt"}
             stats = manifest["stats"]["trilingual"]
-            if manifest.get("local") != local_hashes() or not stats["complete"] or not stats.get("coverage", {}).get("added"):
+            if manifest.get("local") != local_hashes() or not stats["complete"] or not stats.get("v1", {}).get("links", {}).get("added"):
                 raise ValueError("Outdated lexicon or missing trilingual records")
             if sorted(assets) != sorted([*names, "manifest.json"]) or names != set(manifest["sha256"]):
                 raise ValueError("Missing pack or license")

@@ -293,13 +293,86 @@ class DictionaryTest {
         assertFalse(original.isReverse(normalize("バー")))
     }
 
+    @Test fun searchFormsKeepTheLiteralQueryAndVerifyTheMatchOffline() {
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            for ((query, spelling, id) in listOf(
+                Triple("GAKKOU", "がっこう", "school"), Triple("gakkō", "がっこう", "school"),
+                Triple("konnichiwa", "こんにちは", "hello"), Triple("kōhī", "こーひー", "coffee"),
+                Triple("taberu", "たべる", "eat"), Triple("图書館", "図書館", "library")
+            )) {
+                val hit = dict.find(query)
+                assertFalse(query, hit.exact)
+                assertEquals(query, spelling, hit.matchedForm)
+                assertEquals(query, id, hit.senses.first().id)
+                assertEquals(query, dict.find(spelling).senses, hit.senses)
+            }
+            val exact = dict.find("apple")
+            assertTrue(exact.exact)
+            assertNull(exact.matchedForm)
+            assertTrue(exact.suggestions.isEmpty())
+            for ((typo, expected) in listOf("applle" to "apple", "bnak" to "bank", "libary" to "library")) {
+                val hit = dict.find(typo)
+                assertFalse(hit.resolved)
+                assertEquals(typo, expected, hit.suggestions.first())
+            }
+            assertTrue(dict.find("libr").suggestions.isEmpty())
+            assertTrue(dict.find("zzzzzzzzzzzzzzzzzzzzzzzzzz").suggestions.isEmpty())
+        }
+    }
+
+    @Test fun commonReadingsAndConjugationsPreserveTheOtherSenses() {
+        if (!BuildConfig.FULL_LEXICON) return
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            val exact = dict.find("suki")
+            assertTrue(exact.exact)
+            assertEquals(listOf("すき"), exact.suggestions)
+            val likes = dict.find("すき")
+            assertEquals("好き", likes.senses.first().japaneseHead)
+            assertTrue(likes.senses.any { it.japaneseHead == "隙" })
+            for ((key, words) in listOf("はし" to listOf("橋", "箸", "端"), "かみ" to listOf("紙", "神", "髪"))) {
+                val hit = dict.find(key)
+                assertEquals(key, words, hit.meanings.summary(key).map { it.japaneseHead })
+                assertTrue(hit.meanings.size > 3)
+            }
+            val reading = dict.find("yomimashita")
+            assertEquals("よみました", reading.matchedForm)
+            assertEquals("読む", reading.senses.first().japaneseHead)
+            assertTrue(reading.senses.any { it.japaneseHead == "詠む" })
+            assertEquals("遊ぶ", dict.find("遊んじゃった").baseForms.first())
+            assertEquals("勉強", dict.find("勉强しました").baseForms.first())
+        }
+    }
+
+    @Test fun selectingASpellingStartsANewLookupOnTheDevice() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            val input = activity.findViewById<EditText>(R.id.query)
+            input.setText("applle")
+            activity.waitFor("你想查的是")
+            assertEquals("applle", input.text.toString())
+            activity.waitFor("apple").performClick()
+            activity.waitFor("苹果")
+            assertEquals("apple", input.text.toString())
+            input.setText("gakkou")
+            activity.waitFor("罗马音 · がっこう")
+            activity.waitFor("学校")
+            assertEquals("gakkou", input.text.toString())
+            assertNull(shadowOf(activity).nextStartedActivity)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test fun fallbackRequiresAValidLemmaAndPartOfSpeech() {
         if (!BuildConfig.FULL_LEXICON) return
         LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
             for ((word, lemma) in listOf("泳ぎませんでした" to "泳ぐ", "読みました" to "読む",
                     "遊んでいます" to "遊ぶ", "書いた" to "書く", "行っている" to "行く",
                     "勉強しました" to "勉強", "来ません" to "来る", "高くなかった" to "高い",
-                    "食べていました" to "食べる", "見なかった" to "見る")) {
+                    "食べていました" to "食べる", "見なかった" to "見る", "食べさせられました" to "食べる",
+                    "読ませられなかった" to "読む", "高くありませんでした" to "高い",
+                    "見れば" to "見る", "静かでした" to "静か")) {
                 val hit = dict.find(word)
                 assertTrue("$word -> " + hit.baseForms, lemma in hit.baseForms ||
                     hit.exact && hit.senses.any { lemma in it.ja })
@@ -492,7 +565,7 @@ class DictionaryTest {
     @Test fun allPairedExamplesAreSearchableAndOrderedBySpelling() {
         val ctx = RuntimeEnvironment.getApplication()
         val comparisons = ctx.resources.comparisons()
-        assertEquals(12, comparisons.values.map { pair -> pair.map { it.word }.toSet() }.distinct().size)
+        assertEquals(if (BuildConfig.FULL_LEXICON) 26 else 12, comparisons.values.map { pair -> pair.map { it.word }.toSet() }.distinct().size)
         assertNull(comparisons["水"])
         LocalDictionary(ctx).use { dict ->
             comparisons.forEach { (key, pair) ->

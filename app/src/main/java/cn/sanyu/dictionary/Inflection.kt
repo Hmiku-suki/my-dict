@@ -4,17 +4,42 @@ private data class Form(val word: String, val tag: String)
 private val iRow = "いきぎしちにびみり"
 private val aRow = "わかがさたなばまら"
 private val endings = "うくぐすつぬぶむる"
-private val polite = listOf("ませんでした", "ました", "ません", "ましょう", "ます", "たい", "たかった")
-private val negative = listOf("なかった", "なくて", "ない")
-private val adjectival = listOf("くなかった", "くありません", "かったです", "くない", "かった", "くて")
-private val teForms = listOf("ていませんでした", "ていました", "ています", "ている", "ていた", "てください", "て", "た")
+private val eRow = "えけげせてねべめれ"
+private val polite = listOf("ませんでした", "ました", "ません", "ましょう", "ます", "たいです", "たい", "たかった")
+private val negative = listOf("なかったです", "なかった", "なくて", "ないです", "なければ", "ない")
+private val adjectival = listOf("くありませんでした", "くありません", "くなかったです", "くなかった", "くないです",
+    "かったです", "くない", "かったら", "かった", "くて", "ければ")
+private val nominal = listOf("ではありませんでした", "じゃありませんでした", "ではありません", "じゃありません",
+    "ではなかった", "じゃなかった", "ではない", "じゃない", "でした", "です")
+private val teForms = listOf("ていませんでした", "ていました", "ています", "ていなかった", "ていない",
+    "てください", "てしまいました", "てしまった", "てしまう", "ている", "ていた", "てる", "たり",
+    "たら", "たことがある", "て", "た")
 
 private fun japanese(word: String): List<Form> = buildList {
     fun base(text: String, tag: String) {
         if (text.length >= 2 && text != word) add(Form(text, tag))
     }
+    fun voice(text: String) {
+        // Remove causative and passive auxiliaries before recovering a verb stem.
+        for (suffix in listOf("させられ", "され", "られ", "させ", "せられ", "れ", "せ")) {
+            if (!text.endsWith(suffix)) continue
+            val stem = text.removeSuffix(suffix)
+            if (stem.isEmpty()) continue
+            if (suffix == "させられ" || suffix == "られ" || suffix == "させ") {
+                base(stem + "る", if (stem.endsWith("来")) "Kuru" else "Ichidan")
+            }
+            val index = aRow.indexOf(stem.last())
+            if (index >= 0) base(stem.dropLast(1) + endings[index], "Godan")
+            if (stem.endsWith("さ") || (stem.endsWith("させ") && suffix == "られ")) {
+                val noun = if (stem.endsWith("さ")) stem.dropLast(1) else stem.dropLast(2)
+                base(noun + "する", "suru")
+                base(noun, "suru")
+            }
+        }
+    }
     fun stem(text: String, row: String) {
         if (text.isEmpty()) return
+        voice(text)
         val index = row.indexOf(text.last())
         if (index >= 0) base(text.dropLast(1) + endings[index], "Godan")
         if (text.endsWith("し")) {
@@ -25,18 +50,34 @@ private fun japanese(word: String): List<Form> = buildList {
         base(text + "る", if (text.endsWith("来")) "Kuru" else "Ichidan")
     }
     adjectival.firstOrNull(word::endsWith)?.let { base(word.removeSuffix(it) + "い", "keiyoushi") }
+    nominal.firstOrNull(word::endsWith)?.let {
+        base(word.removeSuffix(it), "keiyodoshi")
+        base(word.removeSuffix(it), "keiyoushi")
+    }
+    if (word.endsWith("れば") && word.length >= 3) base(word.dropLast(2) + "る", "Ichidan")
+    if (word.endsWith("ば") && word.length > 2) {
+        val i = eRow.indexOf(word[word.length - 2])
+        if (i >= 0) base(word.dropLast(2) + endings[i], "Godan")
+    }
+    if (word.endsWith("る")) voice(word.dropLast(1))
     polite.firstOrNull(word::endsWith)?.let { stem(word.removeSuffix(it), iRow) }
     negative.firstOrNull(word::endsWith)?.let { stem(word.removeSuffix(it), aRow) }
+    val expanded = when {
+        word.endsWith("ちゃった") -> word.dropLast(4) + "てしまった"
+        word.endsWith("じゃった") -> word.dropLast(4) + "でしまった"
+        else -> word
+    }
     for (suffix in teForms) {
         val voiced = (if (suffix.first() == 'た') "だ" else "で") + suffix.drop(1)
-        val isVoiced = word.endsWith(voiced)
-        if (!isVoiced && !word.endsWith(suffix)) continue
-        val text = word.dropLast(suffix.length)
+        val isVoiced = expanded.endsWith(voiced)
+        if (!isVoiced && !expanded.endsWith(suffix)) continue
+        val text = expanded.dropLast(suffix.length)
         val root = text.dropLast(1)
         if (isVoiced) {
             if (text.endsWith("ん")) for (c in "むぶぬ") base(root + c, "Godan")
             if (text.endsWith("い")) base(root + "ぐ", "Godan")
         } else {
+            voice(text)
             when (text.lastOrNull()) {
                 'っ' -> {
                     for (c in "うつる") base(root + c, "Godan")
@@ -59,7 +100,7 @@ private fun japanese(word: String): List<Form> = buildList {
         base(word + "る", "Ichidan")
         base(word + "る", "Godan")
         base(word + "い", "keiyoushi")
-        val eIndex = "えけげせてねべめれ".indexOf(word.last())
+        val eIndex = eRow.indexOf(word.last())
         if (eIndex >= 0) base(word.dropLast(1) + endings[eIndex], "Godan")
         // Some Japanese tokenizers remove the entire final syllable of a godan verb.
         // Require a mixed-script stem and a matching JMdict part of speech below.
@@ -95,23 +136,14 @@ private val separators = Regex("[、。，,！？!?；;…]+")
 private val latin = Regex("[a-z]+")
 private val japaneseText = Regex("[ぁ-ゖ一-鿿ー]*[ぁ-ゖ][ぁ-ゖ一-鿿ー]*")
 
-internal fun search(key: String, packs: List<PackedLexicon>): Results {
-    fun lookup(word: String) = combine(word, packs.map { it.find(word) })
-    val direct = lookup(key)
-    if (direct.exact || key.isEmpty()) return direct
-    val plain = key.replace(separators, "")
-    if (plain.isNotEmpty() && plain != key) {
-        val hit = lookup(plain)
-        if (hit.exact) return hit
-    }
+private fun lemmas(plain: String, lookup: (String) -> Results): Results? {
     val isEnglish = latin.matches(plain)
     val forms = when {
         isEnglish -> english(plain)
         japaneseText.matches(plain) -> japanese(plain)
-        else -> return direct
+        else -> return null
     }
-    val matches = linkedMapOf<String, Sense>()
-    val lemmas = mutableListOf<String>()
+    val matches = mutableListOf<Pair<String, List<Sense>>>()
     for ((word, candidates) in forms.distinct().take(8).groupBy { it.word }) {
         val hit = lookup(word)
         if (!hit.exact) continue
@@ -122,7 +154,6 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
             } else sense.id.startsWith("jm:") && sense.matchesJapanese(word) && candidates.any { it.tag in sense.label }
         }
         if (confirmed.isEmpty()) continue
-        lemmas.add(word)
         val permitted = candidates.filter { candidate ->
             confirmed.any { s -> if (isEnglish) s.id.last() in candidate.tag else candidate.tag in s.label }
         }
@@ -130,7 +161,7 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
             s.id.startsWith("expr:") && !isEnglish &&
                 (normalize(s.ja) == word || normalize(s.kana) == word) &&
                 permitted.any { candidate ->
-                    val pos = if (candidate.tag == "keiyoushi") "日语形容词" else "日语动词"
+                    val pos = if (candidate.tag.startsWith("keiyo")) "日语形容词" else "日语动词"
                     pos in s.label
                 }
         }
@@ -142,11 +173,65 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
                         ("a" in it.tag && " · 形" in s.label)
                 }
                 else -> permitted.any {
-                    if (it.tag == "keiyoushi") " · 形" in s.label else " · 动" in s.label
+                    if (it.tag.startsWith("keiyo")) " · 形" in s.label else " · 动" in s.label
                 }
             }
         }
-        for (s in usage + confirmed.filter { it.complete }.take(1) + translations + confirmed) matches[s.id] = s
+        matches.add(word to (usage + confirmed.filter { it.complete }.take(1) + translations + confirmed))
     }
-    return if (matches.isEmpty()) direct else Results(false, matches.values.toList(), lemmas)
+    if (matches.isEmpty()) return null
+    // 遊んで can also suggest 遊む, an uncommon spelling of 荒む. Prefer a
+    // primary spelling (遊ぶ) over an alternate when both pass the POS check.
+    if (!isEnglish && matches.size > 1) matches.sortBy { (word, candidates) ->
+        if (word.any { it in '一'..'鿿' } && candidates.none { it.id.startsWith("jm:") &&
+                it.japaneseHead == word }) 1 else 0
+    }
+    return Results(false, matches.flatMap { it.second }.distinctBy { it.id }, matches.map { it.first })
+}
+
+internal fun search(key: String, packs: List<PackedLexicon>): Results {
+    fun lookup(word: String) = combine(word, packs.map { it.exact(word) })
+    val direct = combine(key, packs.map { it.find(key) })
+    if (key.isEmpty()) return direct
+    val plain = key.replace(separators, "")
+    val initial = if (direct.exact || plain == key || plain.isEmpty()) direct else lookup(plain)
+    if (initial.exact) {
+        if (initial.senses.all { it.ja.endsWith("の誤記。") || "拼寫錯誤" in it.zh }) {
+            return initial.copy(suggestions = spellingSuggestions(plain, packs))
+        }
+        // Some romanizations also have an English or pinyin entry, e.g. suki.
+        // Offer a separate kana lookup; do not mix it with the literal results.
+        if (plain.length >= 4 && initial.senses.size <= 4) {
+            for (kana in romanizedReadings(plain)) {
+                if (initial.senses.any { it.matchesJapanese(kana) || normalize(it.kana) == kana }) break
+                val hit = lookup(kana)
+                if (hit.exact && hit.senses.any { it.complete && (it.matchesJapanese(kana) || normalize(it.kana) == kana) }) {
+                    return initial.copy(suggestions = listOf(kana))
+                }
+            }
+        }
+        return initial
+    }
+    if (plain.isEmpty()) return direct
+    lemmas(plain, ::lookup)?.let { return it }
+    val readings = romanizedReadings(plain)
+    val alternatives = if (readings.isNotEmpty()) readings else alternateSpellings(plain)
+    for (word in alternatives) {
+        val hit = lookup(word)
+        if (hit.exact) return hit.copy(exact = false, matchedForm = word)
+    }
+    for (word in alternatives) {
+        if (word.any { it in 'ぁ'..'ゖ' }) {
+            lemmas(word, ::lookup)?.let { return it.copy(matchedForm = word) }
+        }
+    }
+    // Prefixes stay stable while typing. Never silently change an input to the
+    // closest English spelling. A tap starts a separate exact lookup instead.
+    if (direct.senses.isNotEmpty()) {
+        if (plain.length < 3 || direct.senses.any {
+                (':' !in it.id || it.id.startsWith("expr:")) && normalize(it.en).startsWith(plain)
+            }) return direct
+        return direct.copy(suggestions = spellingSuggestions(plain, packs).filterNot { it.startsWith(plain) }.take(1))
+    }
+    return direct.copy(suggestions = spellingSuggestions(plain, packs))
 }

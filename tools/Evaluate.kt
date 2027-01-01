@@ -16,7 +16,7 @@ fun main(args: Array<String>) {
     val dir = File(System.getProperty("lexicon.dir", "build/lexicon/assets"))
     val files = listOf(File(dir, "trilingual.syd"))
     val extra = "--extra" in args
-    val version = if (extra) "extra" else "v09"
+    val version = if (extra) "extra" else "v10"
     val readers = files.map { PackedLexicon(it.inputStream().channel, 0, it.length(), 1024 * 1024 / files.size, prefixWindow = 64) }
     val japaneseTargets = File("data/eval/zh-ja.tsv").readLines().associate {
         it.substringBefore('\t') to it.substringAfter('\t')
@@ -26,7 +26,7 @@ fun main(args: Array<String>) {
         if (!extra) {
             var probes = 0
             var top3 = 0
-            for (line in File("data/phrases.tsv").readLines().drop(1)) {
+            for (line in listOf("phrases", "expressions-v1").flatMap { File("data/$it.tsv").readLines().drop(1) }) {
                 val cols = line.split('\t')
                 val id = "expr:" + cols[0]
                 val inputs = cols.slice(2..5) + cols.getOrNull(7).orEmpty().split('|')

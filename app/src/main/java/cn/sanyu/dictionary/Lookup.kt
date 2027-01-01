@@ -16,10 +16,58 @@ internal val Sense.complete get() = zh.isNotBlank() && ja.isNotBlank() && en.isN
 internal fun Sense.matchesJapanese(key: String): Boolean =
     ja.split('；', '【', '】', '、').any { it.isNotEmpty() && normalize(it) == key }
 
-data class Results(val exact: Boolean, val senses: List<Sense>, val baseForms: List<String> = emptyList()) {
+data class Results(
+    val exact: Boolean,
+    val senses: List<Sense>,
+    val baseForms: List<String> = emptyList(),
+    // Non-literal matches retain the exact spelling that was actually looked up.
+    val matchedForm: String? = null,
+    val suggestions: List<String> = emptyList()
+) {
+    internal val resolved get() = exact || matchedForm != null || baseForms.isNotEmpty()
+
     // Suggestions may represent different headwords. Group only resolved matches.
     internal val meanings by lazy {
-        if (exact || baseForms.isNotEmpty()) senses.groupMeanings() else senses.map { Meaning(it) }
+        if (resolved) senses.groupMeanings() else senses.map { Meaning(it) }
+    }
+}
+
+// Only the search worker accesses the result cache. First visits can use all
+// free slots, but only a second lookup moves an entry into the protected LRU.
+internal class ResultCache {
+    private val recent = LinkedHashMap<String, Results>()
+    private val frequent = LinkedHashMap<String, Results>(16, 0.75f, true)
+
+    private var misses = 0
+
+    operator fun get(key: String): Results? {
+        frequent[key]?.let {
+            misses = 0
+            return it
+        }
+        val value = recent.remove(key) ?: return null
+        misses = 0
+        frequent[key] = value
+        if (frequent.size > 8) {
+            val oldest = frequent.keys.first()
+            recent[oldest] = frequent.remove(oldest)!!
+        }
+        return value
+    }
+
+    fun recordMiss(key: String, result: Results) {
+        if (result.senses.size > 10) return
+        // Release stale protected slots after 48 consecutive misses.
+        // Otherwise a new set of 32 words could keep evicting itself forever.
+        if (frequent.isNotEmpty() && ++misses >= 48) frequent.clear()
+        recent[key] = result
+        if (recent.size + frequent.size > 32) recent.remove(recent.keys.first())
+    }
+
+    fun clear() {
+        recent.clear()
+        frequent.clear()
+        misses = 0
     }
 }
 
@@ -54,6 +102,24 @@ private fun Sense.usageRank(key: String): Int = when {
     key == normalize(kana) -> 2
     else -> 1
 }
+
+// Prioritize a few everyday homophones, keeping an alternative spelling
+// ahead of a second definition of the same spelling. These are display hints
+// only for exact readings, never aliases or new translations.
+internal val commonReadings = mapOf(
+    "すき" to listOf("好き", "隙"), "よむ" to listOf("読む", "詠む"),
+    "みる" to listOf("見る", "診る"), "きく" to listOf("聞く", "効く", "菊"),
+    "みず" to listOf("水"), "いく" to listOf("行く"), "きょう" to listOf("今日", "京"),
+    "にほん" to listOf("日本", "二本"), "かく" to listOf("書く", "描く"),
+    "いい" to listOf("いい"), "よい" to listOf("良い", "酔い", "宵"),
+    "はし" to listOf("橋", "箸", "端"), "かみ" to listOf("紙", "神", "髪"),
+    "あつい" to listOf("暑い", "熱い", "厚い"), "あめ" to listOf("雨", "飴"),
+    "かえる" to listOf("帰る", "変える", "蛙"), "きる" to listOf("着る", "切る"),
+    "あう" to listOf("会う", "合う"), "あく" to listOf("開く", "悪", "灰汁"),
+    "とる" to listOf("取る", "撮る", "採る"), "たかい" to listOf("高い", "他界")
+)
+
+internal val Sense.japaneseHead get() = ja.substringBefore('【').substringBefore('、').substringBefore('；')
 
 // Reserve space for different translation directions before displaying further senses.
 internal fun combine(key: String, results: List<Results>): Results {
@@ -100,6 +166,16 @@ internal fun combine(key: String, results: List<Results>): Results {
         if (lead != null && (kana || curated == 0 || lead in ordered.take(3))) {
             ordered.remove(lead)
             ordered.add(curated, lead)
+        }
+        val spellings = commonReadings[key]
+        if (spellings != null) {
+            var position = curated
+            for (head in spellings) {
+                val match = groups["jm"]?.firstOrNull { it.japaneseHead == head && it.complete &&
+                    it.matchesJapanese(key) && "存疑" !in it.zh && "暂译" !in it.zh } ?: continue
+                ordered.remove(match)
+                ordered.add(position++, match)
+            }
         }
         if (!kana && !latin && curated == 0 && lead != null) {
             val chinese = ordered.firstOrNull { it.id.startsWith("cc:") &&

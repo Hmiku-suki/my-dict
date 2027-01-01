@@ -15,4 +15,20 @@
         <item>親友|しんゆう|关系密切的朋友|学生時代の親友 → 学生时代的挚友|亲友|qīnyǒu|亲戚和朋友|走访亲友 → 親戚や友人を訪ねる|close friend|relatives and friends</item>
         <item>湯|ゆ|热水|お湯を沸かす → 烧开水|汤|tāng|煮成的汤汁或汤菜|喝汤 → スープを飲む|hot water|soup</item>
     </string-array>
+    <string-array name="more_contrasts" translatable="false">
+        <item>適当|てきとう|合适、恰当，也可指随便、敷衍|適当な量 → 合适的量 / 適当に答える → 随口回答|适当|shìdàng|符合实际情况，恰到好处|适当休息 → 適度に休む|appropriate, careless|appropriate</item>
+        <item>結構|けっこう|很好、相当。用于回应提议时也可表示够了、不用了|もう結構です → 已经够了，不用了|结构|jiégòu|各部分的组成与排列方式|句子结构 → 文の構造|fine, quite, no thanks|structure</item>
+        <item>人参|にんじん|通常指胡萝卜|人参を切る → 切胡萝卜|人参|rénshēn|一种药用植物，也指它的根|人参茶 → 高麗人参茶|carrot|ginseng</item>
+        <item>留守|るす|外出、不在家，也可指看家|今は留守です → 现在不在家|留守|liúshǒu|留在原处值守|留守办公室 → 事務所で留守番をする|absence from home|stay behind</item>
+        <item>高校|こうこう|高中|高校に通う → 上高中|高校|gāoxiào|高等学校的简称，通常指大学等院校|高校毕业生 → 大学などの卒業生|senior high school|college or university</item>
+        <item>看病|かんびょう|照料病人|母を看病する → 照料生病的母亲|看病|kànbìng|就医，或给病人诊治|去医院看病 → 病院に行く|nurse a sick person|see a doctor, treat a patient</item>
+        <item>用意|ようい|准备、备好|食事を用意する → 准备饭菜|用意|yòngyì|做某事的意图|明白他的用意 → 彼の意図が分かる|preparation|intention</item>
+        <item>料理|りょうり|烹饪、菜肴|料理が得意だ → 擅长做菜|料理|liàolǐ|处理、照料，也指菜肴|料理家务 → 家事をこなす|cooking, cuisine|manage, take care of, cuisine</item>
+        <item>皮肉|ひにく|讽刺、挖苦，或事与愿违的巧合|皮肉を言う → 说风凉话|皮肉|píròu|皮肤和肌肉|皮肉伤 → 軽い外傷|irony, sarcasm|flesh</item>
+        <item>得意|とくい|拿手、擅长，也可表示自豪|数学が得意です → 我擅长数学|得意|déyì|称心、满意或自鸣得意|十分得意 → とても満足している|be good at, be proud of|pleased, self-satisfied</item>
+        <item>床|ゆか|房间的地板|床を拭く → 擦地板|床|chuáng|供人睡卧的家具|铺床 → ベッドを整える|floor|bed</item>
+        <item>約束|やくそく|约定、承诺|約束を守る → 遵守约定|约束|yuēshù|限制言行，使其遵守规定|约束自己 → 自分を律する|promise, appointment|restrain, restrict</item>
+        <item>上手|じょうず|擅长、技术好|歌が上手だ → 唱歌唱得好|上手|shàngshǒu|开始动手做，或开始掌握|很容易上手 → すぐに慣れる|skillful|start doing, get the hang of</item>
+        <item>大事|だいじ|重要、珍贵，也可指严重的事|体を大事にする → 保重身体|大事|dàshì|重要的事情|人生大事 → 人生の一大事|important, precious|major event</item>
+    </string-array>
 </resources>

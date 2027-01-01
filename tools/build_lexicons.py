@@ -157,6 +157,15 @@ https://ja.wikipedia.org/wiki/ · https://dumps.wikimedia.org/jawiki/20261201/
 增补使用中文标题、重定向和跨语言链接，部分转为简体。实体编号见 data/jm-zh-v09.tsv。项目另有模型补译，非人工审定，专有名称可能为直译或暂译。
 https://github.com/Hmiku-suki/my-dict/blob/main/docs/v0.9.md
 
+v1.0 · 校订及补译、术语对照、三语用法卡 · CC BY-SA 4.0
+英文维基词典贡献者，Kaikki.org / Wiktextract 中文及日文词条，按义项进行交叉匹配，补入缺少的短译。保留源词头与可追溯编号。
+https://kaikki.org/dictionary/Chinese/ · https://kaikki.org/dictionary/Japanese/
+we: 行号与分组指向上述英文维基词典翻译表。同一义项仅保留单一中日对译的记录。
+术语使用日、中、英维基百科贡献者提供的页面标题及日文跨语言链接（20261201），筛选、转换简繁、三语对照。Wikidata 实体标识按 CC0 提供。
+https://ja.wikipedia.org/wiki/ · https://zh.wikipedia.org/wiki/ · https://en.wikipedia.org/wiki/
+term:Q 编号可在 https://www.wikidata.org/wiki/ 后加 Q 编号查询各语言原页和贡献历史。
+项目自编表达、补译含模型辅助筛选和复核。审校依据、来源行号及改动记录见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/v1.0.md
+
 中日直接对译 · expr:d 为下述中日维基词典翻译表选录，补写英文、注音和用法，expr:p 为项目自编。来源行号见 data/direct-phrases.tsv，均按 CC BY-SA 4.0 发布。
 维基词典 · wzz / wjj / wjz / wzj / wze / wje / wtz / wtj
 中文维基词典贡献者 {sources['zhwiktionary.gz']['version']}

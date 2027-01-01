@@ -1,13 +1,12 @@
 package cn.sanyu.dictionary
 
 import android.content.Context
-import android.util.LruCache
 import java.io.Closeable
 
 /** One worker owns all APK slices and shares a 1 MiB decoded block budget across them. */
 class LocalDictionary(private val context: Context) : Closeable {
     private val packs = mutableListOf<PackedLexicon>()
-    private val recent = LruCache<String, Results>(32)
+    private val cache = ResultCache()
 
     fun prepare() {
         if (packs.isNotEmpty()) return
@@ -25,15 +24,15 @@ class LocalDictionary(private val context: Context) : Closeable {
     fun find(query: String): Results {
         val key = normalize(query)
         if (key.isEmpty()) return Results(false, emptyList())
-        recent.get(key)?.let { return it }
+        cache[key]?.let { return it }
         prepare()
         val result = search(key, packs)
-        if (result.senses.size <= 10) recent.put(key, result)
+        cache.recordMiss(key, result)
         return result
     }
 
     override fun close() {
-        recent.evictAll()
+        cache.clear()
         packs.forEach { it.close() }
         packs.clear()
     }

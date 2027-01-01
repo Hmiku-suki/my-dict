@@ -8,6 +8,7 @@ internal object DictionaryAsset {
     private val previousCopy = Regex("dictionary-(?:[0-9]{13}|[0-9a-f]{64})\\.db")
 
     fun open(context: Context, name: String, cacheBytes: Int): PackedLexicon {
+        if (name == "trilingual.syd") OfflineUpdate.open(context, cacheBytes)?.let { return it }
         val asset = context.assets.openFd(name)
         // Read the raw APK descriptor. Apply the ZIP entry offset exactly once in PackedLexicon.
         val stream = ParcelFileDescriptor.AutoCloseInputStream(asset.parcelFileDescriptor)

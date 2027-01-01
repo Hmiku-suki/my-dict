@@ -87,7 +87,7 @@ python3 tools/benchmark_lookup.py
 
 kotlinc app/src/main/java/cn/sanyu/dictionary/Lookup.kt \
   app/src/main/java/cn/sanyu/dictionary/SenseGroups.kt \
-  app/src/main/java/cn/sanyu/dictionary/PackedLexicon.kt \
+  app/src/main/java/cn/sanyu/dictionary/Inflection.kt app/src/main/java/cn/sanyu/dictionary/SearchForms.kt app/src/main/java/cn/sanyu/dictionary/PackedLexicon.kt \
   tools/Benchmark.kt -jvm-target 17 -include-runtime -d build/benchmark.jar
 java -Xms32m -Xmx64m -jar build/benchmark.jar build/scale/queries.tsv build/scale/default.syd
 ```
