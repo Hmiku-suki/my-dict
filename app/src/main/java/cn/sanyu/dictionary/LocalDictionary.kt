@@ -12,7 +12,7 @@ class LocalDictionary(private val context: Context) : Closeable {
     fun prepare() {
         if (packs.isNotEmpty()) return
         val files = if (BuildConfig.FULL_LEXICON) {
-            listOf("dictionary.syd", "phrases.syd", "wordnet.syd", "cedict.syd", "jmdict.syd", "wiktionary.syd")
+            listOf("trilingual.syd")
         } else listOf("dictionary.syd", "phrases.syd")
         try {
             for (file in files) packs.add(DictionaryAsset.open(context, file, 1024 * 1024 / files.size))

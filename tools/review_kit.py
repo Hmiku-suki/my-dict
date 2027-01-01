@@ -1,12 +1,11 @@
 """Bundle visible results, evidence, provenance and empty independent review fields."""
 import csv
-from contextlib import ExitStack, closing
+from contextlib import closing
 import sqlite3
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from build_dictionary import ROOT, FIELDS, entries
-from build_lexicons import ASSETS, OUTPUT, PACKS
-from build_phrases import expressions
+from build_dictionary import ROOT
+from build_lexicons import ASSETS, OUTPUT
 
 BUILD = ROOT / "build"
 LABEL = {"zh": "中", "en": "英", "ja": "日"}
@@ -18,20 +17,10 @@ def clean(text):
 
 
 def tables(folder, version):
-    with ExitStack() as stack:
-        dbs = {name: stack.enter_context(closing(sqlite3.connect(
-            (OUTPUT / (name + ".db")).as_uri() + "?mode=ro", uri=True))) for name in PACKS}
-        local = {item["id"]: tuple(item[field] for field in FIELDS) for item in entries()}
-        local.update({r[0]: r for r, _ in expressions()})
-
+    with closing(sqlite3.connect((OUTPUT / "trilingual.db").as_uri() + "?mode=ro", uri=True)) as db:
         def card(wid):
-            record = local.get(wid)
-            if record is None:
-                prefix = wid.split(":")[0]
-                source = {"jm": "jmdict", "cc": "cedict"}.get(
-                    prefix, "wiktionary" if prefix in ("wzz", "wjz", "wzj", "wjj", "wze", "wje") else "wordnet")
-                record = dbs[source].execute("SELECT id,label,zh,pinyin,en,ipa,ja,kana FROM senses WHERE id=?",
-                                             (wid,)).fetchone()
+            record = db.execute("SELECT id,label,zh,pinyin,en,ipa,ja,kana FROM senses WHERE id=?",
+                                (wid,)).fetchone()
             _, label, zh, py, en, ipa, ja, kana = record
             return clean(" · ".join(s for s in (label, zh, py, en, ipa, ja, kana) if s))
 
@@ -68,7 +57,7 @@ def rows(path):
 def regressions(folder):
     data = ROOT / "data/eval"
     baseline = {(r["lang"], r["query"]): r for r in rows(data / "baseline-v05.tsv")}
-    current = {(l, r["query"]): r for l in LABEL for r in rows(BUILD / f"v06-{l}-review.tsv")}
+    current = {(l, r["query"]): r for l in LABEL for r in rows(BUILD / f"v07-{l}-review.tsv")}
     if len(current) != 3000 or baseline.keys() != current.keys():
         raise ValueError("Need the same 3,000 queries for both versions")
     cards = {l: {r["查询"]: r for r in rows(folder / f"queries-{l}.tsv")} for l in LABEL}
@@ -93,7 +82,7 @@ def regressions(folder):
                              r["v04_ids"], r["v05_ids"], ""])
     with (folder / "changes.tsv").open("w", encoding="utf-8-sig", newline="") as out:
         writer = csv.writer(out, delimiter="\t")
-        writer.writerow(["语种", "查询", "提示词", "v0.5命中", "v0.6命中", "v0.5前三", "v0.6前三"])
+        writer.writerow(["语种", "查询", "提示词", "v0.5命中", "v0.7命中", "v0.5前三", "v0.7前三"])
         for key, old in baseline.items():
             new = current[key]
             if old["target"] != new["target"]:
@@ -109,7 +98,7 @@ def regressions(folder):
 def main():
     folder = BUILD / "review"
     folder.mkdir(exist_ok=True)
-    tables(folder, "v06")
+    tables(folder, "v07")
     tables(folder, "extra")
     regressions(folder)
     with ZipFile(BUILD / "review.zip", "w", compression=ZIP_DEFLATED) as bundle:
@@ -119,12 +108,12 @@ def main():
             bundle.write(src, "licenses/" + src.name)
         bundle.write(ASSETS / "manifest.json", "manifest.json")
         bundle.write(ROOT / "data/eval/README.md", "eval-license.md")
-        bundle.write(ROOT / "docs/v0.6.md", "README.md")
+        bundle.write(ROOT / "docs/v0.7.md", "README.md")
         bundle.write(ROOT / "tools/score_reviews.py", "score_reviews.py")
         bundle.write(ROOT / "data/eval/zh-ja.tsv", "metrics/zh-ja-targets.tsv")
         bundle.write(ROOT / "data/eval/extra-before-v06.tsv", "metrics/extra-before-v06.tsv")
         for lang in LABEL:
-            for prefix, version in (("queries", "v06"), ("extra", "extra")):
+            for prefix, version in (("queries", "v07"), ("extra", "extra")):
                 name = f"{prefix}-{lang}.tsv"
                 bundle.write(folder / name, name)
                 bundle.write(BUILD / f"{version}-{lang}-review.tsv", f"metrics/{name}")

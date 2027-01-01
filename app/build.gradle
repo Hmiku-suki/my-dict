@@ -16,14 +16,14 @@ android {
         applicationId 'cn.sanyu.dictionary'
         minSdk 26
         targetSdk 35
-        versionCode 7
-        versionName '0.6.1'
+        versionCode 8
+        versionName '0.7.0'
         testInstrumentationRunner 'cn.sanyu.dictionary.OfflineProbe'
         buildConfigField 'boolean', 'FULL_LEXICON', full.toString()
     }
     buildFeatures { buildConfig true }
     if (full) {
-        sourceSets.main.assets.srcDir(lexiconDir)
+        sourceSets.main.assets.setSrcDirs([lexiconDir])
     }
     // The pack is internally compressed. openFd requires a stored ZIP entry.
     androidResources { noCompress += 'syd' }
@@ -51,6 +51,8 @@ dependencies {
 
 if (full) {
     def verifyLexicon = tasks.register('verifyLexicon') {
+        def local = ['senses.tsv', 'phrases.tsv', 'concepts.tsv', 'jm-zh.tsv', 'wikidata-names.tsv']
+        inputs.files(local.collect { rootProject.file("data/$it") })
         inputs.dir(lexiconDir)
         inputs.file(rootProject.file('data/sources.lock.json'))
         doLast {
@@ -58,8 +60,17 @@ if (full) {
             def manifest = parser.parse(new File(lexiconDir, 'manifest.json'))
             def locked = parser.parse(rootProject.file('data/sources.lock.json'))
             if (manifest.sources != locked) throw new GradleException('Lexicon source lock mismatch')
-            if (!manifest.stats.wiktionary.reverse_postings) throw new GradleException('v0.6 requires the reverse index')
-            def expected = ['cedict.syd', 'jmdict.syd', 'wordnet.syd', 'wiktionary.syd',
+            if (!manifest.stats.wiktionary.reverse_postings || !manifest.stats.trilingual?.complete ||
+                !manifest.stats.jmdict?.translated) throw new GradleException('Rebuild the v0.7 trilingual lexicon')
+            local.each { name ->
+                def hash = java.security.MessageDigest.getInstance('SHA-256')
+                def actual = hash.digest(rootProject.file("data/$name").bytes).encodeHex().toString()
+                if (actual != manifest.local[name]) throw new GradleException("Stale lexicon input: $name")
+            }
+            if (fileTree(lexiconDir).matching { include '**/*.syd' }.files.size() != 1) {
+                throw new GradleException('Remove outdated .syd files before loading the new lexicon')
+            }
+            def expected = ['trilingual.syd',
                             'licenses/sources.txt', 'licenses/edrdg.html', 'licenses/jmproject.html',
                             'licenses/cc.txt', 'licenses/cow.txt', 'licenses/pwn.txt', 'licenses/wnja.txt']
             if (manifest.sha256.keySet() != expected.toSet()) throw new GradleException('Incomplete lexicon manifest')

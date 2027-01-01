@@ -35,7 +35,7 @@ class OfflineProbe : Instrumentation() {
             screen = activity
             lookup(activity, "海豚", "dolphin")
             report.putLong("launch_first_us", (SystemClock.elapsedRealtimeNanos() - start) / 1000)
-            val cases = listOf("手紙" to "信", "邪魔" to "妨碍", "bank" to "河岸",
+            val cases = listOf("焼き芋" to "烤红薯", "烤红薯" to "焼き芋", "手紙" to "信", "邪魔" to "妨碍", "bank" to "河岸",
                 "猫の手も借りたい" to "忙得不可开交", "吗" to "～か", "phone" to "电话",
                 "大丈夫" to "没事", "break the ice" to "打破僵局", "井底之蛙" to "井の中の蛙",
                 "yǔ zhòu" to "宇宙")

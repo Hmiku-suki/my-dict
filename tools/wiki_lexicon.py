@@ -1,4 +1,5 @@
 """Use only the two original Wiktextract editions. Never join through an English gloss."""
+from collections import defaultdict
 from build_dictionary import normalize
 import gzip
 import json
@@ -117,12 +118,43 @@ def reverse_key(record, terms, dictionary_heads):
         return word
 
 
+def translation_groups(edition, line, item):
+    """Only use translations explicitly grouped under one meaning on one page."""
+    if item["lang_code"] != edition or item.get("pos") not in POS:
+        return
+    groups = defaultdict(lambda: defaultdict(set))
+    for translation in item.get("translations", ()):
+        lang = translation.get("lang_code")
+        if lang == "cmn":
+            lang = "zh"
+        if lang in LANG and lang != edition:
+            groups[translation.get("sense", "").strip()][lang].add(translation.get("word", "").strip())
+    seen = set()
+    for number, (sense, group) in enumerate(groups.items(), 1):
+        if not sense and len(item.get("senses", ())) != 1:
+            continue
+        if len(group) != 2 or any(len(values) != 1 for values in group.values()):
+            continue
+        words = {lang: next(iter(values)) for lang, values in group.items()}
+        words[edition] = item["word"]
+        zh, en, ja = words["zh"], words["en"], words["ja"]
+        if (not re.fullmatch("[一-鿿]{1,16}", zh) or not re.fullmatch("[一-鿿ぁ-ヺ々ー]{1,24}", ja)
+                or not re.fullmatch("[A-Za-z][A-Za-z '’-]{0,60}", en) or (zh, en, ja) in seen):
+            continue
+        seen.add((zh, en, ja))
+        label = "维基词典 · 三语 · " + POS[item["pos"]]
+        yield (f"wt{edition[0]}:{line}:{number}", label, zh, "", en, "", ja, ""), [zh, en, ja, *variants(item)]
+
+
 def wiktionary(folder, stats, heads):
     # CC-CEDICT and JMdict were imported first. Do not validate a gloss against itself.
     dictionary_heads = {lang: frozenset(heads[lang]) for lang in ("zh", "ja")}
     reverse = {"zh": set(), "ja": set()}
     for edition in ("zh", "ja"):
         for line, item in articles(folder, edition):
+            for record, terms in translation_groups(edition, line, item):
+                stats["trilingual_" + edition] += 1
+                yield record, terms
             for record, terms in wiki_rows(edition, line, item):
                 stats[item["lang_code"] + "_to_" + edition] += 1
                 heads[item["lang_code"]].add(item["word"])

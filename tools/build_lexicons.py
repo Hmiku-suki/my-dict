@@ -1,5 +1,6 @@
-"""Build and verify the four independent third-party packs. Network is opt-in."""
+"""Build and verify a single offline trilingual pack. Network is opt-in."""
 import argparse
+import csv
 from collections import Counter, defaultdict
 from contextlib import closing
 import gzip
@@ -14,8 +15,9 @@ from zipfile import ZipFile
 
 from build_dictionary import ROOT, create_tables, digest
 from import_lexicons import cedict, jmdict, member, wordnet, indexed
-from pack import pack
-from verify_pack import verify
+from jitendex import enrich
+from wikidata_names import add_names
+from trilingual import integrate, local_hashes
 from wiki_lexicon import wiktionary
 from verify_concepts import report
 
@@ -25,7 +27,7 @@ OUTPUT = ROOT / "build/lexicon"
 ASSETS = OUTPUT / "assets"
 PACKS = {
     "cedict": (cedict, ["cedict.gz"]),
-    "jmdict": (jmdict, ["JMdict_e.gz"]),
+    "jmdict": (jmdict, ["JMdict_e.gz", "jitendex-en.zip", "jitendex-zh.zip", "jitendex-review.csv"]),
     "wiktionary": (wiktionary, ["zhwiktionary.gz", "jawiktionary.gz"]),
     "wordnet": (wordnet, ["pwn.tar.gz", "cow.tar.xz", "wnja.tar.xz"]),
 }
@@ -43,7 +45,7 @@ def fetch(folder, sources, review):
             continue
         temp = folder / (name + ".part")
         request = urllib.request.Request(info["url"], headers={
-            "User-Agent": "SanYuDictionary/0.6 (+https://github.com/Hmiku-suki/my-dict)"})
+            "User-Agent": "SanYuDictionary/0.7 (+https://github.com/Hmiku-suki/my-dict)"})
         with urllib.request.urlopen(request, timeout=120) as stream, temp.open("wb") as file:
             shutil.copyfileobj(stream, file)
         actual = digest(temp)
@@ -73,7 +75,7 @@ def header(folder):
             yield line
 
 
-def build_one(folder, sources, name, assets, heads):
+def build_one(folder, sources, name, heads):
     parser, files = PACKS[name]
     db_path = OUTPUT / (name + ".db")
     db_path.unlink(missing_ok=True)
@@ -95,14 +97,18 @@ def build_one(folder, sources, name, assets, heads):
                 db.execute("INSERT INTO senses VALUES(?,?,?,?,?,?,?,?,?)", (number, *record))
                 db.executemany("INSERT INTO lookup VALUES(?,?)", [(k, number) for k in keys])
                 stats["postings"] += len(keys)
+            if name == "jmdict":
+                extra, pending = enrich(folder, db)
+                stats.update(extra)
+                pending = add_names(db, pending, stats)
+                with (OUTPUT / "jm-pending.tsv").open("w", encoding="utf-8", newline="") as file:
+                    writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+                    writer.writerow(["id", "ja", "en", "reason"])
+                    writer.writerows(pending)
         stats["keys"] = db.execute("SELECT count(DISTINCT term) FROM lookup").fetchone()[0]
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError(f"{name} staging failed")
     print(name, dict(stats), flush=True)
-    path = assets / (name + ".syd")
-    pack(db_path, path)
-    verify(db_path, path)
-    stats["bytes"] = path.stat().st_size
     return dict(stats)
 
 
@@ -115,35 +121,47 @@ def notices(folder, sources, assets):
                        ("cow.tar.xz", "cow/LICENSE"), ("wnja.tar.xz", "wnja/LICENSE")):
         with tarfile.open(folder / name) as archive:
             (licenses / (name.split(".")[0] + ".txt")).write_bytes(member(archive, path).read())
+    with ZipFile(folder / "jitendex-zh.zip") as zh:
+        attribution = json.loads(zh.read("index.json"))["attribution"]
     (licenses / "sources.txt").write_text(f"""三语词典 · 数据来源与许可
 
-自编示例由本项目提供。以下第三方数据分别适用原许可，项目代码的 MIT 许可不覆盖这些数据。每张词卡标有来源。用英文查到的双语词卡可能来自整条英文释义的反向匹配。词网展示同一概念的候选词，具体用法请结合释义判断。
+自编示例由本项目提供。以下第三方数据分别适用原许可，项目代码的 MIT 许可不覆盖这些数据。离线总库 trilingual.syd 按原义项保留编号。用英文查到的双语词卡可能来自整条英文释义的反向匹配。词网展示同一概念的候选词，具体用法请结合释义判断。
 
 CC-CEDICT · {sources['cedict.gz']['version']}
-CC-CEDICT 社区贡献，MDBG 发布。保留简繁、数字拼音和英文释义，增加拼音及反查索引，分块压缩。改编词包 cedict.syd 以 CC BY-SA 4.0 分发。
+CC-CEDICT 社区贡献，MDBG 发布。保留简繁、数字拼音和英文释义，增加拼音及反查索引，分块压缩。改编数据（cc） 以 CC BY-SA 4.0 分发。
 https://www.mdbg.net/chinese/dictionary?page=cedict
 
 JMdict · {sources['JMdict_e.gz']['version']}
 This application uses the Japanese and English components of the JMdict dictionary files. Copyright © James William BREEN and the Electronic Dictionary Research and Development Group. Used in conformance with the Group's licence.
-按义项、写法及读音限制整理，选取词性和用法标记，添加索引并压缩。改编词包 jmdict.syd 以 CC BY-SA 4.0 分发。
+按义项、写法及读音限制整理，选取词性和用法标记，添加索引并压缩。改编数据（jm） 以 CC BY-SA 4.0 分发。
 {sources['jmproject.html']['url']}
 {sources['edrdg.html']['url']}
 
-维基词典 · wiktionary.syd
+Jitendex for Yomitan · {sources['jitendex-en.zip']['version']} · https://jitendex.org/
+Jitendex-Yomitan 中文版 · greyindex · {sources['jitendex-zh.zip']['version']}
+https://github.com/greyindex/jitendex-yomitan-zh
+{attribution}
+中文增补使用社区模型翻译和模型复核的释义，可能有误。排除上游存疑编号，对照英文全义项、日文写法及读音，筛选、去重，另有项目补译。只抽取释义，不使用例句。jm 的改编数据以 CC BY-SA 4.0 分发。
+
+Wikidata · https://www.wikidata.org/ · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Wikidata 贡献者提供部分专名。按同一实体的日文和英文名称核对中文标签，实体编号和快照见项目 data/wikidata-names.tsv。仅使用结构化标签。
+部分中英、中日、日英双语记录的两个完整词项同时匹配同一条日英中记录时，补入唯一的第三语种候选。此类改编沿用 CC BY-SA 4.0。
+
+维基词典 · wzz / wjj / wjz / wzj / wze / wje / wtz / wtj
 中文维基词典贡献者 {sources['zhwiktionary.gz']['version']}
 日文维基词典贡献者 {sources['jawiktionary.gz']['version']}
 https://zh.wiktionary.org/wiki/
 https://ja.wiktionary.org/wiki/
-每张维基词典词卡可打开对应原词条及其编辑历史。按上面的地址加上原词头也可访问。释义按源页面语言显示，保留部分词性、用法标记和异体写法，过滤例句、音频、图片、重复及缺少释义的条目，编制离线索引并压缩。用独立词头核对单条中日短释义后增加反查索引，反查仅提供原方向释义作为候选，未借用其他词典的译文。原贡献者保留版权，改编词包按 CC BY-SA 4.0 提供，不作担保。
+展开全部可打开对应原词条及其编辑历史。部分三语词条来自同一页面同一义项的翻译表。按上面的地址加上原词头也可访问。释义按源页面语言显示，保留部分词性、用法标记和异体写法，过滤例句、音频、图片、重复及缺少释义的条目，编制离线索引并压缩。用独立词头核对单条中日短释义后增加反查索引，反查仅提供原方向释义作为候选。原贡献者保留版权，改编词包按 CC BY-SA 4.0 提供，不作担保。
 数据由 Kaikki.org 提供，来自原始 Wiktextract 导出。Tatu Ylonen (2022), Wiktextract: Wiktionary as Machine-Readable Structured Data.
 https://kaikki.org/zhwiktionary/rawdata.html
 https://kaikki.org/jawiktionary/rawdata.html
 https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 
-以上三份改编数据均可按 CC BY-SA 4.0 复制、修改和再分发。请保留原署名、许可、改动说明和免责声明，后续改编沿用相同或兼容许可。未加密的词包、许可证和来源清单可从 APK 的 assets 目录解包取得。
+以上改编数据均可按 CC BY-SA 4.0 复制、修改和再分发。请保留原署名、许可、改动说明和免责声明，后续改编沿用相同或兼容许可。未加密的词包、许可证和来源清单可从 APK 的 assets 目录解包取得。
 https://creativecommons.org/licenses/by-sa/4.0/
 
-WordNet · wordnet.syd
+WordNet · wn / pick / cow / wnja
 Princeton WordNet 3.0
 https://wordnet.princeton.edu/license-and-commercial-use
 Chinese Open Wordnet 1.1 · Shan Wang and Francis Bond (2013), Building the Chinese Open Wordnet (COW): Starting from Core Synsets.
@@ -165,15 +183,17 @@ def build(folder, sources):
         assets = Path(temp)
         notices(folder, sources, assets)
         heads = defaultdict(set)
-        stats = {name: build_one(folder, sources, name, assets, heads) for name in PACKS}
+        stats = {name: build_one(folder, sources, name, heads) for name in PACKS}
         stats["wordnet"]["dual_evidence"] = report(OUTPUT)
         expected = next(int(line.split("=")[1]) for line in header(folder) if line.startswith("#! entries="))
         if expected != stats["cedict"]["entries"]:
             raise ValueError("CC-CEDICT count differs from header")
         stats["headword_forms"] = {lang: len(words) for lang, words in heads.items()}
-        print(stats["headword_forms"])
+        stats["trilingual"] = integrate(OUTPUT, assets)
+        print("trilingual", stats["trilingual"])
         hashes = {p.relative_to(assets).as_posix(): digest(p) for p in sorted(assets.rglob("*")) if p.is_file()}
-        save_json(assets / "manifest.json", {"sources": sources, "stats": stats, "sha256": hashes})
+        save_json(assets / "manifest.json", {"sources": sources, "local": local_hashes(),
+                                             "stats": stats, "sha256": hashes})
         # Never expose a partial generation to a Gradle build.
         if ASSETS.exists():
             shutil.rmtree(ASSETS)

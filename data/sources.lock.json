@@ -68,5 +68,26 @@
     "license": "CC BY-SA 4.0",
     "url": "https://kaikki.org/jawiktionary/raw-wiktextract-data.jsonl.gz",
     "sha256": "d3931547868727cb7ab19e4c31043b91282a0147b983747fec87430efb018619"
+  },
+  "jitendex-en.zip": {
+    "name": "Jitendex for Yomitan · Stephen Kraus",
+    "version": "2026.08.11.0",
+    "license": "CC BY-SA 4.0",
+    "url": "https://github.com/stephenmk/stephenmk.github.io/releases/download/2026.08.11.0/jitendex-yomitan.zip",
+    "sha256": "8364e69e7bd0881c42011e96af921a7399d7fe06e2bf4fff4da6d18affff74fc"
+  },
+  "jitendex-zh.zip": {
+    "name": "Jitendex-Yomitan 中文版 · greyindex",
+    "version": "v2026.08.11-zh.4",
+    "license": "CC BY-SA 4.0",
+    "url": "https://github.com/greyindex/jitendex-yomitan-zh/releases/download/v2026.08.11-zh.4/jitendex-yomitan-zh-full-review-dedup-20260927.zip",
+    "sha256": "9872fc32d05e3f7ea9b5b70a253610e49d99b6eef7db519b96faad1bbec2b678"
+  },
+  "jitendex-review.csv": {
+    "name": "Jitendex-Yomitan 中文版 · greyindex · uncertain",
+    "version": "64409f025ea4a3f8ad830e6678ad325c8b016405",
+    "license": "CC BY-SA 4.0",
+    "url": "https://raw.githubusercontent.com/greyindex/jitendex-yomitan-zh/64409f025ea4a3f8ad830e6678ad325c8b016405/reports/2026-09-27/uncertain.csv",
+    "sha256": "f17391c9ad9db1226fbea7cc771ff9a27d6f0c2c8cb46ee72f213961cb814a5c"
   }
 }
