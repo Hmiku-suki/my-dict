@@ -166,6 +166,12 @@ https://ja.wikipedia.org/wiki/ · https://zh.wikipedia.org/wiki/ · https://en.w
 term:Q 编号可在 https://www.wikidata.org/wiki/ 后加 Q 编号查询各语言原页和贡献历史。
 项目自编表达、补译含模型辅助筛选和复核。审校依据、来源行号及改动记录见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/v1.0.md
 
+检索补译和日常用语 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+除上述来源外，另检索维基词典德、法、西、俄、韩文版贡献者提供的翻译表（2026 年 12 月），由 Kaikki.org / Wiktextract 提取。
+https://de.wiktionary.org/ · https://fr.wiktionary.org/ · https://es.wiktionary.org/ · https://ru.wiktionary.org/ · https://ko.wiktionary.org/
+按同一义项的词形、译名和语境筛选，部分转为简体。新增人名取自跨语标题中的音译，词条和短句经模型辅助复核及改写。
+词头、来源行号及编辑历史查询方式见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/search-coverage.md
+
 中日直接对译 · expr:d 为下述中日维基词典翻译表选录，补写英文、注音和用法，expr:p 为项目自编。来源行号见 data/direct-phrases.tsv，均按 CC BY-SA 4.0 发布。
 维基词典 · wzz / wjj / wjz / wzj / wze / wje / wtz / wtj
 中文维基词典贡献者 {sources['zhwiktionary.gz']['version']}

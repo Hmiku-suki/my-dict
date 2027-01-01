@@ -471,6 +471,23 @@ class DictionaryTest {
         assertEquals(listOf(b), listOf(b).overview("银行"))
     }
 
+    @Test fun previewOnlyPromotesACompleteHeadwordWhenAllThreeCardsAreIncomplete() {
+        val bank = Sense("wze:1", "名", "银行", "", "bank", "", "", "")
+        val first = (1..3).map { Meaning(bank.copy(id = "wze:$it")) }
+        val full = bank.copy(id = "wn:1", en = "bank, depository", ja = "銀行")
+        val ignored = listOf(full.copy(en = "riverbank"), full.copy(zh = "暂译"),
+            full.copy(label = "整词反查候选 · 名"), full.copy(label = "名 · 罕"))
+        val all = first + ignored.map { Meaning(it) }
+        val originals = first.map { it.primary }
+        assertEquals(originals, all.summary("bank"))
+        val extended = all + Meaning(full)
+        assertEquals(originals.take(2) + full, extended.summary("bank"))
+        assertEquals(first, extended.take(3))
+        assertEquals(originals, extended.summary("銀行"))
+        val alreadyFull = listOf(Meaning(full)) + first + Meaning(full)
+        assertEquals(listOf(full) + originals.take(2), alreadyFull.summary("bank"))
+    }
+
     @Test fun duplicateGroupsPreserveAlternativesReadingsAndAmbiguity() {
         val bank = Sense("jm:1", "JMdict · 名", "银行", "", "bank", "", "銀行【ぎんこう】", "")
         val short = bank.copy(id = "cc:2", zh = "银行／銀行", ja = "")

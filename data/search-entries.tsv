@@ -1,0 +1,890 @@
+id	kind	zh	en	ja	kana	keys	evidence
+expr:s0001	日常口语	别动	Don't move!	動くな	うごくな	别动|Don't move|動くな	jm:2029110:1,jm:1451210:1
+expr:s0002	日常口语	好了吗	Are you ready?	準備はできた？	じゅんびはできた	好了吗|Are you ready|準備はできた	jm:1341670:1,expr:537
+expr:s0003	日常口语	这事	this matter	この件	このけん	这事|この件	expr:360
+expr:s0004	日常口语	没人	nobody	誰もいない	だれもいない	没人	expr:479
+expr:s0005	日常口语	跟我来	Follow me.	私についてきて	わたしについてきて	跟我来|Follow me|私についてきて	jm:2059630:1,expr:411
+expr:s0006	日常口语	就行了	That's all it takes.	それでいい	それでいい	就行了|That's all it takes|それでいい	jm:1404740:1
+expr:s0007	日常口语	不敢相信	I can't believe it.	信じられない	しんじられない	不敢相信	cc:116987,jm:1359040:1
+expr:s0008	日常口语	很漂亮	very beautiful	とてもきれい	とてもきれい	很漂亮|very beautiful|とてもきれい	jm:1008630:1,expr:967
+expr:s0009	日常口语	去过	have been there before	行ったことがある	いったことがある	去过|have been there before|行ったことがある	wjz:40772:1,expr:453
+expr:s0010	日常口语	很难	very difficult	とても難しい	とてもむずかしい	很难|とても難しい	jm:1008630:1,jm:1460850:1
+expr:s0011	日常口语	送到	to deliver	届ける	とどける	送到	pick:01438304-v
+expr:s0012	日常口语	那好	All right, then.	じゃあ、いいよ	じゃあいいよ	那好|All right, then|じゃあ、いいよ	jm:2858616:2,expr:801
+expr:s0013	日常口语	问问	to try asking	聞いてみる	きいてみる	问问|to try asking|聞いてみる	expr:475,expr:386
+expr:s0014	日常口语	醒醒	Wake up!	目を覚まして	めをさまして	醒醒|目を覚まして	jm:1535200:1
+expr:s0015	日常口语	天呐	Oh my gosh!	なんてことだ	なんてことだ	天呐|なんてことだ	jm:2762760:1,jm:2015630:1
+expr:s0016	日常口语	死定了	I'm doomed!	もうおしまいだ	もうおしまいだ	死定了|I'm doomed|もうおしまいだ	jm:1386830:1
+expr:s0017	日常口语	快去	Hurry up and go!	早く行って	はやくいって	快去|Hurry up and go|早く行って	expr:1032,jm:1578850:1
+expr:s0018	日常口语	别忘了	Don't forget.	忘れないで	わすれないで	别忘了|Don't forget|忘れないで	jm:2029110:1,wjz:97312:1
+expr:s0019	日常口语	我妈	my mom	うちの母	うちのはは	我妈|my mom|うちの母	pick:10332385-n,expr:416
+expr:s0020	日常口语	我爸	my dad	うちの父	うちのちち	我爸|my dad|うちの父	pick:10080869-n,expr:416
+expr:s0021	日常口语	不肯	to be unwilling to	しようとしない	しようとしない	不肯|to be unwilling to|しようとしない	expr:306
+expr:s0022	日常口语	别碰	Don't touch it.	触らないで	さわらないで	别碰|Don't touch it|触らないで	jm:2029110:1,jm:1357980:1
+expr:s0023	日常口语	知不知道	Do you know?	知ってる？	しってる	知不知道|Do you know|知ってる	expr:238
+expr:s0024	日常口语	太久	too long	長すぎる	ながすぎる	太久|too long	jm:1429750:2,jm:1543895:1
+expr:s0025	日常口语	懂吗	Do you understand?	分かる？	わかる	懂吗|Do you understand	pick:00588888-v
+expr:s0026	日常口语	都行	Either is fine.	どちらでもいい	どちらでもいい	都行	expr:875
+expr:s0027	日常口语	对此	regarding this	これについて	これについて	对此|regarding this|これについて	wje:339469:1
+expr:s0028	日常口语	帮帮我	Give me a hand.	手を貸して	てをかして	帮帮我|Give me a hand	expr:926,expr:1020
+expr:s0029	日常口语	法官大人	Your Honor	裁判長	さいばんちょう	法官大人|Your Honor	jm:1296130:1,jm:1296190:1
+expr:s0030	日常口语	算了吧	Let's drop it.	もうやめよう	もうやめよう	算了吧|Let's drop it|もうやめよう	jm:2843309:1
+expr:s0031	日常口语	那晚	that night	その晩	そのばん	那晚	jm:2714980:1
+expr:s0032	日常口语	想干什么	What are you trying to do?	何をするつもり？	なにをするつもり	想干什么|What are you trying to do|何をするつもり	expr:1039,expr:969
+expr:s0033	日常口语	真不错	That's really nice.	本当にいいね	ほんとうにいいね	真不错|That's really nice|本当にいいね	expr:335,jm:2829960:1
+expr:s0034	日常口语	同一个	one and the same	同じもの	おなじもの	同一个|同じもの	pick:02068476-a
+expr:s0035	日常口语	太晚	too late	遅すぎる	おそすぎる	太晚	jm:1421970:3
+expr:s0036	日常口语	滚出去	Get out!	出て行け	でていけ	滚出去	jm:2200300:1
+expr:s0037	日常口语	聽著	Listen up.	よく聞いて	よくきいて	聽著|よく聞いて	pick:02171039-v,expr:556
+expr:s0038	日常口语	我怕	I'm scared.	怖いよ	こわいよ	我怕|怖いよ	wn:00077645-a
+expr:s0039	日常口语	这么久	this long	こんなに長く	こんなにながく	这么久|this long|こんなに長く	jm:1429750:2,expr:423
+expr:s0040	日常口语	这辈子	in this lifetime	この一生で	このいっしょうで	这辈子|in this lifetime|この一生で	jm:1576200:1
+expr:s0041	日常口语	回家吧	Let's go home.	家に帰ろう	いえにかえろう	回家吧|Let's go home|家に帰ろう	jm:1221270:1,expr:601
+expr:s0042	日常口语	慢点	Slow down.	もう少しゆっくり	もうすこしゆっくり	慢点|もう少しゆっくり	jm:1013050:1,expr:299
+expr:s0043	日常口语	整晚	all night long	一晩中	ひとばんじゅう	整晚	jm:1165960:2
+expr:s0044	日常口语	这样的话	in that case	それなら	それなら	这样的话	jm:1406070:1
+expr:s0045	日常口语	臭小子	you little brat	このガキ	このがき	臭小子|you little brat|このガキ	expr:596
+expr:s0046	日常口语	我俩	the two of us	私たち二人	わたしたちふたり	我俩|私たち二人	cc:21509,expr:611
+expr:s0047	日常口语	别闹	Stop messing around.	ふざけないで	ふざけないで	别闹	expr:v1023
+expr:s0048	日常口语	走走	to take a stroll	ぶらぶら歩く	ぶらぶらあるく	走走	wjz:117989:1
+expr:s0049	日常口语	谢谢你们	Thank you all.	みんな、ありがとう	みんなありがとう	谢谢你们|みんな、ありがとう	expr:469,jm:1586820:1
+expr:s0050	日常口语	尝尝	Have a taste.	味見してみて	あじみしてみて	尝尝|味見してみて	jm:1722300:1,expr:386
+expr:s0051	日常口语	甚么	what	何	なに	甚么	expr:361
+expr:s0052	日常口语	猜猜	Take a guess.	当ててみて	あててみて	猜猜|Take a guess|当ててみて	wjz:50688:1,expr:386
+expr:s0053	日常口语	千万别	Whatever you do, don't.	絶対にしないで	ぜったいにしないで	千万别|Whatever you do, don't|絶対にしないで	expr:561,jm:2029110:1
+expr:s0054	日常口语	那就好	That's a relief.	それならよかった	それならよかった	那就好|That's a relief|それならよかった	jm:1406070:1,expr:356
+expr:s0055	日常口语	跟我走	Come with me.	私と一緒に来て	わたしといっしょにきて	跟我走|Come with me|私と一緒に来て	jm:2059630:1,jm:1163420:1
+expr:s0056	日常口语	很小	very small	とても小さい	とてもちいさい	很小|とても小さい	jm:1008630:1,expr:799
+expr:s0057	日常口语	敢肯定	to be quite sure	確信している	かくしんしている	敢肯定|to be quite sure|確信している	jm:1205830:1
+expr:s0058	日常口语	得了吧	Oh, give me a break!	よく言うよ	よくいうよ	得了吧|Oh, give me a break|よく言うよ	jm:2847358:1
+expr:s0059	日常口语	可不可以	May I?	いいですか？	いいですか	可不可以|いいですか	cc:19221
+expr:s0060	日常口语	最棒	the very best	最高だ	さいこうだ	最棒|最高だ	jm:1294160:1,expr:610
+expr:s0061	日常口语	太大	too big	大きすぎる	おおきすぎる	太大|too big	expr:796,jm:1543895:1
+expr:s0062	日常口语	行不行	Is that okay?	それでいい？	それでいい	行不行|Is that okay|それでいい	expr:222
+expr:s0063	日常口语	好痛	That hurts!	痛い！	いたい	好痛|That hurts	jm:1432680:1
+expr:s0064	日常口语	快来	Come quickly!	早く来て	はやくきて	快来|Come quickly|早く来て	expr:1032,expr:553
+expr:s0065	日常口语	别哭	Don't cry.	泣かないで	なかないで	别哭|Don't cry|泣かないで	jm:2029110:1,expr:522
+expr:s0066	日常口语	吃晚饭	to have dinner	夕食をとる	ゆうしょくをとる	吃晚饭|to have dinner|夕食をとる	jm:1542730:1,jm:1358280:1
+expr:s0067	日常口语	考虑一下	to think it over	少し考えてみる	すこしかんがえてみる	考虑一下|to think it over|少し考えてみる	jm:1281020:1,expr:386
+expr:s0068	日常口语	搞清楚	to figure out	はっきりさせる	はっきりさせる	搞清楚|はっきりさせる	expr:931
+expr:s0069	日常口语	今天下午	this afternoon	今日の午後	きょうのごご	今天下午|this afternoon|今日の午後	jm:1579110:1,jm:1268990:1
+expr:s0070	日常口语	感谢上帝	Thank God!	神様に感謝します	かみさまにかんしゃします	感谢上帝|Thank God|神様に感謝します	jm:1364920:1,jm:1212380:1
+expr:s0071	日常口语	好几个	quite a few	いくつも	いくつも	好几个	jm:1219970:1
+expr:s0072	日常口语	这么晚	this late	こんなに遅く	こんなにおそく	这么晚|こんなに遅く	jm:1421970:2,expr:423
+expr:s0073	日常口语	再也不会	never again	二度としない	にどとしない	再也不会|二度としない	jm:2110850:1
+expr:s0074	日常口语	沒人	nobody	誰もいない	だれもいない	沒人	expr:479
+expr:s0075	日常口语	不许动	Don't move!	動くな	うごくな	不许动|Don't move|動くな	cc:2886,jm:1451210:1
+expr:s0076	日常口语	能行	It can be done.	できるよ	できるよ	能行|It can be done|できるよ	jm:1340450:1
+expr:s0077	日常口语	查查	to check	調べてみる	しらべてみる	查查|調べてみる	expr:670,expr:386
+expr:s0078	日常口语	真不知道	I really don't know.	本当に分からない	ほんとうにわからない	真不知道|I really don't know|本当に分からない	expr:335,expr:126
+expr:s0079	日常口语	喝咖啡	to have coffee	コーヒーを飲む	こーひーをのむ	喝咖啡|to have coffee|コーヒーを飲む	jm:1049180:1,jm:1169870:1
+expr:s0080	日常口语	那一刻	at that moment	その瞬間	そのしゅんかん	那一刻|その瞬間	jm:1341210:2
+expr:s0081	日常口语	解释一下	Please explain.	ちょっと説明して	ちょっとせつめいして	解释一下|Please explain|ちょっと説明して	jm:1386460:1,expr:1037
+expr:s0082	日常口语	目前为止	so far	これまで	これまで	目前为止	jm:1004820:1
+expr:s0083	日常口语	别吵	Be quiet.	静かにして	しずかにして	别吵|静かにして	jm:1381820:1,jm:1481920:4
+expr:s0084	日常口语	等会儿	Wait a moment.	ちょっと待って	ちょっとまって	等会儿	expr:1035
+expr:s0085	日常口语	感谢您	Thank you.	ありがとうございます	ありがとうございます	感谢您	jm:1541040:1
+expr:s0086	日常口语	这时候	at this moment	この時	このとき	这时候|この時	kj:192550:1
+expr:s0087	日常口语	躲起来	to hide	隠れる	かくれる	躲起来	expr:752
+expr:s0088	日常口语	還沒	not yet	まだです	まだです	還沒|まだです	jm:1527110:2
+expr:s0089	日常口语	住在一起	to live together	一緒に暮らす	いっしょにくらす	住在一起|一緒に暮らす	expr:531,jm:1163420:1
+expr:s0090	日常口语	别怕	Don't be afraid.	怖がらないで	こわがらないで	别怕|Don't be afraid|怖がらないで	jm:2029110:1,expr:488
+expr:s0091	日常口语	有点像	to be a little alike	少し似ている	すこしにている	有点像|to be a little alike|少し似ている	expr:1037,jm:1314600:1
+expr:s0092	日常口语	很多年	many years	長年	ながねん	很多年	jm:1430100:1
+expr:s0093	日常口语	太过分	That's going too far.	ひどすぎる	ひどすぎる	太过分|That's going too far	jm:1602060:1,jm:1543895:1
+expr:s0094	日常口语	掉下来	to fall down	落ちてくる	おちてくる	掉下来|落ちてくる	expr:281
+expr:s0095	日常口语	快死了	to be on the verge of death	死にそうだ	しにそうだ	快死了|to be on the verge of death|死にそうだ	jm:2127500:1
+expr:s0096	日常口语	别急	Take your time.	急がなくていいよ	いそがなくていいよ	别急|急がなくていいよ	expr:881
+expr:s0097	日常口语	慢着	Hold on!	ちょっと待って	ちょっとまって	慢着	expr:564,expr:865
+expr:s0098	日常口语	别去	Don't go.	行かないで	いかないで	别去|Don't go|行かないで	jm:2029110:1,jm:1578850:1
+expr:s0099	日常口语	喂喂	Hey, hey!	おいおい	おいおい	喂喂|Hey, hey	jm:1631660:1
+expr:s0100	日常口语	别跑	Don't run.	走らないで	はしらないで	别跑|Don't run|走らないで	jm:2029110:1,jm:1402540:1
+expr:s0101	日常口语	真好	That's great.	いいね	いいね	真好	jm:2829960:1
+expr:s0102	日常口语	没空	I don't have time.	時間がない	じかんがない	没空|I don't have time|時間がない	jm:1577280:1,expr:884
+expr:s0103	日常口语	打个招呼	to say hello	挨拶する	あいさつする	打个招呼|to say hello|挨拶する	jm:1151120:1
+expr:s0104	日常口语	真话	the truth	本当のこと	ほんとうのこと	真话|本当のこと	pick:06724066-n
+expr:s0105	日常口语	或者说	or rather	というより	というより	或者说	jm:2441160:1,jm:2847409:2
+expr:s0106	日常口语	怪怪的	a bit strange	なんだか変だ	なんだかへんだ	怪怪的|a bit strange|なんだか変だ	expr:1095,jm:1510640:1
+expr:s0107	日常口语	有事吗	Is something wrong?	どうかしたの？	どうかしたの	有事吗|Is something wrong|どうかしたの	jm:2089480:1
+expr:s0108	日常口语	别过来	Don't come any closer.	近寄らないで	ちかよらないで	别过来|Don't come any closer|近寄らないで	jm:2029110:1,jm:1242230:1
+expr:s0109	日常口语	喝水	to drink water	水を飲む	みずをのむ	喝水|水を飲む	jm:2745910:1
+expr:s0110	日常口语	醒过来	to wake up	目を覚ます	めをさます	醒过来	jm:1535200:1
+expr:s0111	日常口语	很累	very tired	とても疲れた	とてもつかれた	很累|very tired|とても疲れた	jm:1008630:1,jm:1005800:1
+expr:s0112	日常口语	尽全力	to do one's best	全力を尽くす	ぜんりょくをつくす	尽全力	jm:1396390:1,expr:780
+expr:s0113	日常口语	爸爸妈妈	mom and dad	お父さんとお母さん	おとうさんとおかあさん	爸爸妈妈|mom and dad|お父さんとお母さん	expr:1033,expr:1034
+expr:s0114	日常口语	真对不起	I'm really sorry.	本当にごめんなさい	ほんとうにごめんなさい	真对不起|I'm really sorry|本当にごめんなさい	expr:335,jm:1270670:1
+expr:s0115	日常口语	试一下	Give it a try.	試してみて	ためしてみて	试一下|試してみて	expr:386
+expr:s0116	日常口语	快逃	Run away!	早く逃げて	はやくにげて	快逃|早く逃げて	expr:1032,jm:1450330:1
+expr:s0117	日常口语	举起手来	Hands up!	手を上げろ	てをあげろ	举起手来|手を上げろ	jm:1122180:3,jm:2210610:1
+expr:s0118	日常口语	别生气	Don't get angry.	怒らないで	おこらないで	别生气|Don't get angry|怒らないで	jm:2029110:1,jm:1445690:1
+expr:s0119	日常口语	小声点	Keep your voice down.	もう少し小さな声で	もうすこしちいさなこえで	小声点|Keep your voice down|もう少し小さな声で	jm:1639820:1,expr:299
+expr:s0120	日常口语	别介意	Don't worry about it.	気にしないで	きにしないで	别介意	jm:1221680:1,jm:1089590:1
+expr:s0121	人名音译	艾米	Amy	エイミー	えいみー	Amy|エイミー	Q235699
+expr:s0122	人名音译	杰夫	Jeff	ジェフ	じぇふ	Jeff|ジェフ	Q106706
+expr:s0123	人名音译	皮特	Pete	ピート	ぴーと	Pete	Q9446
+expr:s0124	人名音译	戴夫	Dave	デイブ	でいぶ	Dave|デイブ	Q1173157
+expr:s0125	人名音译	布莱恩	Brian	ブライアン	ぶらいあん	Brian	Q92608
+expr:s0126	人名音译	威廉	William	ウィリアム	うぃりあむ	William|ウィリアム	Q901202
+expr:s0127	人名音译	拉里	Larry	ラリー	らりー	Larry	Q370932
+expr:s0128	人名音译	安迪	Andy	アンディ	あんでぃ	Andy|アンディ	Q5603
+expr:s0129	人名音译	蒂姆	Tim	ティム	てぃむ	Tim|ティム	Q56008
+expr:s0130	人名音译	艾米莉	Emily	エミリー	えみりー	Emily|エミリー	Q80137
+expr:s0131	人名音译	劳拉	Laura	ローラ	ろーら	Laura	Q229550
+expr:s0132	人名音译	菲尔	Phil	フィル	ふぃる	Phil	Q114468
+expr:s0133	人名音译	安妮	Annie	アニー	あにー	Annie|アニー	Q151231
+expr:s0134	人名音译	弗雷德	Fred	フレッド	ふれっど	Fred|フレッド	Q183397
+expr:s0135	人名音译	凯尔	Kyle	カイル	かいる	Kyle	Q207506
+expr:s0136	人名音译	戈登	Gordon	ゴードン	ごーどん	Gordon|ゴードン	Q10648
+expr:s0137	人名音译	乔伊	Joey	ジョーイ	じょーい	Joey|ジョーイ	Q1343150
+expr:s0138	人名音译	格雷格	Greg	グレッグ	ぐれっぐ	Greg|グレッグ	Q316785
+expr:s0139	人名音译	瑞奇	Ricky	リッキー	りっきー	Ricky	Q128799
+expr:s0140	人名音译	杰米	Jamie	ジェイミー	じぇいみー	Jamie|ジェイミー	Q355133
+expr:s0141	人名音译	阿曼达	Amanda	アマンダ	あまんだ	Amanda|アマンダ	Q238483
+expr:s0142	人名音译	马蒂	Marty	マーティ	まーてぃ	Marty|マーティ	Q297462
+expr:s0143	人名音译	杰基	Jackie	ジャッキー	じゃっきー	Jackie|ジャッキー	Q3188
+expr:s0144	人名音译	玛丽	Marie	マリー	まりー	Marie	Q47365
+expr:s0145	人名音译	道格	Doug	ダグ	だぐ	Doug|ダグ	Q349339
+expr:s0146	人名音译	艾比	Abby	アビー	あびー	Abby|アビー	Q20740858
+expr:s0147	人名音译	琳达	Linda	リンダ	りんだ	Linda|リンダ	Q407
+expr:s0148	人名音译	罗伊	Roy	ロイ	ろい	Roy|ロイ	Q51570
+expr:s0149	人名音译	史蒂文	Steven	スティーブン	すてぃーぶん	Steven|スティーブン	Q2321406
+expr:s0150	人名音译	贾斯汀	Justin	ジャスティン	じゃすてぃん	Justin|ジャスティン	Q316596
+expr:s0151	人名音译	马库斯	Marcus	マーカス	まーかす	Marcus|マーカス	Q361134
+expr:s0152	人名音译	弗兰基	Frankie	フランキー	ふらんきー	Frankie|フランキー	Q342774
+expr:s0153	人名音译	芭芭拉	Barbara	バーバラ	ばーばら	Barbara|バーバラ	Q229042
+expr:s0154	人名音译	杰里米	Jeremy	ジェレミー	じぇれみー	Jeremy|ジェレミー	Q297384
+expr:s0155	人名音译	肯尼	Kenny	ケニー	けにー	Kenny|ケニー	Q970848
+expr:s0156	人名音译	汉娜	Hannah	ハンナ	はんな	Hannah|ハンナ	Q60025
+expr:s0157	人名音译	米歇尔	Michelle	ミシェル	みしぇる	Michelle|ミシェル	Q184219
+expr:s0158	人名音译	朱迪	Judy	ジュディ	じゅでぃ	Judy|ジュディ	Q11637
+expr:s0159	人名音译	杰斯	Jess	ジェス	じぇす	Jess	Q258503
+expr:s0160	人名音译	詹妮弗	Jennifer	ジェニファー	じぇにふぁー	Jennifer|ジェニファー	Q32522
+expr:s0161	人名音译	德里克	Derek	デレク	でれく	Derek|デレク	Q370726
+expr:s0162	人名音译	文斯	Vince	ヴィンス	ゔぃんす	Vince|ヴィンス	Q241261
+expr:s0163	人名音译	弗朗西斯	Francis	フランシス	ふらんしす	Francis	Q123280
+expr:s0164	人名音译	凯西	Casey	ケイシー	けいしー	Casey|ケイシー	Q861198
+expr:s0165	人名音译	莉兹	Liz	リズ	りず	Liz|リズ	Q272201
+expr:s0166	人名音译	格斯	Gus	ガス	がす	Gus	Q9282773
+expr:s0167	人名音译	内特	Nate	ネイト	ねいと	Nate|ネイト	Q961786
+expr:s0168	人名音译	路易丝	Louise	ルイーズ	るいーず	Louise|ルイーズ	Q456386
+expr:s0169	人名音译	基思	Keith	キース	きーす	Keith|キース	Q189599
+expr:s0170	人名音译	马尔科姆	Malcolm	マルコム	まるこむ	Malcolm|マルコム	Q731292
+expr:s0171	人名音译	伊桑	Ethan	イーサン	いーさん	Ethan	Q383064
+expr:s0172	人名音译	埃琳娜	Elena	エレナ	えれな	Elena|エレナ	Q261698
+expr:s0173	人名音译	洛伊丝	Lois	ロイス	ろいす	Lois	Q229369
+expr:s0174	人名音译	黛安	Diane	ダイアン	だいあん	Diane	Q255070
+expr:s0175	人名音译	克雷格	Craig	クレイグ	くれいぐ	Craig|クレイグ	Q4547
+expr:s0176	人名音译	妮可	Nicole	ニコール	にこーる	Nicole|ニコール	Q37459
+expr:s0177	人名音译	马尔科	Marco	マルコ	まるこ	Marco	Q234866
+expr:s0178	人名音译	娜塔莉	Natalie	ナタリー	なたりー	Natalie|ナタリー	Q37876
+expr:s0179	人名音译	珍妮特	Janet	ジャネット	じゃねっと	Janet|ジャネット	Q205314
+expr:s0180	人名音译	威利	Willie	ウィリー	うぃりー	Willie	Q8021468
+expr:s0181	人名音译	雷蒙德	Raymond	レイモンド	れいもんど	Raymond|レイモンド	Q219862
+expr:s0182	人名音译	温迪	Wendy	ウェンディ	うぇんでぃ	Wendy|ウェンディ	Q450050
+expr:s0183	人名音译	尼尔	Neil	ニール	にーる	Neil|ニール	Q1615
+expr:s0184	人名音译	奎因	Quinn	クイン	くいん	Quinn	Q403902
+expr:s0185	人名音译	克里斯汀	Christine	クリスティン	くりすてぃん	Christine|クリスティン	Q467518
+expr:s0186	人名音译	利亚姆	Liam	リアム	りあむ	Liam|リアム	Q1336865
+expr:s0187	人名音译	卡拉	Carla	カーラ	かーら	Carla|カーラ	Q233721
+expr:s0188	人名音译	特拉维斯	Travis	トラビス	とらびす	Travis|トラビス	Q379510
+expr:s0189	人名音译	莱斯利	Leslie	レスリー	れすりー	Leslie|レスリー	Q92613
+expr:s0190	人名音译	劳伦	Lauren	ローレン	ろーれん	Lauren	Q296647
+expr:s0191	人名音译	科林	Colin	コリン	こりん	Colin	Q150851
+expr:s0192	人名音译	安东尼奥	Antonio	アントニオ	あんとにお	Antonio|アントニオ	Q1340
+expr:s0193	人名音译	米奇	Mitch	ミッチ	みっち	Mitch|ミッチ	Q724160
+expr:s0194	人名音译	艾略特	Elliot	エリオット	えりおっと	Elliot	Q719808
+expr:s0195	人名音译	吉尔	Jill	ジル	じる	Jill	Q230665
+expr:s0196	人名音译	梅根	Megan	ミーガン	みーがん	Megan|ミーガン	Q1840340
+expr:s0197	人名音译	黛比	Debbie	デビー	でびー	Debbie|デビー	Q233817
+expr:s0198	人名音译	罗尼	Ronnie	ロニー	ろにー	Ronnie|ロニー	Q173280
+expr:s0199	人名音译	吉娜	Gina	ジーナ	じーな	Gina	Q233017
+expr:s0200	人名音译	艾丽	Ellie	エリー	えりー	Ellie|エリー	Q31164
+expr:s0201	人名音译	塞巴斯蒂安	Sebastian	セバスティアン	せばすてぃあん	Sebastian	Q160106
+expr:s0202	人名音译	艾莉西亚	Alicia	アリシア	ありしあ	Alicia|アリシア	Q121507
+expr:s0203	人名音译	多萝西	Dorothy	ドロシー	どろしー	Dorothy|ドロシー	Q7487
+expr:s0204	人名音译	巴尼	Barney	バーニー	ばーにー	Barney|バーニー	Q808481
+expr:s0205	人名音译	康纳	Connor	コナー	こなー	Connor|コナー	Q846872
+expr:s0206	人名音译	宝拉	Paula	ポーラ	ぽーら	Paula	Q233672
+expr:s0207	人名音译	珍	Jen	ジェン	じぇん	Jen|ジェン	Q12066523
+expr:s0208	人名音译	辛格	Singh	シン	しん	Singh	Q41914
+expr:s0209	人名音译	沃尔特	Walt	ウォルト	うぉると	Walt|ウォルト	Q81438
+expr:s0210	人名音译	安德烈亚	Andrea	アンドレア	あんどれあ	Andrea|アンドレア	Q5571
+expr:s0211	人名音译	特雷弗	Trevor	トレバー	とればー	Trevor|トレバー	Q465145
+expr:s0212	人名音译	弗雷迪	Freddy	フレディ	ふれでぃ	Freddy|フレディ	Q1321132
+expr:s0213	人名音译	艾莉森	Allison	アリソン	ありそん	Allison|アリソン	Q229487
+expr:s0214	人名音译	德尔	Del	デル	でる	Del	Q323456
+expr:s0215	人名音译	佩姬	Peggy	ペギー	ぺぎー	Peggy	Q229139
+expr:s0216	人名音译	珍娜	Jenna	ジェナ	じぇな	Jenna	Q400
+expr:s0217	人名音译	罗茜	Rosie	ロージー	ろーじー	Rosie|ロージー	Q2777857
+expr:s0218	人名音译	桑德拉	Sandra	サンドラ	さんどら	Sandra|サンドラ	Q231291
+expr:s0219	人名音译	康妮	Connie	コニー	こにー	Connie	Q231951
+expr:s0220	人名音译	克劳迪娅	Claudia	クラウディア	くらうでぃあ	Claudia	Q61142
+expr:s0221	人名音译	席德	Sid	シド	しど	Sid	Q47878
+expr:s0222	人名音译	帕姆	Pam	パム	ぱむ	Pam|パム	Q233862
+expr:s0223	人名音译	贝姬	Becky	ベッキー	べっきー	Becky|ベッキー	Q240690
+expr:s0224	人名音译	辛迪	Cindy	シンディ	しんでぃ	Cindy|シンディ	Q142672
+expr:s0225	人名音译	库尔特	Kurt	カート	かーと	Kurt	Q49074
+expr:s0226	人名音译	内德	Ned	ネッド	ねっど	Ned|ネッド	Q223009
+expr:s0227	人名音译	米兰达	Miranda	ミランダ	みらんだ	Miranda|ミランダ	Q294975
+expr:s0228	人名音译	格温	Gwen	グウェン	ぐうぇん	Gwen	Q231991
+expr:s0229	人名音译	艾莉森	Alison	アリソン	ありそん	Alison|アリソン	Q237781
+expr:s0230	人名音译	尼基	Nicky	ニッキー	にっきー	Nicky|ニッキー	Q319553
+expr:s0231	人名音译	丹尼丝	Denise	デニーズ	でにーず	Denise	Q240068
+expr:s0232	人名音译	法尔	Val	ヴァル	ゔぁる	Val|ヴァル	Q724149
+expr:s0233	人名音译	凯莱布	Caleb	ケイレブ	けいれぶ	Caleb|ケイレブ	Q177650
+expr:s0234	人名音译	弗雷迪	Freddie	フレディー	ふれでぃー	Freddie|フレディー	Q983329
+expr:s0235	人名音译	布伦达	Brenda	ブレンダ	ぶれんだ	Brenda|ブレンダ	Q230214
+expr:s0236	人名音译	莫里斯	Maurice	モーリス	もーりす	Maurice|モーリス	Q1178
+expr:s0237	人名音译	杰西	Jessie	ジェシー	じぇしー	Jessie	Q218042
+expr:s0238	人名音译	温斯顿	Winston	ウィンストン	うぃんすとん	Winston|ウィンストン	Q8016
+expr:s0239	人名音译	凯伊	Kay	ケイ	けい	Kay	Q236846
+expr:s0240	人名音译	克劳斯	Claus	クラウス	くらうす	Claus	Q21209
+expr:s0241	人名音译	扎克	Zach	ザック	ざっく	Zach	Q139376
+expr:s0242	人名音译	米奇	Mikey	マイキー	まいきー	Mikey|マイキー	Q119700600
+expr:s0243	人名音译	罗里	Rory	ロリー	ろりー	Rory	Q525477
+expr:s0244	人名音译	里奇	Richie	リッチー	りっちー	Richie|リッチー	Q232495
+expr:s0245	人名音译	罗德尼	Rodney	ロドニー	ろどにー	Rodney|ロドニー	Q593460
+expr:s0246	人名音译	佩德罗	Pedro	ペドロ	ぺどろ	Pedro	Q174432
+expr:s0247	人名音译	安德烈	Andre	アンドレ	あんどれ	Andre|アンドレ	Q7407
+expr:s0248	人名音译	希拉	Sheila	シーラ	しーら	Sheila|シーラ	Q454329
+expr:s0249	人名音译	扎克	Zack	ザック	ざっく	Zack	Q139906
+expr:s0250	人名音译	艾琳	Irene	アイリーン	あいりーん	Irene|アイリーン	Q234169
+expr:s0251	人名音译	迪伊	Dee	ディー	でぃー	Dee	Q201484
+expr:s0252	人名音译	凯茜	Cathy	キャシー	きゃしー	Cathy	Q234762
+expr:s0253	人名音译	雪莉	Shirley	シャーリー	しゃーりー	Shirley	Q268427
+expr:s0254	人名音译	巴勃罗	Pablo	パブロ	ぱぶろ	Pablo	Q5593
+expr:s0255	人名音译	凯特琳	Caitlyn	ケイトリン	けいとりん	Caitlyn|ケイトリン	Q365144
+expr:s0256	人名音译	安吉	Angie	アンジー	あんじー	Angie|アンジー	Q235989
+expr:s0257	人名音译	索尼娅	Sonia	ソニア	そにあ	Sonia	Q163225
+expr:s0258	人名音译	博伊德	Boyd	ボイド	ぼいど	Boyd	Q683299
+expr:s0259	人名音译	维琪	Vicky	ヴィッキー	ゔぃっきー	Vicky|ヴィッキー	Q160772
+expr:s0260	人名音译	萨莎	Sasha	サーシャ	さーしゃ	Sasha|サーシャ	Q235245
+expr:s0261	人名音译	米格尔	Miguel	ミゲル	みげる	Miguel|ミゲル	Q5682
+expr:s0262	人名音译	罗比	Robbie	ロビー	ろびー	Robbie	Q47875
+expr:s0263	人名音译	拉娜	Lana	ラナ	らな	Lana|ラナ	Q201034
+expr:s0264	人名音译	曼尼	Manny	マニー	まにー	Manny|マニー	Q486359
+expr:s0265	人名音译	鲁迪	Rudy	ルディ	るでぃ	Rudy|ルディ	Q370275
+expr:s0266	人名音译	亚历克西斯	Alexis	アレクシス	あれくしす	Alexis	Q1370956
+expr:s0267	人名音译	莱尼	Lenny	レニー	れにー	Lenny|レニー	Q460876
+expr:s0268	人名音译	斯蒂芬妮	Stephanie	ステファニー	すてふぁにー	Stephanie|ステファニー	Q286184
+expr:s0269	人名音译	休	Hugh	ヒュー	ひゅー	Hugh	Q560015
+expr:s0270	人名音译	杰弗里	Jeffrey	ジェフリー	じぇふりー	Jeffrey	Q313489
+expr:s0271	人名音译	史蒂维	Stevie	スティーヴィー	すてぃーゔぃー	Stevie	Q714
+expr:s0272	人名音译	贝弗利	Beverly	ビヴァリー	びゔぁりー	Beverly	Q235517
+expr:s0273	人名音译	泰丝	Tess	テス	てす	Tess|テス	Q6950
+expr:s0274	人名音译	道尔	Doyle	ドイル	どいる	Doyle	Q35610
+expr:s0275	人名音译	斯特凡	Stefan	ステファン	すてふぁん	Stefan|ステファン	Q189542
+expr:s0276	人名音译	菲奥娜	Fiona	フィオナ	ふぃおな	Fiona|フィオナ	Q238219
+expr:s0277	人名音译	莱克斯	Lex	レックス	れっくす	Lex	Q115347
+expr:s0278	人名音译	伊莱恩	Elaine	エレイン	えれいん	Elaine	Q454156
+expr:s0279	人名音译	凯西	Kathy	キャシー	きゃしー	Kathy	Q544465
+expr:s0280	人名音译	艾格尼丝	Agnes	アグネス	あぐねす	Agnes|アグネス	Q394649
+expr:s0281	人名音译	乔基	Georgie	ジョージー	じょーじー	Georgie|ジョージー	Q228875
+expr:s0282	人名音译	丹尼	Denny	デニー	でにー	Denny	Q313206
+expr:s0283	人名音译	麦基	McGee	マギー	まぎー	McGee	Q3569093
+expr:s0284	人名音译	吉尔	Gil	ギル	ぎる	Gil	Q1339670
+expr:s0285	人名音译	路易斯	Luis	ルイス	るいす	Luis|ルイス	Q909
+expr:s0286	人名音译	西尔维娅	Sylvia	シルビア	しるびあ	Sylvia	Q57977
+expr:s0287	人名音译	路易	Louie	ルイ	るい	Louie	Q1859686
+expr:s0288	人名音译	哈尔	Hal	ハル	はる	Hal	Q358370
+expr:s0289	人名音译	瓦莱丽	Valerie	ヴァレリー	ゔぁれりー	Valerie|ヴァレリー	Q259461
+expr:s0290	人名音译	奈杰尔	Nigel	ナイジェル	ないじぇる	Nigel|ナイジェル	Q10501
+expr:s0291	人名音译	西奥	Theo	セオ	せお	Theo	Q1057736
+expr:s0292	人名音译	菲利普	Phillip	フィリップ	ふぃりっぷ	Phillip	Q11958
+expr:s0293	人名音译	雷吉	Reggie	レジー	れじー	Reggie|レジー	Q270966
+expr:s0294	人名音译	玛丽莲	Marilyn	マリリン	まりりん	Marilyn|マリリン	Q186327
+expr:s0295	人名音译	索菲娅	Sophia	ソフィア	そふぃあ	Sophia	Q43252
+expr:s0296	人名音译	艾弗里	Avery	エイブリー	えいぶりー	Avery|エイブリー	Q676481
+expr:s0297	人名音译	曼迪	Mandy	マンディ	まんでぃ	Mandy|マンディ	Q187832
+expr:s0298	人名音译	伊莎贝尔	Isabel	イザベル	いざべる	Isabel|イザベル	Q229416
+expr:s0299	人名音译	埃里克	Erik	エリック	えりっく	Erik	Q187192
+expr:s0300	人名音译	莎宾娜	Sabrina	サブリナ	さぶりな	Sabrina	Q7396400
+expr:s0301	人名音译	厄尼	Ernie	アーニー	あーにー	Ernie|アーニー	Q440171
+expr:s0302	人名音译	梅兰妮	Melanie	メラニー	めらにー	Melanie|メラニー	Q82999
+expr:s0303	人名音译	谢丽尔	Cheryl	シェリル	しぇりる	Cheryl|シェリル	Q440893
+expr:s0304	人名音译	艾拉	Ella	エラ	えら	Ella	Q1768
+expr:s0305	人名音译	弗林	Flynn	フリン	ふりん	Flynn	Q93188
+expr:s0306	人名音译	乔纳斯	Jonas	ジョナス	じょなす	Jonas|ジョナス	Q200101
+expr:s0307	人名音译	伯尼	Bernie	バーニー	ばーにー	Bernie|バーニー	Q711840
+expr:s0308	人名音译	伯特	Bert	バート	ばーと	Bert	Q1186030
+expr:s0309	人名音译	瑞丝	Reese	リース	りーす	Reese	Q6324
+expr:s0310	人名音译	波莉	Polly	ポリー	ぽりー	Polly	Q267051
+expr:s0311	人名音译	兰德尔	Randall	ランドール	らんどーる	Randall|ランドール	Q3418807
+expr:s0312	人名音译	梅赛德斯	Mercedes	メルセデス	めるせです	Mercedes	Q216450
+expr:s0313	人名音译	希金斯	Higgins	ヒギンズ	ひぎんず	Higgins	Q433708
+expr:s0314	人名音译	莱斯	Les	レス	れす	Les	Q262399
+expr:s0315	人名音译	莱斯特	Lester	レスター	れすたー	Lester	Q365451
+expr:s0316	人名音译	韦斯	Wes	ウェス	うぇす	Wes	Q997667
+expr:s0317	人名音译	加文	Gavin	ギャヴィン	ぎゃゔぃん	Gavin	Q443106
+expr:s0318	人名音译	布伦南	Brennan	ブレナン	ぶれなん	Brennan|ブレナン	Q4961247
+expr:s0319	人名音译	雅克	Jacques	ジャック	じゃっく	Jacques	Q2105
+expr:s0320	人名音译	贝拉	Bella	ベラ	べら	Bella	Q964103
+expr:s0321	人名音译	何塞	Jose	ホセ	ほせ	Jose	Q55615318
+expr:s0322	人名音译	莉兹	Lizzie	リジー	りじー	Lizzie|リジー	Q240496
+expr:s0323	人名音译	安东	Anton	アントン	あんとん	Anton|アントン	Q81752
+expr:s0324	人名音译	埃莉诺	Eleanor	エレノア	えれのあ	Eleanor|エレノア	Q83396
+expr:s0325	人名音译	薇薇安	Vivian	ヴィヴィアン	ゔぃゔぃあん	Vivian|ヴィヴィアン	Q200890
+expr:s0326	人名音译	德怀特	Dwight	ドワイト	どわいと	Dwight|ドワイト	Q192175
+expr:s0327	人名音译	奥马尔	Omar	オマル	おまる	Omar	Q193968
+expr:s0328	人名音译	布兰奇	Blanche	ブランシュ	ぶらんしゅ	Blanche	Q2905991
+expr:s0329	人名音译	巴克斯特	Baxter	バクスター	ばくすたー	Baxter	Q490829
+expr:s0330	人名音译	蒙提	Monty	モンティ	もんてぃ	Monty	Q1891397
+expr:s0331	人名音译	卡洛	Carlo	カルロ	かるろ	Carlo|カルロ	Q1224
+expr:s0332	人名音译	米歇尔	Michel	ミシェル	みしぇる	Michel|ミシェル	Q295257
+expr:s0333	人名音译	林恩	Lynn	リン	りん	Lynn	Q60317
+expr:s0334	人名音译	考特尼	Courtney	コートニー	こーとにー	Courtney	Q5178687
+expr:s0335	人名音译	苏茜	Susie	スージー	すーじー	Susie|スージー	Q268192
+expr:s0336	人名音译	莱昂内尔	Lionel	ライオネル	らいおねる	Lionel|ライオネル	Q335199
+expr:s0337	人名音译	罗兰	Roland	ローランド	ろーらんど	Roland|ローランド	Q60100
+expr:s0338	人名音译	伊芙琳	Evelyn	エブリン	えぶりん	Evelyn|エブリン	Q10492742
+expr:s0339	人名音译	弗兰	Fran	フラン	ふらん	Fran	Q358043
+expr:s0340	人名音译	哈蒙德	Hammond	ハモンド	はもんど	Hammond|ハモンド	Q1379291
+expr:s0341	人名音译	科里	Cory	コーリー	こーりー	Cory|コーリー	Q963552
+expr:s0342	人名音译	克劳斯	Klaus	クラウス	くらうす	Klaus	Q61180
+expr:s0343	人名音译	杰拉尔德	Gerald	ジェラルド	じぇらるど	Gerald|ジェラルド	Q927559
+expr:s0344	人名音译	马文	Marvin	マービン	まーびん	Marvin	Q204815
+expr:s0345	人名音译	劳瑞	Laurie	ローリー	ろーりー	Laurie	Q232282
+expr:s0346	人名音译	哈丽雅特	Harriet	ハリエット	はりえっと	Harriet	Q437915
+expr:s0347	人名音译	穆尔德	Mulder	マルダー	まるだー	Mulder	Q5366242
+expr:s0348	人名音译	马蒂	Matty	マティ	まてぃ	Matty	Q755567
+expr:s0349	人名音译	丹妮尔	Danielle	ダニエル	だにえる	Danielle	Q234149
+expr:s0350	人名音译	格里	Gerry	ジェリー	じぇりー	Gerry	Q48774
+expr:s0351	人名音译	伊迪丝	Edith	エディス	えでぃす	Edith|エディス	Q240640
+expr:s0352	人名音译	西蒙娜	Simone	シモーヌ	しもーぬ	Simone|シモーヌ	Q157309
+expr:s0353	人名音译	谢利	Shelly	シェリー	しぇりー	Shelly	Q2277964
+expr:s0354	人名音译	珍妮	Jeannie	ジーニー	じーにー	Jeannie	Q442907
+expr:s0355	人名音译	加勒特	Garrett	ギャレット	ぎゃれっと	Garrett|ギャレット	Q315205
+expr:s0356	人名音译	莎蒂	Sadie	セイディー	せいでぃー	Sadie	Q27452406
+expr:s0357	人名音译	安妮塔	Anita	アニタ	あにた	Anita	Q230662
+expr:s0358	人名音译	曼努埃尔	Manuel	マヌエル	まぬえる	Manuel	Q2069
+expr:s0359	人名音译	达伦	Darren	ダレン	だれん	Darren|ダレン	Q172792
+expr:s0360	人名音译	哈维尔	Javier	ハビエル	はびえる	Javier|ハビエル	Q208693
+expr:s0361	人名音译	安杰洛	Angelo	アンジェロ	あんじぇろ	Angelo	Q294565
+expr:s0362	人名音译	诺兰	Nolan	ノーラン	のーらん	Nolan	Q721948
+expr:s0363	人名音译	加布	Gabe	ゲイブ	げいぶ	Gabe	Q347418
+expr:s0364	人名音译	安托万	Antoine	アントワーヌ	あんとわーぬ	Antoine	Q2908
+expr:s0365	人名音译	谢尔登	Sheldon	シェルドン	しぇるどん	Sheldon	Q319137
+expr:s0366	人名音译	莱西	Lacey	レイシー	れいしー	Lacey	Q2334047
+expr:s0367	人名音译	詹金斯	Jenkins	ジェンキンス	じぇんきんす	Jenkins	Q272581
+expr:s0368	人名音译	舒尔茨	Schultz	シュルツ	しゅるつ	Schultz	Q472330
+expr:s0369	人名音译	多诺万	Donovan	ドノバン	どのばん	Donovan	Q311048
+expr:s0370	人名音译	格雷森	Grayson	グレイソン	ぐれいそん	Grayson	Q19864618
+expr:s0371	人名音译	亨德森	Henderson	ヘンダーソン	へんだーそん	Henderson	Q1334001
+expr:s0372	人名音译	玛尔塔	Marta	マルタ	まるた	Marta	Q272424
+expr:s0373	人名音译	卡尔顿	Carlton	カールトン	かーるとん	Carlton	Q1043433
+expr:s0374	人名音译	迪克森	Dixon	ディクソン	でぃくそん	Dixon|ディクソン	Q17280076
+expr:s0375	人名音译	彼得森	Peterson	ピーターソン	ぴーたーそん	Peterson|ピーターソン	Q173280
+expr:s0376	人名音译	苏珊娜	Suzanne	スザンヌ	すざんぬ	Suzanne	Q236112
+expr:s0377	人名音译	罗伯托	Roberto	ロベルト	ろべると	Roberto	Q429039
+expr:s0378	人名音译	洛丽	Lori	ローリー	ろーりー	Lori	Q437279
+expr:s0379	人名音译	卡林顿	Carrington	キャリントン	きゃりんとん	Carrington	Q233207
+expr:s0380	人名音译	比莉	Billie	ビリー	びりー	Billie	Q104358
+expr:s0381	人名音译	弗朗茨	Franz	フランツ	ふらんつ	Franz	Q7312
+expr:s0382	人名音译	加布里埃尔	Gabrielle	ガブリエル	がぶりえる	Gabrielle|ガブリエル	Q231648
+expr:s0383	人名音译	洛弗乔伊	Lovejoy	ラヴジョイ	らゔじょい	Lovejoy	Q286482
+expr:s0384	人名音译	唐尼	Donnie	ドニー	どにー	Donnie|ドニー	Q313470
+expr:s0385	人名音译	胡利奥	Julio	フリオ	ふりお	Julio	Q122003
+expr:s0386	人名音译	普雷斯顿	Preston	プレストン	ぷれすとん	Preston	Q311450
+expr:s0387	人名音译	乔安娜	Joanna	ジョアンナ	じょあんな	Joanna|ジョアンナ	Q237109
+expr:s0388	人名音译	谢尔比	Shelby	シェルビー	しぇるびー	Shelby|シェルビー	Q354043
+expr:s0389	人名音译	伊莎贝尔	Isabelle	イザベル	いざべる	Isabelle|イザベル	Q106383
+expr:s0390	人名音译	科尔比	Colby	コルビー	こるびー	Colby	Q19668838
+expr:s0391	人名音译	罗纳德	Ronald	ロナルド	ろなるど	Ronald|ロナルド	Q9960
+expr:s0392	人名音译	弗里茨	Fritz	フリッツ	ふりっつ	Fritz	Q313185
+expr:s0393	人名音译	蕾妮	Rene	レネ	れね	Rene|レネ	Q229612
+expr:s0394	人名音译	莫琳	Maureen	モーリーン	もーりーん	Maureen	Q53390
+expr:s0395	人名音译	菲利普	Philippe	フィリップ	ふぃりっぷ	Philippe	Q316906
+expr:s0396	人名音译	朱利安	Julien	ジュリアン	じゅりあん	Julien	Q298051
+expr:s0397	人名音译	朱丽叶	Juliette	ジュリエット	じゅりえっと	Juliette	Q236442
+expr:s0398	人名音译	米莉	Millie	ミリー	みりー	Millie|ミリー	Q25936414
+expr:s0399	人名音译	费尔南多	Fernando	フェルナンド	ふぇるなんど	Fernando|フェルナンド	Q205499
+expr:s0400	人名音译	斯卡利	Scully	スカリー	すかりー	Scully	Q20205218
+expr:s0401	人名音译	贝卡	Becca	ベッカ	べっか	Becca	Q195363
+expr:s0402	人名音译	卢卡	Luca	ルーカ	るーか	Luca|ルーカ	Q315132
+expr:s0403	人名音译	凯特	Kitt	キット	きっと	Kitt	Q222818
+expr:s0404	人名音译	鲍尔	Bauer	バウアー	ばうあー	Bauer|バウアー	Q57159
+expr:s0405	人名音译	唐尼	Donny	ダニー	だにー	Donny	Q386053
+expr:s0406	人名音译	埃尔莎	Elsa	エルザ	えるざ	Elsa	Q233009
+expr:s0407	人名音译	尼基塔	Nikita	ニキータ	にきーた	Nikita|ニキータ	Q35314
+expr:s0408	人名音译	莉莉	Lilly	リリー	りりー	Lilly	Q160392
+expr:s0409	人名音译	拉姆齐	Ramsay	ラムジー	らむじー	Ramsay|ラムジー	Q1677183
+expr:s0410	人名音译	洛伦佐	Lorenzo	ロレンツォ	ろれんつぉ	Lorenzo	Q177854
+expr:s0411	人名音译	玛丽安娜	Marianne	マリアンヌ	まりあんぬ	Marianne	Q6242
+expr:s0412	人名音译	弗农	Vernon	バーノン	ばーのん	Vernon	Q544602
+expr:s0413	人名音译	斯图	Stu	スチュ	すちゅ	Stu	Q707440
+expr:s0414	人名音译	帕梅拉	Pamela	パメラ	ぱめら	Pamela	Q271426
+expr:s0415	人名音译	弗洛伊德	Floyd	フロイド	ふろいど	Floyd|フロイド	Q314051
+expr:s0416	人名音译	埃塞尔	Ethel	エセル	えせる	Ethel	Q129087
+expr:s0417	人名音译	克鲁斯	Cruz	クルス	くるす	Cruz	Q452719
+expr:s0418	人名音译	英格丽	Ingrid	イングリッド	いんぐりっど	Ingrid	Q43247
+expr:s0419	人名音译	达米安	Damien	ダミアン	だみあん	Damien|ダミアン	Q2738926
+expr:s0420	人名音译	麦科伊	McCoy	マッコイ	まっこい	McCoy	Q16351
+expr:s0421	人名音译	戴利	Daly	デイリー	でいりー	Daly	Q176263
+expr:s0422	人名音译	吉迪恩	Gideon	ギデオン	ぎでおん	Gideon|ギデオン	Q2303939
+expr:s0423	人名音译	布里格斯	Briggs	ブリッグス	ぶりっぐす	Briggs	Q3154819
+expr:s0424	人名音译	豪尔赫	Jorge	ホルヘ	ほるへ	Jorge	Q909
+expr:s0425	人名音译	弗朗辛	Francine	フランシーヌ	ふらんしーぬ	Francine	Q452213
+expr:s0426	人名音译	旺达	Wanda	ワンダ	わんだ	Wanda|ワンダ	Q160257
+expr:s0427	人名音译	达里尔	Darryl	ダリル	だりる	Darryl|ダリル	Q364342
+expr:s0428	人名音译	贾马尔	Jamal	ジャマール	じゃまーる	Jamal	Q447286
+expr:s0429	人名音译	马洛里	Mallory	マロリー	まろりー	Mallory	Q311604
+expr:s0430	人名音译	欧内斯特	Ernest	アーネスト	あーねすと	Ernest|アーネスト	Q957543
+expr:s0431	人名音译	艾迪生	Addison	アディソン	あでぃそん	Addison|アディソン	Q206384
+expr:s0432	人名音译	沃尔什	Walsh	ウォルシュ	うぉるしゅ	Walsh	Q354033
+expr:s0433	人名音译	莉亚	Leah	リア	りあ	Leah	Q236142
+expr:s0434	人名音译	乔瓦尼	Giovanni	ジョヴァンニ	じょゔぁんに	Giovanni	Q1235
+expr:s0435	人名音译	杰拉德	Gerard	ジェラール	じぇらーる	Gerard	Q17507
+expr:s0436	人名音译	露西娅	Lucia	ルチア	るちあ	Lucia	Q214381
+expr:s0437	人名音译	拉胡尔	Rahul	ラーフル	らーふる	Rahul	Q10218
+expr:s0438	人名音译	克莱顿	Clayton	クレイトン	くれいとん	Clayton	Q17889
+expr:s0439	人名音译	佩顿	Peyton	ペイトン	ぺいとん	Peyton	Q234299
+expr:s0440	人名音译	贝齐	Betsy	ベッツィー	べっつぃー	Betsy	Q2734255
+expr:s0441	人名音译	让娜	Jeanne	ジャンヌ	じゃんぬ	Jeanne	Q182260
+expr:s0442	人名音译	史黛西	Stacey	ステイシー	すていしー	Stacey|ステイシー	Q2325642
+expr:s0443	人名音译	希尔达	Hilda	ヒルダ	ひるだ	Hilda|ヒルダ	Q443569
+expr:s0444	人名音译	米丽娅姆	Miriam	ミリアム	みりあむ	Miriam|ミリアム	Q1040591
+expr:s0445	人名音译	哈莉	Harley	ハーレイ	はーれい	Harley	Q19300018
+expr:s0446	人名音译	拉维	Ravi	ラヴィ	らゔぃ	Ravi	Q103774
+expr:s0447	人名音译	格蕾琴	Gretchen	グレッチェン	ぐれっちぇん	Gretchen|グレッチェン	Q5607720
+expr:s0448	人名音译	尼科	Nico	ニコ	にこ	Nico	Q75820
+expr:s0449	人名音译	奥尔加	Olga	オルガ	おるが	Olga	Q273654
+expr:s0450	人名音译	维杰	Vijay	ヴィジャイ	ゔぃじゃい	Vijay	Q7929191
+expr:s0451	人名音译	阿尔贝托	Alberto	アルベルト	あるべると	Alberto	Q161933
+expr:s0452	人名音译	科里	Corey	コーリー	こーりー	Corey|コーリー	Q517309
+expr:s0453	人名音译	敏蒂	Mindy	ミンディ	みんでぃ	Mindy|ミンディ	Q539917
+expr:s0454	人名音译	安德斯	Anders	アンダース	あんだーす	Anders	Q316544
+expr:s0455	人名音译	海莉	Hayley	ヘイリー	へいりー	Hayley	Q231985
+expr:s0456	人名音译	帕特森	Patterson	パターソン	ぱたーそん	Patterson	Q314051
+expr:s0457	人名音译	西蒙斯	Simmons	シモンズ	しもんず	Simmons	Q297538
+expr:s0458	人名音译	洛佩兹	Lopez	ロペス	ろぺす	Lopez	Q40715
+expr:s0459	人名音译	昆汀	Quentin	クエンティン	くえんてぃん	Quentin	Q3772
+expr:s0460	人名音译	埃德蒙	Edmund	エドマンド	えどまんど	Edmund|エドマンド	Q165792
+expr:s0461	人名音译	拉尔斯	Lars	ラース	らーす	Lars	Q333941
+expr:s0462	人名音译	格蕾塔	Greta	グレタ	ぐれた	Greta	Q235351
+expr:s0463	人名音译	拉蒙	Ramon	ラモン	らもん	Ramon|ラモン	Q117096
+expr:s0464	人名音译	巴雷特	Barrett	バレット	ばれっと	Barrett	Q173061
+expr:s0465	人名音译	阿尔文	Alvin	アルビン	あるびん	Alvin|アルビン	Q297425
+expr:s0466	人名音译	斯佳丽	Scarlett	スカーレット	すかーれっと	Scarlett	Q1649955
+expr:s0467	人名音译	卡斯	Cass	キャス	きゃす	Cass|キャス	Q464603
+expr:s0468	人名音译	德韦恩	Dwayne	ドウェイン	どうぇいん	Dwayne|ドウェイン	Q704094
+expr:s0469	人名音译	西莉亚	Celia	セリア	せりあ	Celia	Q272075
+expr:s0470	人名音译	马格努斯	Magnus	マグヌス	まぐぬす	Magnus	Q355323
+expr:s0471	人名音译	保罗	Paolo	パオロ	ぱおろ	Paolo	Q25120
+expr:s0472	人名音译	诺顿	Norton	ノートン	のーとん	Norton|ノートン	Q125904
+expr:s0473	人名音译	泽克	Zeke	ジーク	じーく	Zeke	Q8068655
+expr:s0474	人名音译	温妮	Winnie	ウィニー	うぃにー	Winnie	Q239062
+expr:s0475	人名音译	伊丽莎	Eliza	エリザ	えりざ	Eliza	Q210200
+expr:s0476	人名音译	葛蕾蒂丝	Gladys	グラディス	ぐらでぃす	Gladys	Q235952
+expr:s0477	人名音译	沃恩	Vaughn	ヴォーン	ゔぉーん	Vaughn|ヴォーン	Q107730
+expr:s0478	人名音译	科恩	Cohen	コーエン	こーえん	Cohen	Q76709
+expr:s0479	人名音译	玛乔丽	Marjorie	マージョリー	まーじょりー	Marjorie	Q240073
+expr:s0480	人名音译	卡莉	Carly	カーリー	かーりー	Carly	Q181683
+expr:s0481	人名音译	艾略特	Elliott	エリオット	えりおっと	Elliott	Q318835
+expr:s0482	人名音译	内尔	Nell	ネル	ねる	Nell	Q4122028
+expr:s0483	人名音译	伊冯娜	Yvonne	イボンヌ	いぼんぬ	Yvonne	Q452662
+expr:s0484	人名音译	切特	Chet	チェット	ちぇっと	Chet|チェット	Q2274
+expr:s0485	人名音译	莱尔	Lyle	ライル	らいる	Lyle	Q7573735
+expr:s0486	人名音译	萨顿	Sutton	サットン	さっとん	Sutton|サットン	Q3035912
+expr:s0487	人名音译	卡特里娜	Katrina	カトリーナ	かとりーな	Katrina	Q2472643
+expr:s0488	人名音译	谢尔盖	Sergei	セルゲイ	せるげい	Sergei	Q311311
+expr:s0489	人名音译	拉斐尔	Rafael	ラファエル	らふぁえる	Rafael	Q1081144
+expr:s0490	人名音译	克雷默	Kramer	クレイマー	くれいまー	Kramer	Q73136
+expr:s0491	人名音译	万斯	Vance	ヴァンス	ゔぁんす	Vance	Q312632
+expr:s0492	人名音译	格雷迪	Grady	グレイディ	ぐれいでぃ	Grady	Q1188474
+expr:s0493	人名音译	梅丽莎	Marissa	マリッサ	まりっさ	Marissa	Q14086
+expr:s0494	人名音译	克里斯提	Christy	クリスティ	くりすてぃ	Christy|クリスティ	Q73086
+expr:s0495	人名音译	菲莉丝	Phyllis	フィリス	ふぃりす	Phyllis	Q270053
+expr:s0496	人名音译	米尔德丽德	Mildred	ミルドレッド	みるどれっど	Mildred	Q269630
+expr:s0497	人名音译	凯特琳	Caitlin	ケイトリン	けいとりん	Caitlin|ケイトリン	Q5017918
+expr:s0498	人名音译	克莱尔	Clare	クレア	くれあ	Clare	Q450583
+expr:s0499	人名音译	凯恩	Caine	ケイン	けいん	Caine	Q107474595
+expr:s0500	人名音译	伊迪	Edie	イーディ	いーでぃ	Edie	Q232340
+expr:s0501	人名音译	莉莲	Lillian	リリアン	りりあん	Lillian	Q104183
+expr:s0502	人名音译	莱恩	Len	レン	れん	Len	Q6136888
+expr:s0503	人名音译	克里斯蒂娜	Cristina	クリスティーナ	くりすてぃーな	Cristina	Q14865206
+expr:s0504	人名音译	阿里埃勒	Ariel	アリエル	ありえる	Ariel	Q60206
+expr:s0505	人名音译	卡西迪	Cassidy	キャシディ	きゃしでぃ	Cassidy	Q313574
+expr:s0506	人名音译	埃克索尔	Axl	アクセル	あくせる	Axl	Q11885
+expr:s0507	人名音译	弗格森	Ferguson	ファーガソン	ふぁーがそん	Ferguson	Q44980
+expr:s0508	人名音译	吉诺	Gino	ジーノ	じーの	Gino	Q155010
+expr:s0509	人名音译	阿琼	Arjun	アルジュン	あるじゅん	Arjun	Q642827
+expr:s0510	人名音译	乔茜	Josie	ジョジー	じょじー	Josie	Q241025
+expr:s0511	人名音译	维克托	Viktor	ヴィクトル	ゔぃくとる	Viktor	Q1459699
+expr:s0512	人名音译	柔伊	Zoey	ゾーイ	ぞーい	Zoey|ゾーイ	Q218279
+expr:s0513	人名音译	黛博拉	Debra	デブラ	でぶら	Debra	Q229009
+expr:s0514	人名音译	迪伦	Dillon	ディロン	でぃろん	Dillon|ディロン	Q193070
+expr:s0515	人名音译	阿杰	Ajay	アジャイ	あじゃい	Ajay	Q146929
+expr:s0516	人名音译	凯瑟琳	Kathleen	キャスリーン	きゃすりーん	Kathleen	Q222008
+expr:s0517	人名音译	汉弗莱	Humphrey	ハンフリー	はんふりー	Humphrey	Q1984899
+expr:s0518	人名音译	米歇尔	Michele	ミシェル	みしぇる	Michele|ミシェル	Q228733
+expr:s0519	人名音译	库马尔	Kumar	クマール	くまーる	Kumar|クマール	Q332509
+expr:s0520	人名音译	艾琳	Eileen	アイリーン	あいりーん	Eileen|アイリーン	Q229635
+expr:s0521	人名音译	黛博拉	Deborah	デボラ	でぼら	Deborah|デボラ	Q233801
+expr:s0522	人名音译	梅林达	Melinda	メリンダ	めりんだ	Melinda|メリンダ	Q271883
+expr:s0523	人名音译	布罗克	Brock	ブロック	ぶろっく	Brock	Q3260115
+expr:s0524	人名音译	墨菲	Murphy	マーフィー	まーふぃー	マーフィー	Q202589
+expr:s0525	人名音译	吉米	Jimmy	ジミー	じみー	ジミー	Q165467
+expr:s0526	人名音译	杰克	Jake	ジェイク	じぇいく	ジェイク	Q567887
+expr:s0527	人名音译	贝丝	Beth	ベス	べす	ベス	Q12827
+expr:s0528	人名音译	摩根	Morgan	モーガン	もーがん	モーガン	Q48337
+expr:s0529	人名音译	斯科特	Scott	スコット	すこっと	スコット	Q191499
+expr:s0530	人名音译	雅各布	Jacob	ジェイコブ	じぇいこぶ	ジェイコブ	Q1875906
+expr:s0531	人名音译	理查德	Richard	リチャード	りちゃーど	リチャード	Q7439
+expr:s0532	人名音译	琼斯	Jones	ジョーンズ	じょーんず	ジョーンズ	Q437526
+expr:s0533	人名音译	史蒂夫	Steve	スティーブ	すてぃーぶ	スティーブ	Q19837
+expr:s0534	人名音译	乔丹	Jordan	ジョーダン	じょーだん	ジョーダン	Q41421
+expr:s0535	人名音译	艾列克	Alec	アレク	あれく	アレク	Q24548597
+expr:s0536	人名音译	莱利	Riley	ライリー	らいりー	ライリー	Q335762
+expr:s0537	人名音译	马塞尔	Marcel	マルセル	まるせる	マルセル	Q7199
+expr:s0538	人名音译	卢卡斯	Lucas	ルーカス	るーかす	ルーカス	Q38222
+expr:s0539	人名音译	威尔逊	Wilson	ウィルソン	うぃるそん	ウィルソン	Q309956
+expr:s0540	人名音译	鲍比	Bobby	ボビー	ぼびー	ボビー	Q41314
+expr:s0541	人名音译	詹姆斯	James	ジェームス	じぇーむす	ジェームス	Q368162
+expr:s0542	人名音译	加里	Gary	ゲイリー	げいりー	ゲイリー	Q83492
+expr:s0543	人名音译	斯雷德	Slade	スレイド	すれいど	スレイド	Q924729
+expr:s0544	人名音译	莱娜	Lena	レナ	れな	レナ	Q2707810
+expr:s0545	人名音译	马丁	Martin	マーチン	まーちん	マーチン	Q863184
+expr:s0546	人名音译	艾伦	Ellen	エレン	えれん	エレン	Q483325
+expr:s0547	人名音译	阿迪	Adi	アディ	あでぃ	アディ	Q320624
+expr:s0548	人名音译	凯蒂	Katie	ケイティ	けいてぃ	ケイティ	Q230739
+expr:s0549	人名音译	苏菲	Sophie	ソフィー	そふぃー	ソフィー	Q162753
+expr:s0550	人名音译	费利西蒂	Felicity	フェリシティ	ふぇりしてぃ	フェリシティ	Q190519
+expr:s0551	人名音译	泰迪	Teddy	テディ	てでぃ	テディ	Q314756
+expr:s0552	人名音译	沃德	Ward	ウォード	うぉーど	ウォード	Q7637
+expr:s0553	人名音译	奥利	Ollie	オリー	おりー	オリー	Q24451809
+expr:s0554	人名音译	安吉拉	Angela	アンジェラ	あんじぇら	アンジェラ	Q2714437
+expr:s0555	人名音译	大卫	David	デビッド	でびっど	デビッド	Q10520
+expr:s0556	人名音译	德克斯特	Dexter	デクスター	でくすたー	デクスター	Q388557
+expr:s0557	人名音译	伊莱贾	Elijah	イライジャ	いらいじゃ	イライジャ	Q483771
+expr:s0558	人名音译	威尔斯	Wells	ウェルズ	うぇるず	ウェルズ	Q42511
+expr:s0559	人名音译	达纳	Dana	ダナ	だな	ダナ	Q365633
+expr:s0560	人名音译	内森	Nathan	ネイサン	ねいさん	ネイサン	Q1185309
+expr:s0561	人名音译	欧文	Owen	オーウェン	おーうぇん	オーウェン	Q128829
+expr:s0562	人名音译	大卫	David	デイビッド	でいびっど	デイビッド	Q290343
+expr:s0563	人名音译	沙恩	Shane	シェーン	しぇーん	シェーン	Q7488284
+expr:s0564	人名音译	兰迪	Randy	ランディ	らんでぃ	ランディ	Q2105545
+expr:s0565	人名音译	斯凯勒	Schuyler	スカイラー	すかいらー	スカイラー	Q310852
+expr:s0566	人名音译	格雷厄姆	Graham	グラハム	ぐらはむ	グラハム	Q34286
+expr:s0567	人名音译	劳伦斯	Lawrence	ローレンス	ろーれんす	ローレンス	Q505123
+expr:s0568	人名音译	沃伦	Warren	ウォーレン	うぉーれん	ウォーレン	Q333994
+expr:s0569	人名音译	莫莉	Molly	モリー	もりー	モリー	Q435312
+expr:s0570	人名音译	卡斯珀	Kasper	カスパー	かすぱー	カスパー	Q23950146
+expr:s0571	人名音译	卡罗琳	Caroline	キャロライン	きゃろらいん	キャロライン	Q236731
+expr:s0572	人名音译	莫伊拉	Moira	モイラ	もいら	モイラ	Q237537
+expr:s0573	人名音译	凯瑟琳	Katherine	キャサリン	きゃさりん	キャサリン	Q189554
+expr:s0574	人名音译	盖勒	Geller	ゲラー	げらー	ゲラー	Q44657
+expr:s0575	人名音译	莱拉	Lila	ライラ	らいら	ライラ	Q16741739
+expr:s0576	人名音译	斯泰尔斯	Styles	スタイルズ	すたいるず	スタイルズ	Q3626966
+expr:s0577	人名音译	坦纳	Tanner	タナー	たなー	タナー	Q54681
+expr:s0578	人名音译	法尔科内	Falcone	ファルコーネ	ふぁるこーね	ファルコーネ	Q207073
+expr:s0579	人名音译	索尼娅	Sonja	ソーニャ	そーにゃ	ソーニャ	Q2419374
+expr:s0580	人名音译	阿尔伯特	Albert	アルバート	あるばーと	アルバート	Q77132
+expr:s0581	人名音译	诺曼	Norman	ノーマン	のーまん	ノーマン	Q180962
+expr:s0582	人名音译	埃文斯	Evans	エバンス	えばんす	エバンス	Q363308
+expr:s0583	人名音译	约书亚	Joshua	ジョシュア	じょしゅあ	ジョシュア	Q194402
+expr:s0584	人名音译	卡米耶	Camille	カミーユ	かみーゆ	カミーユ	Q134741
+expr:s0585	人名音译	邓纳姆	Dunham	ダナム	だなむ	ダナム	Q766106
+expr:s0586	人名音译	莫里斯	Morris	モリス	もりす	モリス	Q182589
+expr:s0587	人名音译	米娅	Mia	ミア	みあ	ミア	Q222086
+expr:s0588	人名音译	特里斯	Tris	トリス	とりす	トリス	Q1205542
+expr:s0589	人名音译	阿比盖尔	Abigail	アビゲイル	あびげいる	アビゲイル	Q55603085
+expr:s0590	人名音译	戴维斯	Davis	デイビス	でいびす	デイビス	Q313486
+expr:s0591	人名音译	尤金	Eugene	ユージーン	ゆーじーん	ユージーン	Q380550
+expr:s0592	人名音译	凯西	Casey	ケーシー	けーしー	Casey|ケーシー	Q313563
+expr:s0593	人名音译	马特尔	Martel	マーテル	まーてる	マーテル	Q13914
+expr:s0594	人名音译	阿尔玛	Alma	アルマ	あるま	アルマ	Q156898
+expr:s0595	人名音译	沃尔克	Volker	フォルカー	ふぉるかー	フォルカー	Q65212
+expr:s0596	人名音译	朱迪斯	Judith	ジュディス	じゅでぃす	ジュディス	Q219368
+expr:s0597	人名音译	汉森	Hanson	ハンソン	はんそん	ハンソン	Q263486
+expr:s0598	人名音译	迈尔斯	Miles	マイルズ	まいるず	マイルズ	Q310985
+expr:s0599	人名音译	塞缪尔	Samuel	サミュエル	さみゅえる	サミュエル	Q535833
+expr:s0600	人名音译	韦德	Wade	ウェイド	うぇいど	ウェイド	Q246539
+expr:s0601	人名音译	朱迪	Jodie	ジョディ	じょでぃ	ジョディ	Q449402
+expr:s0602	人名音译	马西	Marcy	マーシー	まーしー	マーシー	Q736811
+expr:s0603	人名音译	马修斯	Matthews	マシューズ	ましゅーず	マシューズ	Q216140
+expr:s0604	人名音译	卡勒布	Kaleb	カレブ	かれぶ	カレブ	Q2067663
+expr:s0605	人名音译	费利克斯	Felix	フェリックス	ふぇりっくす	フェリックス	Q46096
+expr:s0606	人名音译	大卫	David	デービッド	でーびっど	デービッド	Q572001
+expr:s0607	人名音译	安东尼	Anthony	アンソニー	あんそにー	アンソニー	Q220008
+expr:s0608	人名音译	罗素	Russo	ルッソ	るっそ	ルッソ	Q229612
+expr:s0609	人名音译	梅森	Mason	メイソン	めいそん	メイソン	Q463317
+expr:s0610	人名音译	玛戈	Margo	マーゴ	まーご	マーゴ	Q257317
+expr:s0611	人名音译	约瑟夫	Joseph	ジョセフ	じょせふ	ジョセフ	Q210362
+expr:s0612	人名音译	劳达	Lauda	ラウダ	らうだ	ラウダ	Q78489
+expr:s0613	人名音译	安德森	Anderson	アンダーソン	あんだーそん	アンダーソン	Q366756
+expr:s0614	人名音译	桑迪	Sandy	サンディ	さんでぃ	サンディ	Q239691
+expr:s0615	人名音译	妮娜	Nina	ニーナ	にーな	ニーナ	Q174957
+expr:s0616	人名音译	阿德里安	Adrian	エイドリアン	えいどりあん	エイドリアン	Q372697
+expr:s0617	人名音译	施密特	Schmidt	シュミット	しゅみっと	シュミット	Q2516
+expr:s0618	人名音译	阿黛尔	Adele	アデル	あでる	アデル	Q28534248
+expr:s0619	人名音译	莱拉	Laila	レイラ	れいら	レイラ	Q255099
+expr:s0620	人名音译	路德	Luther	ルーサー	るーさー	ルーサー	Q311306
+expr:s0621	人名音译	克莱德	Clyde	クライド	くらいど	クライド	Q190232
+expr:s0622	人名音译	山德	Xander	ザンダー	ざんだー	ザンダー	Q361610
+expr:s0623	人名音译	伯内特	Burnett	バーネット	ばーねっと	バーネット	Q141037
+expr:s0624	人名音译	伯特伦	Bertram	バートラム	ばーとらむ	バートラム	Q192689
+expr:s0625	人名音译	安娜贝尔	Annabelle	アナベル	あなべる	アナベル	Q258220
+expr:s0626	人名音译	斯科菲尔德	Scofield	スコフィールド	すこふぃーるど	スコフィールド	Q309433
+expr:s0627	人名音译	珍妮丝	Janis	ジャニス	じゃにす	ジャニス	Q1514
+expr:s0628	人名音译	奥布雷	Aubrey	オーブリー	おーぶりー	オーブリー	Q2870633
+expr:s0629	人名音译	德斯蒙德	Desmond	デズモンド	でずもんど	デズモンド	Q311132
+expr:s0630	人名音译	亚伯拉罕	Abraham	エイブラハム	えいぶらはむ	エイブラハム	Q210100
+expr:s0631	人名音译	理查兹	Richards	リチャーズ	りちゃーず	リチャーズ	Q189599
+expr:s0632	人名音译	海斯	Hayes	ヘイズ	へいず	ヘイズ	Q237109
+expr:s0633	人名音译	克里斯汀	Kristen	クリステン	くりすてん	クリステン	Q6437747
+expr:s0634	人名音译	阿尔梅达	Almeida	アルメイダ	あるめいだ	アルメイダ	Q105887
+expr:s0635	人名音译	琼	Joan	ジョアン	じょあん	ジョアン	Q229305
+expr:s0636	人名音译	普拉特	Pratt	プラット	ぷらっと	プラット	Q3373540
+expr:s0637	人名音译	福特	Fort	フォート	ふぉーと	フォート	Q443325
+expr:s0638	人名音译	马利克	Malik	マリク	まりく	マリク	Q715680
+expr:s0639	人名音译	贝克	Beck	ベック	べっく	ベック	Q192474
+expr:s0640	人名音译	兰波	Rimbaud	ランボー	らんぼー	ランボー	Q493
+expr:s0641	人名音译	伊莱	Eli	イーライ	いーらい	イーライ	Q104067
+expr:s0642	人名音译	博尔顿	Bolton	ボルトン	ぼるとん	ボルトン	Q311269
+expr:s0643	人名音译	沃利	Wally	ウォーリー	うぉーりー	ウォーリー	Q554624
+expr:s0644	人名音译	罗杰斯	Rogers	ロジャース	ろじゃーす	ロジャース	Q233054
+expr:s0645	人名音译	斯隆	Sloane	スローン	すろーん	スローン	Q1333178
+expr:s0646	人名音译	佩雷斯	Perez	ペレス	ぺれす	ペレス	Q525400
+expr:s0647	人名音译	乔尔	Joel	ジョエル	じょえる	ジョエル	Q194333
+expr:s0648	人名音译	罗莎莉	Rosalie	ロザリー	ろざりー	ロザリー	Q3442214
+expr:s0649	人名音译	马克斯	Marks	マークス	まーくす	マークス	Q2518209
+expr:s0650	人名音译	梅根	Megan	メーガン	めーがん	Megan|メーガン	Q24956528
+expr:s0651	人名音译	伊万	Ivan	イワン	いわん	イワン	Q42985
+expr:s0652	人名音译	卡森	Carson	カーソン	かーそん	カーソン	Q100948
+expr:s0653	人名音译	麦克纳马拉	McNamara	マクナマラ	まくなまら	マクナマラ	Q191999
+expr:s0654	人名音译	艾丽	Ally	アリー	ありー	アリー	Q253513
+expr:s0655	人名音译	蒂娜	Tina	ティナ	てぃな	ティナ	Q466946
+expr:s0656	人名音译	华莱士	Wallace	ウォレス	うぉれす	ウォレス	Q160627
+expr:s0657	人名音译	麦昆	McQueen	マックイーン	まっくいーん	マックイーン	Q207939
+expr:s0658	人名音译	迪克	Dick	ディック	でぃっく	ディック	Q48259
+expr:s0659	人名音译	贝伦森	Berenson	ベレンソン	べれんそん	ベレンソン	Q359047
+expr:s0660	人名音译	内奥米	Naomi	ナオミ	なおみ	ナオミ	Q205618
+expr:s0661	人名音译	雷纳	Reina	レイナ	れいな	レイナ	Q163666
+expr:s0662	人名音译	泰雷尔	Tyrell	タイレル	たいれる	タイレル	Q44845374
+expr:s0663	人名音译	麦吉	McGhee	マクギー	まくぎー	マクギー	Q13738942
+expr:s0664	人名音译	摩西	Moses	モーゼス	もーぜす	モーゼス	Q76997
+expr:s0665	人名音译	杰德	Jed	ジェド	じぇど	ジェド	Q1014407
+expr:s0666	人名音译	赖莎	Raisa	ライサ	らいさ	ライサ	Q229520
+expr:s0667	人名音译	惠特克	Whittaker	ウィテカー	うぃてかー	ウィテカー	Q4845777
+expr:s0668	人名音译	洛克	Rourke	ローク	ろーく	ローク	Q178552
+expr:s0669	人名音译	迈尔斯	Myers	マイヤーズ	まいやーず	マイヤーズ	Q185724
+expr:s0670	人名音译	朱尔斯	Jules	ジュールズ	じゅーるず	ジュールズ	Q260969
+expr:s0671	人名音译	莫里亚蒂	Moriarty	モリアーティ	もりあーてぃ	モリアーティ	Q7369534
+expr:s0672	人名音译	安德烈	Andrei	アンドレイ	あんどれい	アンドレイ	Q853
+expr:s0673	人名音译	拉蒂默	Latimer	ラティマー	らてぃまー	ラティマー	Q710046
+expr:s0674	人名音译	戴尔	Dale	デイル	でいる	デイル	Q613380
+expr:s0675	人名音译	诺里	Norrie	ノリー	のりー	ノリー	Q23668736
+expr:s0676	人名音译	迪诺	Dino	ディノ	でぃの	ディノ	Q180661
+expr:s0677	人名音译	劳尔	Raul	ラウル	らうる	ラウル	Q175296
+expr:s0678	人名音译	豪瑟	Hauser	ハウザー	はうざー	ハウザー	Q1892661
+expr:s0679	人名音译	艾琳	Alyn	アリン	ありん	アリン	Q723482
+expr:s0680	人名音译	卡桑德拉	Cassandra	カサンドラ	かさんどら	カサンドラ	Q253942
+expr:s0681	人名音译	罗迪	Roddy	ロディ	ろでぃ	ロディ	Q283988
+expr:s0682	人名音译	史蒂文斯	Stevens	スティーブンス	すてぃーぶんす	スティーブンス	Q515657
+expr:s0683	人名音译	穆尼	Mooney	ムーニー	むーにー	ムーニー	Q1370358
+expr:s0684	人名音译	哈迪	Hardy	ハーディ	はーでぃ	ハーディ	Q232700
+expr:s0685	人名音译	塔利亚	Talia	タリア	たりあ	タリア	Q108622
+expr:s0686	人名音译	米克	Mick	ミック	みっく	ミック	Q128121
+expr:s0687	人名音译	斯图尔特	Stuart	スチュアート	すちゅあーと	スチュアート	Q50020
+expr:s0688	人名音译	加里	Gary	ゲーリー	げーりー	ゲーリー	Q47778
+expr:s0689	人名音译	哈蒙	Harmon	ハーモン	はーもん	ハーモン	Q1585630
+expr:s0690	人名音译	内莉	Nelly	ネリー	ねりー	ネリー	Q57074
+expr:s0691	人名音译	布利斯	Bliss	ブリス	ぶりす	ブリス	Q508953
+expr:s0692	人名音译	摩特	Mort	モート	もーと	モート	Q11344863
+expr:s0693	人名音译	埃文	Evan	エバン	えばん	エバン	Q162360
+expr:s0694	人名音译	温德尔	Wendell	ウェンデル	うぇんでる	ウェンデル	Q705095
+expr:s0695	人名音译	伯纳德	Bernard	バーナード	ばーなーど	バーナード	Q296804
+expr:s0696	人名音译	梅多斯	Meadows	メドウズ	めどうず	メドウズ	Q3956796
+expr:s0697	人名音译	贝拉米	Bellamy	ベラミー	べらみー	ベラミー	Q190515
+expr:s0698	人名音译	蒙德	Mond	モンド	もんど	モンド	Q60847
+expr:s0699	人名音译	伍迪	Woody	ウディ	うでぃ	ウディ	Q4061
+expr:s0700	人名音译	莱纳斯	Linus	ライナス	らいなす	ライナス	Q48983
+expr:s0701	人名音译	韦弗	Weaver	ウィーバー	うぃーばー	ウィーバー	Q510591
+expr:s0702	人名音译	伊利亚	Ilia	イリア	いりあ	イリア	Q333411
+expr:s0703	人名音译	爱默生	Emerson	エマーソン	えまーそん	エマーソン	Q204999
+expr:s0704	人名音译	康斯坦丁	Konstantin	コンスタンティン	こんすたんてぃん	コンスタンティン	Q127442
+expr:s0705	人名音译	卡西姆	Qasim	カシム	かしむ	カシム	Q7267019
+expr:s0706	人名音译	阿梅莉亚	Amelia	アメリア	あめりあ	アメリア	Q3355
+expr:s0707	人名音译	彼得	Petter	ペッター	ぺったー	ペッター	Q24007299
+expr:s0708	人名音译	贝恩	Bain	ベイン	べいん	ベイン	Q2731624
+expr:s0709	人名音译	斯坦利	Stanley	スタンリー	すたんりー	スタンリー	Q2001
+expr:s0710	人名音译	乔纳	Jonah	ジョナ	じょな	ジョナ	Q363717
+expr:s0711	人名音译	迪特尔	Dieter	ディーター	でぃーたー	ディーター	Q60775
+expr:s0712	人名音译	阿尔多	Aldo	アルド	あるど	アルド	Q171834
+expr:s0713	人名音译	托比亚斯	Tobias	トビアス	とびあす	トビアス	Q216872
+expr:s0714	人名音译	米歇尔	Michelle	ミッシェル	みっしぇる	Michelle|ミッシェル	Q229153
+expr:s0715	人名音译	玛洁丽	Margery	マージェリー	まーじぇりー	マージェリー	Q439059
+expr:s0716	人名音译	麦克莱恩	McLane	マクレーン	まくれーん	マクレーン	Q551362
+expr:s0717	人名音译	柯克兰	Kirkland	カークランド	かーくらんど	カークランド	Q314235
+expr:s0718	人名音译	奥利	Ollie	オーリー	おーりー	オーリー	Q2021033
+expr:s0719	人名音译	克莱夫	Clive	クライブ	くらいぶ	クライブ	Q366266
+expr:s0720	人名音译	列奥尼达斯	Leonidas	レオニダス	れおにだす	レオニダス	Q700123
+expr:s0721	人名音译	莉泽尔	Liezel	リーゼル	りーぜる	リーゼル	Q53565
+expr:s0722	人名音译	奥克斯	Ochs	オックス	おっくす	オックス	Q365489
+expr:s0723	人名音译	罗伯茨	Roberts	ロバーツ	ろばーつ	ロバーツ	Q40523
+expr:s0724	人名音译	莫兰	Moran	モラン	もらん	モラン	Q1139301
+expr:s0725	人名音译	阿德勒	Adler	アドラー	あどらー	アドラー	Q152393
+expr:s0726	人名音译	布鲁克斯	Brooks	ブルックス	ぶるっくす	ブルックス	Q104266
+expr:s0727	人名音译	费伊	Fay	フェイ	ふぇい	フェイ	Q6490291
+expr:s0728	人名音译	贝里克	Berrick	ベリック	べりっく	ベリック	Q827102
+expr:s0729	人名音译	尤里	Yuri	ユーリ	ゆーり	ユーリ	Q44071
+expr:s0730	人名音译	塔米	Tammy	タミー	たみー	タミー	Q2472606
+expr:s0731	人名音译	特雷西	Tracy	トレーシー	とれーしー	トレーシー	Q2318726
+expr:s0732	人名音译	埃莱妮	Eleni	エレニ	えれに	エレニ	Q229315
+expr:s0733	人名音译	亚当斯	Adams	アダムス	あだむす	アダムス	Q457923
+expr:s0734	人名音译	门德斯	Mendes	メンデス	めんです	メンデス	Q170606
+expr:s0735	人名音译	雷诺兹	Reynolds	レイノルズ	れいのるず	レイノルズ	Q452391
+expr:s0736	人名音译	齐尔顿	Chilton	チルトン	ちるとん	チルトン	Q613590
+expr:s0737	人名音译	哈兰	Harlan	ハーラン	はーらん	ハーラン	Q311253
+expr:s0738	人名音译	科斯特洛	Costello	コステロ	こすてろ	コステロ	Q450529
+expr:s0739	人名音译	法拉赫	Farah	ファラ	ふぁら	ファラ	Q1355458
+expr:s0740	人名音译	欧文	Owen	オーエン	おーえん	オーエン	Q212719
+expr:s0741	人名音译	帕特里夏	Patricia	パトリシア	ぱとりしあ	パトリシア	Q215976
+expr:s0742	人名音译	斯诺登	Snowden	スノーデン	すのーでん	スノーデン	Q13424289
+expr:s0743	人名音译	迪米特里	Dimitri	ディミトリ	でぃみとり	ディミトリ	Q317033
+expr:s0744	人名音译	里顿	Lydon	ライドン	らいどん	ライドン	Q106662
+expr:s0745	人名音译	玛丽卡	Marika	マリカ	まりか	マリカ	Q65675
+expr:s0746	人名音译	耶茨	Yates	イェーツ	いぇーつ	イェーツ	Q3328610
+expr:s0747	人名音译	阿斯特丽德	Astrid	アストリッド	あすとりっど	アストリッド	Q55767
+expr:s0748	人名音译	塔尔博特	Talbot	タルボット	たるぼっと	タルボット	Q486952
+expr:s0749	人名音译	科利尔	Collier	コリアー	こりあー	コリアー	Q24997799
+expr:s0750	人名音译	纳瓦罗	Navarro	ナバロ	なばろ	ナバロ	Q230260
+expr:s0751	人名音译	科斯塔	Costa	コスタ	こすた	コスタ	Q298926
+expr:s0752	人名音译	麦凯	McKay	マッケイ	まっけい	マッケイ	Q603533
+expr:s0753	人名音译	恩德	Ender	エンダー	えんだー	エンダー	Q165516
+expr:s0754	人名音译	罗南	Ronan	ローナン	ろーなん	ローナン	Q311467
+expr:s0755	人名音译	巴洛	Barlow	バーロウ	ばーろう	バーロウ	Q534428
+expr:s0756	人名音译	麦茜	Maisie	メイジー	めいじー	メイジー	Q234363
+expr:s0757	人名音译	迈耶	Meyer	マイヤー	まいやー	マイヤー	Q263349
+expr:s0758	人名音译	奥德曼	Oldman	オールドマン	おーるどまん	オールドマン	Q83492
+expr:s0759	人名音译	多丽丝	Doris	ドリス	どりす	ドリス	Q53564
+expr:s0760	人名音译	图灵	Turing	チューリング	ちゅーりんぐ	チューリング	Q7251
+expr:s0761	人名音译	谢伊	Shea	シェイ	しぇい	シェイ	Q948721
+expr:s0762	人名音译	萨洛	Salo	サロ	さろ	サロ	Q173094
+expr:s0763	人名音译	沃特尼	Watney	ワトニー	わとにー	ワトニー	Q1151614
+expr:s0764	人名音译	马蒂厄	Mathieu	マチュー	まちゅー	マチュー	Q206719
+expr:s0765	人名音译	霍金斯	Hawkins	ホーキンス	ほーきんす	ホーキンス	Q233563
+expr:s0766	人名音译	谭雅	Tanya	ターニャ	たーにゃ	ターニャ	Q628046
+expr:s0767	人名音译	兰斯顿	Langston	ラングストン	らんぐすとん	ラングストン	Q188093
+expr:s0768	人名音译	弗朗切斯科	Francesco	フランチェスコ	ふらんちぇすこ	フランチェスコ	Q1230
+expr:s0769	人名音译	道森	Dawson	ドーソン	どーそん	ドーソン	Q228692
+expr:s0770	人名音译	格雷戈里	Gregory	グレゴリー	ぐれごりー	グレゴリー	Q682261
+expr:s0771	人名音译	卡尔森	Carlson	カールソン	かーるそん	カールソン	Q237356
+expr:s0772	人名音译	奥蒂斯	Otis	オーティス	おーてぃす	オーティス	Q542266
+expr:s0773	人名音译	哈夫纳	Hafner	ハフナー	はふなー	ハフナー	Q1004246
+expr:s0774	人名音译	拉达	Lada	ラダ	らだ	ラダ	Q368484
+expr:s0775	人名音译	雷耶斯	Reyes	レイエス	れいえす	レイエス	Q220096
+expr:s0776	人名音译	利诺	Lino	リノ	りの	リノ	Q1369590
+expr:s0777	人名音译	香农	Shannon	シャノン	しゃのん	シャノン	Q92760
+expr:s0778	人名音译	塞雷娜	Serena	セリーナ	せりーな	セリーナ	Q11459
+expr:s0779	人名音译	盖比	Gabby	ギャビー	ぎゃびー	ギャビー	Q3093501
+expr:s0780	人名音译	尼克斯	Nicks	ニックス	にっくす	ニックス	Q1355646
+expr:s0781	人名音译	罗林斯	Rollins	ロリンズ	ろりんず	ロリンズ	Q299208
+expr:s0782	人名音译	贡特尔	Gunther	グンター	ぐんたー	グンター	Q65896
+expr:s0783	人名音译	沃特金斯	Watkins	ワトキンス	わときんす	ワトキンス	Q173248
+expr:s0784	人名音译	波莉	Polley	ポーリー	ぽーりー	ポーリー	Q234212
+expr:s0785	人名音译	梅森	Mason	メイスン	めいすん	メイスン	Q192936
+expr:s0786	人名音译	里普利	Ripley	リプリー	りぷりー	リプリー	Q5162043
+expr:s0787	人名音译	科琳	Colleen	コリーン	こりーん	コリーン	Q253916
+expr:s0788	人名音译	特里特	Treat	トリート	とりーと	トリート	Q2165590
+expr:s0789	人名音译	盖恩斯	Gaines	ゲインズ	げいんず	ゲインズ	Q264031
+expr:s0790	人名音译	伊曼纽尔	Emmanuel	エマニュエル	えまにゅえる	エマニュエル	Q153034
+expr:s0791	人名音译	特鲁特	Trout	トラウト	とらうと	トラウト	Q983171
+expr:s0792	人名音译	肯德拉	Kendra	ケンドラ	けんどら	ケンドラ	Q29023830
+expr:s0793	人名音译	伯蒂	Bertie	バーティ	ばーてぃ	バーティ	Q154550
+expr:s0794	人名音译	赫尔曼	Herman	ハーマン	はーまん	ハーマン	Q4985
+expr:s0795	人名音译	里根	Regan	リーガン	りーがん	リーガン	Q1240286
+expr:s0796	人名音译	勒杜	Ledoux	ルドゥー	るどぅー	ルドゥー	Q552700
+expr:s0797	人名音译	隆巴德	Lombard	ロンバード	ろんばーど	ロンバード	Q207739
+expr:s0798	人名音译	莫娜	Mona	モナ	もな	モナ	Q77153
+expr:s0799	人名音译	里德利	Ridley	リドリー	りどりー	リドリー	Q733709
+expr:s0800	人名音译	威廉	William	ウイリアム	ういりあむ	William|ウイリアム	Q93128
+expr:s0801	人名音译	奥德	Odd	オッド	おっど	オッド	Q157212
+expr:s0802	人名音译	杰玛	Gemma	ジェマ	じぇま	ジェマ	Q255323
+expr:s0803	人名音译	阿列克谢	Alexei	アレクセイ	あれくせい	アレクセイ	Q202770
+expr:s0804	人名音译	威廉姆斯	Williams	ウィリアムズ	うぃりあむず	ウィリアムズ	Q47875
+expr:s0805	人名音译	查普曼	Chapman	チャップマン	ちゃっぷまん	チャップマン	Q187814
+expr:s0806	人名音译	本吉	Benji	ベンジー	べんじー	ベンジー	Q792976
+expr:s0807	人名音译	班克斯	Banks	バンクス	ばんくす	バンクス	Q381450
+expr:s0808	人名音译	派珀	Piper	パイパー	ぱいぱー	パイパー	Q232282
+expr:s0809	人名音译	贝克	Baker	ベイカー	べいかー	ベイカー	Q2274
+expr:s0810	人名音译	阿加莎	Agatha	アガサ	あがさ	アガサ	Q35064
+expr:s0811	人名音译	兰伯特	Lambert	ランバート	らんばーと	ランバート	Q246724
+expr:s0812	人名音译	费里斯	Ferris	フェリス	ふぇりす	フェリス	Q972925
+expr:s0813	人名音译	斯科蒂	Scottie	スコッティ	すこってぃ	スコッティ	Q193637
+expr:s0814	人名音译	希利	Seeley	シーリー	しーりー	シーリー	Q314638
+expr:s0815	人名音译	默特尔	Myrtle	マートル	まーとる	マートル	Q201150
+expr:s0816	人名音译	布伦特	Brent	ブレント	ぶれんと	ブレント	Q311453
+expr:s0817	人名音译	帕尔默	Palmer	パーマー	ぱーまー	パーマー	Q9434
+expr:s0818	人名音译	玛蒂尔达	Matilda	マチルダ	まちるだ	マチルダ	Q17285089
+expr:s0819	人名音译	萨默斯	Summers	サマーズ	さまーず	サマーズ	Q317953
+expr:s0820	人名音译	芬克	Finke	フィンケ	ふぃんけ	フィンケ	Q34007778
+expr:s0821	人名音译	加斯	Garth	ガース	がーす	ガース	Q216288
+expr:s0822	人名音译	迪昂	Dion	ディオン	でぃおん	ディオン	Q65039
+expr:s0823	人名音译	吉本斯	Gibbons	ギボンズ	ぎぼんず	ギボンズ	Q311913
+expr:s0824	人名音译	桑德斯	Sanders	サンダース	さんだーす	サンダース	Q120450
+expr:s0825	人名音译	凯莉	Kaley	ケイリー	けいりー	ケイリー	Q16759
+expr:s0826	人名音译	罗贝塔	Roberta	ロベルタ	ろべるた	ロベルタ	Q95162
+expr:s0827	人名音译	米斯蒂	Misty	ミスティ	みすてぃ	ミスティ	Q182106
+expr:s0828	人名音译	迈尔士	Miles	マイルス	まいるす	マイルス	Q93341
+expr:s0829	人名音译	菲茨罗伊	Fitzroy	フィッツロイ	ふぃっつろい	フィッツロイ	Q23321075
+expr:s0830	人名音译	霍布斯	Hobbs	ホッブス	ほっぶす	ホッブス	Q443691
+expr:s0831	人名音译	奥弗顿	Overton	オーバートン	おーばーとん	オーバートン	Q24809691
+expr:s0832	人名音译	马奎尔	Maguire	マグワイア	まぐわいあ	マグワイア	Q2094185
+expr:s0833	人名音译	洛朗	Laurent	ローラン	ろーらん	ローラン	Q212081
+expr:s0834	人名音译	凯斯勒	Kessler	ケスラー	けすらー	ケスラー	Q106486426
+expr:s0835	人名音译	拉蒙	Ramon	ラモーン	らもーん	Ramon|ラモーン	Q219569
+expr:s0836	人名音译	亨德里克	Hendrik	ヘンドリック	へんどりっく	ヘンドリック	Q41688
+expr:s0837	人名音译	布伦纳	Brenner	ブレナー	ぶれなー	ブレナー	Q234463
+expr:s0838	人名音译	詹宁斯	Jennings	ジェニングス	じぇにんぐす	ジェニングス	Q354540
+expr:s0839	人名音译	艾琳	Erin	エリン	えりん	エリン	Q232019
+expr:s0840	人名音译	戴夫	Dave	デーブ	でーぶ	Dave|デーブ	Q5229701
+expr:s0841	人名音译	歌蒂	Goldie	ゴールディ	ごーるでぃ	ゴールディ	Q188459
+expr:s0842	人名音译	贝克尔	Becker	ベッカー	べっかー	ベッカー	Q76334
+expr:s0843	人名音译	巴蒂斯塔	Batista	バティスタ	ばてぃすた	バティスタ	Q11270
+expr:s0844	人名音译	奥尔森	Olson	オルソン	おるそん	オルソン	Q519898
+expr:s0845	人名音译	波尔	Poll	ポル	ぽる	ポル	Q233560
+expr:s0846	人名音译	海勒	Heller	ヘラー	へらー	ヘラー	Q208101
+expr:s0847	人名音译	贾里德	Jared	ジャレド	じゃれど	ジャレド	Q1728
+expr:s0848	人名音译	凯德	Cade	ケード	けーど	ケード	Q2156727
+expr:s0849	人名音译	魏斯	Weiss	ワイス	わいす	ワイス	Q1151388
+expr:s0850	人名音译	格鲁伯	Gruber	グルーバー	ぐるーばー	グルーバー	Q6236506
+expr:s0851	人名音译	奥尔特曼	Altman	アルトマン	あるとまん	アルトマン	Q102266
+expr:s0852	人名音译	阿诺德	Arnold	アーノルド	あーのるど	アーノルド	Q537152
+expr:s0853	人名音译	叶格	Yeager	イェーガー	いぇーがー	イェーガー	Q271939
+expr:s0854	人名音译	鲍尔斯	Powers	パワーズ	ぱわーず	パワーズ	Q638179
+expr:s0855	人名音译	马格努森	Magnussen	マグヌッセン	まぐぬっせん	マグヌッセン	Q173092
+expr:s0856	人名音译	布拉德肖	Bradshaw	ブラッドショー	ぶらっどしょー	ブラッドショー	Q633263
+expr:s0857	人名音译	蒂埃里	Thierry	ティエリー	てぃえりー	ティエリー	Q172761
+expr:s0858	人名音译	比德尔	Bedell	ベデル	べでる	ベデル	Q333365
+expr:s0859	人名音译	里韦拉	Rivera	リベラ	りべら	リベラ	Q230046
+expr:s0860	人名音译	伊里	Jiri	イジー	いじー	イジー	Q63069384
+expr:s0861	人名音译	巴塞洛缪	Bartholomew	バーソロミュー	ばーそろみゅー	バーソロミュー	Q6220933
+expr:s0862	人名音译	戴维斯	Davis	デービス	でーびす	デービス	Q8021468
+expr:s0863	人名音译	韦斯利	Wesley	ウェスリー	うぇすりー	ウェスリー	Q510417
+name:s0864	人名音译	维拉	Vera	ヴェラ	ゔぇら	Vera|维拉	Q234601
+name:s0865	人名音译	托德	Todd	トッド	とっど	Todd|トッド	Q364875
+name:s0866	人名音译	玛姬	Maggie	マギー	まぎー	Maggie	Q172653
+name:s0867	人名音译	文森特	Vincent	ヴィンセント	ゔぃんせんと	Vincent	Q939062
+name:s0868	人名音译	安	Ann	アン	あん	Ann	Q2850402
+name:s0869	人名音译	托比	Toby	トビー	とびー	Toby|トビー	Q40103
+name:s0870	人名音译	塔拉	Tara	タラ	たら	Tara	Q232999
+name:s0871	人名音译	凡妮莎	Vanessa	ヴァネッサ	ゔぁねっさ	Vanessa	Q233081
+name:s0872	人名音译	格伦	Glenn	グレン	ぐれん	Glenn	Q103651
+name:s0873	人名音译	伯特	Burt	バート	ばーと	Burt|バート	Q212762
+name:s0874	人名音译	琳赛	Lindsay	リンゼイ	りんぜい	Lindsay	Q11677
+name:s0875	人名音译	达蒙	Damon	デイモン	でいもん	Damon|デイモン	Q175535
+name:s0876	人名音译	马克	Marc	マーク	まーく	Marc	Q62882
+name:s0877	人名音译	塔克	Tucker	タッカー	たっかー	Tucker	Q219717
+name:s0878	人名音译	本内特	Bennett	ベネット	べねっと	Bennett|ベネット	Q433085
+name:s0879	人名音译	布雷特	Brett	ブレット	ぶれっと	Brett	Q297384
+name:s0880	人名音译	米尔斯	Mills	ミルズ	みるず	Mills|ミルズ	Q547394
+name:s0881	人名音译	托尼	Toni	トニー	とにー	Toni	Q310471
+name:s0882	人名音译	史黛西	Stacy	ステイシー	すていしー	Stacy	Q25446
+name:s0883	人名音译	斯蒂尔	Steele	スティール	すてぃーる	Steele	Q266240
+name:s0884	人名音译	布丽姬	Bridget	ブリジット	ぶりじっと	Bridget|ブリジット	Q232343
+name:s0885	人名音译	碧翠丝	Beatrice	ベアトリス	べあとりす	Beatrice	Q232532
+name:s0886	人名音译	马龙	Malone	マローン	まろーん	Malone	Q199896
+name:s0887	人名音译	蒙提	Monte	モンテ	もんて	Monte	Q4356515
+name:s0888	人名音译	格雷西	Gracie	グレイシー	ぐれいしー	Gracie	Q455578
+name:s0889	人名音译	丽莎	Liza	ライザ	らいざ	Liza|ライザ	Q14441

@@ -116,8 +116,30 @@ internal fun List<Sense>.groupMeanings(): List<Meaning> {
     }
 }
 
+// Only promote a complete article for the actual headword. A reverse translation,
+// a fragment in a definition or a possible reading is not enough.
+private fun Sense.previewHead(key: String): Boolean {
+    if (!complete || label.startsWith("整词反查候选") || "存疑" in zh || "暂译" in zh ||
+        label.split(" · ").any { it in setOf("古", "旧", "罕", "archaic", "rare term", "obsolete term") }) return false
+    return when (id.substringBefore(':')) {
+        "wze", "wje" -> normalize(en) == key
+        "wn" -> en.split(", ").any { normalize(it) == key }
+        "cc" -> zh.split('／').any { normalize(it) == key } &&
+            !en.startsWith("surname ") && !en.startsWith("variant of ") && !en.startsWith("see ")
+        "wjz" -> normalize(zh) == key
+        "wzj" -> normalize(ja) == key
+        "jm" -> matchesJapanese(key)
+        else -> false
+    }
+}
+
 internal fun List<Meaning>.summary(key: String): List<Sense> {
     val top = take(3).map { it.primary }
+    if (top.none { it.complete } && size > 3) {
+        val alternative = asSequence().drop(3).map { it.primary }.firstOrNull { it.previewHead(key) }
+        // Preserve the first two readings, and never reorder the full results.
+        if (alternative != null) return top.take(2) + alternative
+    }
     if (key.none { it in 'ぁ'..'ゖ' }) return top
     fun Sense.direct() = complete && (matchesJapanese(key) || normalize(kana) == key)
     if (top.none { it.direct() }) return top
