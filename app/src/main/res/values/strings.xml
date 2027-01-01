@@ -5,4 +5,11 @@
     <string name="clear">清空搜索</string>
     <string name="online">查维基词典 ↗</string>
     <string name="online_desc">通过外部浏览器在维基词典搜索当前输入</string>
+    <string name="appearance">外观</string>
+    <string name="appearance_desc">切换日间或夜间模式</string>
+    <string-array name="appearance_choices">
+        <item>跟随系统</item>
+        <item>日间模式</item>
+        <item>夜间模式</item>
+    </string-array>
 </resources>

@@ -3,7 +3,7 @@ package cn.sanyu.dictionary
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Color
+import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
@@ -33,16 +33,22 @@ class MainActivity : Activity() {
     private lateinit var clear: View
     private lateinit var content: LinearLayout
     private lateinit var scroll: ScrollView
-    private val ink = Color.parseColor("#172F2A")
-    private val muted = Color.parseColor("#5C7069")
-    private val green = Color.parseColor("#106554")
+    private val ink get() = getColor(R.color.ink)
+    private val muted get() = getColor(R.color.muted)
+    private val green get() = getColor(R.color.accent)
     private val wikiSources = setOf("wzz", "wjj", "wzj", "wjz", "wje", "wze")
-    private val rule = Color.parseColor("#E0E8E3")
+    private val rule get() = getColor(R.color.rule)
     private val Int.dp get() = (this * resources.displayMetrics.density).roundToInt()
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        base.nightOverride()?.let { applyOverrideConfiguration(it) }
+    }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         setContentView(R.layout.activity_main)
+        setupAppearance()
         query = findViewById(R.id.query)
         clear = findViewById(R.id.clear)
         content = findViewById(R.id.content)
@@ -102,7 +108,7 @@ class MainActivity : Activity() {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
-                setColor(Color.WHITE)
+                setColor(getColor(R.color.surface))
                 setStroke(1.dp, rule)
                 cornerRadius = 18.dp.toFloat()
             }

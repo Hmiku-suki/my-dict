@@ -1,10 +1,18 @@
 <resources>
-    <style name="Theme.SanYu" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:fontFamily">sans</item>
+    <style name="SanYuBase" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#F7F8F5</item>
-        <item name="android:navigationBarColor">#173D37</item>
-        <item name="android:windowBackground">#F7F8F5</item>
-        <item name="android:colorAccent">#136C5B</item>
+    </style>
+    <style name="Theme.SanYu" parent="SanYuBase">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@color/canvas</item>
+        <item name="android:navigationBarColor">@color/nav</item>
+        <!-- System launch windows may be drawn before the saved night setting is read. -->
+        <item name="android:windowBackground">@color/nav</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:alertDialogTheme">@style/SanYuDialog</item>
+    </style>
+    <style name="SanYuDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorLink">@color/accent</item>
     </style>
 </resources>
