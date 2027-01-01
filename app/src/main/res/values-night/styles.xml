@@ -1,0 +1,9 @@
+<resources>
+    <style name="SanYuBase" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="SanYuDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorLink">@color/accent</item>
+    </style>
+</resources>

@@ -125,6 +125,8 @@ class DictionaryTest {
         try {
             val activity = controller.get()
             activity.findViewById<EditText>(R.id.query).setText("手紙")
+            activity.waitFor("信、书信")
+            activity.waitFor("全部 ").performClick()
             val link = activity.waitFor("原词条与贡献者")
             assertNull(shadowOf(activity).nextStartedActivity)
             link.performClick()
@@ -260,12 +262,95 @@ class DictionaryTest {
             val senses = (1..21).map { Sense("test-$it", "义项", "词-$it", "cí", "word", "", "言葉", "ことば") }
             activity.showResults(Results(true, senses))
             fun cards() = texts(activity.findViewById(R.id.content)).count { it.text.startsWith("词-") }
+            assertEquals(3, cards())
+            activity.waitFor("全部 21").performClick()
             assertEquals(10, cards())
             activity.waitFor("显示更多义项").performClick()
             assertEquals(20, cards())
             activity.waitFor("显示更多义项").performClick()
             assertEquals(21, cards())
             assertFalse(texts(activity.findViewById(R.id.content)).any { it.text == "显示更多义项" })
+            activity.waitFor("速览").performClick()
+            assertEquals(3, cards())
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun previewUsesOnlyConfirmedDirections() {
+        val japanese = Sense("wzj:1", "维基词典 · 日→中", "信件", "", "", "", "手紙", "")
+        assertEquals(Language.JA to Language.ZH, japanese.direction("手紙"))
+        assertNull(japanese.direction("信件"))
+        assertNull(japanese.reverseCandidate().direction("手紙"))
+        assertNull(japanese.copy(id = "wn:1").direction("手紙"))
+        val jm = japanese.copy(id = "jm:1", ja = "手紙【てがみ】", zh = "", en = "letter")
+        assertEquals(Language.JA to Language.EN, jm.direction("手紙"))
+        assertNull(jm.direction("letter"))
+        val cc = japanese.copy(id = "cc:1", zh = "图书馆／圖書館", ja = "", en = "library")
+        assertEquals(Language.ZH to Language.EN, cc.direction("圖書館"))
+        assertNull(cc.direction("library"))
+        val water = Sense("water", "饮用水", "水", "shuǐ", "water", "", "水", "みず")
+        assertNull(listOf(water).sharedHead("水"))
+        assertEquals(Language.EN, listOf(water).sharedHead("water"))
+        assertNull(listOf(water).sharedHead("みず"))
+    }
+
+    @Test fun comparisonHasTwoReadingsAndOnlyAppearsForMatchingQueries() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            val input = activity.findViewById<EditText>(R.id.query)
+            input.setText("手紙")
+            activity.waitFor("信、书信")
+            fun labels() = texts(activity.findViewById(R.id.content)).map { it.text.toString() }
+            assertTrue(labels().containsAll(listOf("日语", "中文", "卫生纸", "手紙を書く → 写信")))
+            assertFalse(labels().any { it.startsWith("01 ") })
+            activity.waitFor("全部 ").performClick()
+            assertTrue(labels().any { it.startsWith("01 ") })
+            input.setText("丈夫")
+            activity.waitFor("结实、健康")
+            assertTrue("配偶中的男方" in labels())
+            assertTrue(labels().none { "手紙" in it })
+            input.setText("bank")
+            activity.waitFor("河岸")
+            assertEquals(1, labels().count { it.startsWith("bank") })
+            assertTrue(labels().any { "贷款" in it })
+            assertNull(shadowOf(activity).nextStartedActivity)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun allPairedExamplesAreSearchableAndOrderedBySpelling() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val comparisons = ctx.resources.comparisons()
+        assertEquals(12, comparisons.values.map { pair -> pair.map { it.word }.toSet() }.distinct().size)
+        assertNull(comparisons["水"])
+        LocalDictionary(ctx).use { dict ->
+            comparisons.forEach { (key, pair) ->
+                assertEquals(key, pair.first().word)
+                assertTrue(key, dict.find(key).exact)
+                assertEquals(setOf("日语", "中文"), pair.map { it.language }.toSet())
+            }
+        }
+    }
+
+    @Test fun fullLexiconOverviewKeepsNonEditorialMeaningsAndSearchDirection() {
+        if (!BuildConfig.FULL_LEXICON) return
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            val input = activity.findViewById<EditText>(R.id.query)
+            input.setText("通り")
+            activity.waitFor("街道")
+            activity.waitFor("正如")
+            input.setText("海豚")
+            activity.waitFor("dolphin")
+            activity.waitFor("日语 → 中文")
+            activity.waitFor("中文 → 日语")
+            input.setText("取り戻しました")
+            activity.waitFor("可能的原形")
+            activity.waitFor("取回")
         } finally {
             controller.pause().stop().destroy()
         }

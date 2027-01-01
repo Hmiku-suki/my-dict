@@ -16,8 +16,8 @@ android {
         applicationId 'cn.sanyu.dictionary'
         minSdk 26
         targetSdk 35
-        versionCode 6
-        versionName '0.6.0'
+        versionCode 7
+        versionName '0.6.1'
         testInstrumentationRunner 'cn.sanyu.dictionary.OfflineProbe'
         buildConfigField 'boolean', 'FULL_LEXICON', full.toString()
     }

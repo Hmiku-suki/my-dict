@@ -1,0 +1,18 @@
+<resources>
+    <!-- Each row has two explicit readings. Japanese word, kana, sense, example,
+         then Chinese word, pinyin, sense, example. No script-based guessing. -->
+    <string-array name="contrasts" translatable="false">
+        <item>手紙|てがみ|信、书信|手紙を書く → 写信|手纸|shǒuzhǐ|卫生纸|买手纸 → トイレットペーパーを買う</item>
+        <item>丈夫|じょうぶ|结实、健康|丈夫な靴 → 结实的鞋子|丈夫|zhàngfu|配偶中的男方|我的丈夫 → 私の夫</item>
+        <item>大丈夫|だいじょうぶ|没事、没问题|大丈夫ですか → 你没事吧？|大丈夫|dàzhàngfu|有气节、有担当的男子|男子汉大丈夫 → 立派な男</item>
+        <item>先生|せんせい|老师，也用来尊称医生等|学校の先生 → 学校的老师|先生|xiānsheng|对男士的尊称|王先生 → 王さん</item>
+        <item>勉強|べんきょう|学习、用功|日本語を勉強する → 学日语|勉强|miǎnqiǎng|不情愿地做，或刚够得上|别勉强 → 無理しないで</item>
+        <item>新聞|しんぶん|报纸|新聞を読む → 读报纸|新闻|xīnwén|新近发生的事及其报道|看新闻 → ニュースを見る</item>
+        <item>汽車|きしゃ|火车，尤指蒸汽列车|汽車に乗る → 坐火车|汽车|qìchē|在公路上行驶的机动车|开汽车 → 車を運転する</item>
+        <item>小心|しょうしん|胆小、怯懦|小心者 → 胆小的人|小心|xiǎoxīn|留神、当心|小心台阶 → 段差にお気をつけください</item>
+        <item>迷惑|めいわく|给别人造成的麻烦|迷惑をかける → 给人添麻烦|迷惑|míhuò|困惑、不明白|感到迷惑 → 戸惑う</item>
+        <item>真面目|まじめ|认真、踏实|真面目な人 → 认真的人|真面目|zhēnmiànmù|真实面貌|露出真面目 → 本性を現す</item>
+        <item>親友|しんゆう|关系密切的朋友|学生時代の親友 → 学生时代的挚友|亲友|qīnyǒu|亲戚和朋友|走访亲友 → 親戚や友人を訪ねる</item>
+        <item>湯|ゆ|热水|お湯を沸かす → 烧开水|汤|tāng|煮成的汤汁或汤菜|喝汤 → スープを飲む</item>
+    </string-array>
+</resources>
