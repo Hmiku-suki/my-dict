@@ -3,7 +3,7 @@ package cn.sanyu.dictionary
 import java.io.File
 import java.util.Locale
 
-// Compile with the same PackedLexicon.kt and Lookup.kt as Android. No Android stubs needed.
+// Compile with the same PackedLexicon.kt, Lookup.kt and SenseGroups.kt as Android. No Android stubs needed.
 private data class Query(val kind: String, val term: String, val ids: String)
 
 fun main(args: Array<String>) {
@@ -20,7 +20,7 @@ fun main(args: Array<String>) {
             PackedLexicon(file.inputStream().channel, 0, file.length(), 1024 * 1024 / paths.size)
         }
         try {
-            measure(queries, true) { key -> combine(key, readers.map { it.find(key) }) }
+            measure(queries, true) { key -> combine(key, readers.map { it.find(key) }).also { it.meanings } }
         } finally {
             readers.forEach { it.close() }
         }

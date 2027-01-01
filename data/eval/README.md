@@ -29,3 +29,7 @@ zh-ja.tsv 从 zh.tsv 的第 5 行起每隔 10 行取 1 行，共 100 条，保�
 - extra-zh、extra-en、extra-ja 各 100 条。按上述三个原始词频表的同一筛选顺序，从第 1,005 项起每十项取一项，到第 1,995 项止。与同语种固定集规范化后没有重合。提示词另行编写，保留人名、截断词和字幕杂音。上述表中沿用词频语料的部分同样适用 CC BY-SA 4.0。
 - 三份补充样本在开发后段抽取，独立于主集的前 1,000 条。补充集与主集来自相同语料，开发者可以看到词头，不能作为独立专家盲测。测试材料不参与手机端的词包构建或排序。
 - extra-before-v06.tsv 保留本轮开发中首批 1,020 张专题卡对补充集的自动结果。随后查看了这批样本的漏查和误配情况，新增 160 张卡并重测。两轮共用相同的查询和提示。可从 data/phrases.tsv 取表头及前 1,020 行义项，在工程副本中重新打包复核首轮。补充集已用于开发，不能再当作未见样本。
+
+## v0.9 同形多义对照
+
+[contrast-v09.tsv](contrast-v09.tsv) 使用 James William BREEN 与 EDRDG 享有版权的 [JMdict](https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html) 日文和英文原义项，附项目编写的两组中文提示，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分发。文件按义项编号锁定，用于发现疑似错配。独立释义评测从完整的三语记录中分层抽样，详见[评审说明](../../docs/sense-review.md)。

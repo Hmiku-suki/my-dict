@@ -153,8 +153,11 @@ https://en.wiktionary.org/wiki/ · https://kaikki.org/dictionary/English/
 日文维基百科贡献者 {sources['jawiki-20261201-page.sql.gz']['version']} · Wikimedia Dumps
 https://ja.wikipedia.org/wiki/ · https://dumps.wikimedia.org/jawiki/20261201/
 按同一义项的中日翻译表、跨语言标题及直接重定向核对。仅取匹配词语，部分转为简体。以原词头访问对应页面及编辑历史。译名、同义词和名称直译可能有误。新增对译以 CC BY-SA 4.0 分发，原许可与免责声明保留。
-https://github.com/Hmiku-suki/my-dict/blob/main/docs/v0.8.md
+中文维基百科贡献者 · Wikimedia Dumps 20261201 · https://zh.wikipedia.org/wiki/ · https://dumps.wikimedia.org/zhwiki/20261201/
+增补使用中文标题、重定向和跨语言链接，部分转为简体。实体编号见 data/jm-zh-v09.tsv。项目另有模型补译，非人工审定，专有名称可能为直译或暂译。
+https://github.com/Hmiku-suki/my-dict/blob/main/docs/v0.9.md
 
+中日直接对译 · expr:d 为下述中日维基词典翻译表选录，补写英文、注音和用法，expr:p 为项目自编。来源行号见 data/direct-phrases.tsv，均按 CC BY-SA 4.0 发布。
 维基词典 · wzz / wjj / wjz / wzj / wze / wje / wtz / wtj
 中文维基词典贡献者 {sources['zhwiktionary.gz']['version']}
 日文维基词典贡献者 {sources['jawiktionary.gz']['version']}

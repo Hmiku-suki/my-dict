@@ -199,7 +199,7 @@ class MainActivity : Activity() {
         }
         if (!results.exact && results.baseForms.isEmpty()) {
             heading("前缀匹配 · 相关词")
-            appendCards(results.senses, 0)
+            appendCards(results.meanings, 0)
             return
         }
         val gap = Language.entries.firstOrNull { language ->
@@ -210,7 +210,7 @@ class MainActivity : Activity() {
     }
 
     private fun viewTabs(results: Results): View {
-        val count = results.senses.size
+        val count = results.meanings.size
         return row().apply {
             fun tab(title: String, all: Boolean) {
                 val active = detailed == all
@@ -248,12 +248,12 @@ class MainActivity : Activity() {
                 .apply { setPadding(2.dp, 0, 0, 10.dp) })
         }
         if (detailed) {
-            appendCards(results.senses, 0)
+            appendCards(results.meanings, 0)
             return
         }
         val key = normalize(query.text.toString())
         val pair = if (results.exact) contrasts[key] else null
-        if (pair != null) compareLanguages(pair) else summarize(key, results.senses.overview(key))
+        if (pair != null) compareLanguages(pair) else summarize(key, results.meanings.summary(key))
     }
 
     private fun compareLanguages(pair: List<Usage>) {
@@ -367,31 +367,33 @@ class MainActivity : Activity() {
     }
 
     // Avoid constructing hundreds of views on the UI thread for a common reading.
-    private fun appendCards(senses: List<Sense>, start: Int) {
+    private fun appendCards(senses: List<Meaning>, start: Int) {
         val end = minOf(start + 10, senses.size)
         for (i in start until end) {
             val sense = senses[i]
             val box = card()
-            val title = sense.caption.ifEmpty { "释义" }
-            box.addView(label("${(i + 1).toString().padStart(2, '0')}   $title", 14, green, true).apply {
-                setPadding(0, 7.dp, 0, 11.dp)
-            })
-            box.divider()
-            val wiki = sense.id.substringBefore(':').takeIf { it in wikiSources }
-            val source = wiki?.last()
-            box.translation("中文", sense.zh, sense.pinyin, bold = sense.complete)
-            box.translation("日语", sense.ja, sense.kana)
-            box.translation("英语", sense.en, sense.ipa)
-            if (wiki != null) {
-                val edition = if (wiki[1] == 't') wiki.last() else wiki[1]
-                val language = if (edition == 'z') "zh" else "ja"
-                val head = when (source) { 'j' -> sense.ja; 'e' -> sense.en; else -> sense.zh }
-                val page = Uri.parse("https://$language.wiktionary.org/wiki/").buildUpon()
-                    .appendPath(head.replace(' ', '_')).build()
-                box.addView(label("原词条与贡献者 ↗", 13, green).apply {
-                    minimumHeight = 44.dp
+            renderRecord(box, sense.primary, (i + 1).toString().padStart(2, '0'))
+            if (sense.variants.isNotEmpty()) {
+                val extra = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                val show = "展开同义记录（${sense.variants.size}）"
+                box.addView(label(show, 14, green, true).apply {
+                    minimumHeight = 48.dp
                     gravity = Gravity.CENTER_VERTICAL
-                    setOnClickListener { openPage(page) }
+                    setOnClickListener {
+                        if (extra.parent == null) {
+                            if (extra.childCount == 0) {
+                                for (variant in sense.variants) {
+                                    extra.divider()
+                                    renderRecord(extra, variant, "同义")
+                                }
+                            }
+                            box.addView(extra)
+                            text = "收起同义记录"
+                        } else {
+                            box.removeView(extra)
+                            text = show
+                        }
+                    }
                 })
             }
         }
@@ -407,12 +409,41 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun renderRecord(box: LinearLayout, sense: Sense, prefix: String) {
+        val title = sense.caption.ifEmpty { "释义" }
+        box.addView(label("$prefix   $title", 14, green, true).apply {
+            setPadding(0, 7.dp, 0, 11.dp)
+        })
+        box.divider()
+        val wiki = sense.id.substringBefore(':').takeIf { it in wikiSources }
+        val source = wiki?.last()
+        box.translation("中文", sense.zh, sense.pinyin, bold = sense.complete)
+        box.translation("日语", sense.ja, sense.kana)
+        box.translation("英语", sense.en, sense.ipa)
+        if (wiki != null) {
+            val edition = if (wiki[1] == 't') wiki.last() else wiki[1]
+            val language = if (edition == 'z') "zh" else "ja"
+            val head = when (source) { 'j' -> sense.ja; 'e' -> sense.en; else -> sense.zh }
+            val page = Uri.parse("https://$language.wiktionary.org/wiki/").buildUpon()
+                .appendPath(head.replace(' ', '_')).build()
+            box.addView(label("原词条与贡献者 ↗", 13, green).apply {
+                minimumHeight = 44.dp
+                gravity = Gravity.CENTER_VERTICAL
+                setOnClickListener { openPage(page) }
+            })
+        }
+    }
+
     private fun LinearLayout.translation(language: String, word: String, reading: String,
                                          size: Int = 20, bold: Boolean = false, compact: Boolean = false) {
         if (word.isEmpty()) return
         val text = SpannableStringBuilder(word)
         if (word != reading && reading.isNotEmpty()) {
-            text.append("   ").append(reading)
+            // Keep the beginning of a long spoken phrase with the rest of its kana.
+            // Some dictionaries also store definitions in this field.
+            val longKana = language == Language.JA.title && reading.length >= 9 &&
+                reading.all { it in 'ぁ'..'ゖ' || it == 'ー' }
+            text.append(if (longKana) "\n" else "   ").append(reading)
             text.setSpan(RelativeSizeSpan(0.75f), word.length, text.length, 0)
             text.setSpan(ForegroundColorSpan(muted), word.length, text.length, 0)
         }

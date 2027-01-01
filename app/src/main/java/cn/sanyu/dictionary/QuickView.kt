@@ -124,29 +124,4 @@ internal val Sense.caption: String get() {
     }
 }
 
-// A qualifier in brackets can add detail to an already displayed translation.
-// Keep all the original notes and attribution links under All.
-private fun String.equivalent() = substringBefore('（').substringBefore(" (").removeSuffix("。")
-
-private fun Sense.covers(other: Sense): Boolean {
-    if (!complete || other.authored || other.label.startsWith("整词反查候选")) return false
-    if (listOf(other.zh, other.en, other.ja).count { it.isNotEmpty() } < 2) return false
-    return (other.zh.isEmpty() || other.zh.substringBefore('／').equivalent() in
-        zh.split('、', '／').map { it.equivalent() }) &&
-        (other.ja.isEmpty() || matchesJapanese(normalize(other.ja.removeSuffix("。")))) &&
-        (other.en.isEmpty() || other.en.equivalent() in en.split(" / ", ", ").map { it.equivalent() })
-}
-
-internal fun List<Sense>.overview(key: String): List<Sense> {
-    val top = take(3)
-    // When the input explicitly contains kana, prefer one aligned explanation
-    // over additional bilingual paraphrases. Han-only queries can span languages.
-    val focus = key.any { it in 'ぁ'..'ゖ' } && top.any { it.complete && it.matchesJapanese(key) }
-    return top.filterIndexed { index, s ->
-        // Keep distinct senses of a single entry, even if only the notes differ.
-        (!focus || s.complete) && top.withIndex().none { (i, candidate) ->
-            (!s.complete || i < index) && candidate.id.substringBefore(':') != s.id.substringBefore(':') &&
-                candidate.covers(s)
-        }
-    }
-}
+internal fun List<Sense>.overview(key: String): List<Sense> = groupMeanings().summary(key)

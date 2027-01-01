@@ -1,6 +1,6 @@
 # 三语词典 v0.4 · 词库来源、授权与优化流程
 
-> 本页记录 v0.4 的构建与数据口径。当前总库、在线补全和授权请参阅 [v0.8](v0.8.md)。v0.5 的新来源、评测结果和构建方法见[审校报告](quality.md)与[项目首页](../README.md)。
+> 本页记录 v0.4 的构建与数据口径。当前总库、在线补全和授权请参阅 [v0.9](v0.9.md)。v0.5 的新来源、评测结果和构建方法见[审校报告](quality.md)与[项目首页](../README.md)。
 
 ## 先看能查到什么
 
@@ -113,9 +113,9 @@ git diff --no-index data/sources.lock.json build/candidate/sources.lock.json
 ```sh
 python3 tools/sample_lexicons.py
 kotlinc app/src/main/java/cn/sanyu/dictionary/Lookup.kt \
+  app/src/main/java/cn/sanyu/dictionary/SenseGroups.kt \
   app/src/main/java/cn/sanyu/dictionary/PackedLexicon.kt \
   tools/Benchmark.kt -jvm-target 17 -include-runtime -d build/benchmark.jar
 java -Xms32m -Xmx64m -jar build/benchmark.jar build/lexicon/queries.tsv --combined \
-  app/src/main/assets/dictionary.syd build/lexicon/assets/wordnet.syd \
-  build/lexicon/assets/cedict.syd build/lexicon/assets/jmdict.syd
+  build/lexicon/assets/trilingual.syd
 ```

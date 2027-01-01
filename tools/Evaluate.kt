@@ -13,10 +13,10 @@ private fun containsTarget(senses: List<Sense>, language: String, anchors: List<
     }
 
 fun main(args: Array<String>) {
-    val dir = File("build/lexicon/assets")
+    val dir = File(System.getProperty("lexicon.dir", "build/lexicon/assets"))
     val files = listOf(File(dir, "trilingual.syd"))
     val extra = "--extra" in args
-    val version = if (extra) "extra" else "v08"
+    val version = if (extra) "extra" else "v09"
     val readers = files.map { PackedLexicon(it.inputStream().channel, 0, it.length(), 1024 * 1024 / files.size, prefixWindow = 64) }
     val japaneseTargets = File("data/eval/zh-ja.tsv").readLines().associate {
         it.substringBefore('\t') to it.substringAfter('\t')
@@ -33,8 +33,20 @@ fun main(args: Array<String>) {
                 for (key in inputs.map(::normalize).filter { it.isNotEmpty() }.distinct()) {
                     val hit = search(key, readers)
                     check(hit.exact && hit.senses.any { it.id == id }) { "Missing $key -> $id" }
-                    if (hit.senses.take(3).any { it.id == id }) top3++
+                    if (hit.meanings.take(3).any { it.primary.id == id }) top3++
+                    else println("Outside top three: $key -> $id")
                     probes++
+                }
+            }
+            for (line in File("data/direct-phrases.tsv").readLines().drop(1)) {
+                val fields = line.split('\t')
+                val id = "expr:" + fields[0]
+                val forms = fields.slice(3..6) + fields[8].split('|').filter { it != "-" }
+                for (key in forms.map(::normalize).distinct()) {
+                    val hit = search(key, readers)
+                    check(hit.exact && hit.meanings.take(3).any { it.primary.id == id }) { "Missing $key -> $id" }
+                    probes++
+                    top3++
                 }
             }
             println("Expression spellings in top three: $top3/$probes")
@@ -48,6 +60,8 @@ fun main(args: Array<String>) {
             var wiki = 0
             var checked = 0
             var matched = 0
+            var combined = 0
+            var fewer = 0
             val queries = File(if (extra) "data/eval/extra-$lang.tsv" else "data/eval/$lang.tsv").readLines()
             val size = if (extra) 100 else 1000
             check(queries.size == size && queries.map { normalize(it.substringBefore('\t')) }.distinct().size == size)
@@ -62,7 +76,12 @@ fun main(args: Array<String>) {
                     val eligible = hit.exact || derived
                     if (eligible) found++
                     if (derived) forms++
-                    val top = if (eligible) hit.senses.take(3) else emptyList()
+                    val groups = hit.meanings
+                    val members = groups.flatMap { listOf(it.primary) + it.variants }
+                    check(hit.senses.size == members.size && hit.senses.toSet() == members.toSet())
+                    if (groups.size < members.size) fewer++
+                    combined += members.size - groups.size
+                    val top = if (eligible) groups.take(3).map { it.primary } else emptyList()
                     if (top.any { it.zh.isNotEmpty() && it.ja.isNotEmpty() }) bilingual++
                     // Only score entries carrying both languages. A Japanese headword matching
                     // a Chinese query is not itself a Japanese translation, and vice versa.
@@ -96,7 +115,7 @@ fun main(args: Array<String>) {
                     out.println("$term\t$anchors\t$kind\t$signal\t$ids\t\t\tpending\t$direct\t${pair ?: ""}\t$directCard\t$reverse")
                 }
             }
-            println("$lang found=$found derived=$forms top3_signal=$target zh_ja_top3=$bilingual / $size wiki=$wiki direct_cards=$directCards pair=$matched/$checked")
+            println("$lang found=$found derived=$forms top3_signal=$target zh_ja_top3=$bilingual / $size wiki=$wiki direct_cards=$directCards pair=$matched/$checked merged=$combined queries_reduced=$fewer")
         }
     } finally {
         readers.forEach { it.close() }

@@ -1,0 +1,438 @@
+id	entity	match	title	matched_title	en_link	ja_link	la_link
+jm:2172840:1	Q4352197	latin	怒平鮋	Sebastes iracundus	-	-	-
+jm:2179930:2	Q5876449	latin	瓦韦	Lepisorus thunbergianus	Lepisorus thunbergianus	ノキシノブ	-
+jm:1750010:1	Q163114	latin	青木	Aucuba japonica	Aucuba japonica	アオキ (植物)	-
+jm:2242790:1	Q11126644	latin	毛叶石楠	Photinia villosa	Photinia villosa	カマツカ (植物)	-
+jm:2779290:2	Q11176093	latin	大叶桂樱	Prunus zippeliana	Prunus zippeliana	バクチノキ	-
+jm:1195060:3	Q43300	latin	榲桲	Cydonia oblonga	Quince	マルメロ	Cydonia oblonga
+jm:1881600:2	Q683490	latin	峨参	Anthriscus sylvestris	Anthriscus sylvestris	シャク (植物)	-
+jm:1275580:4	Q10905581	latin	华南舌蕨	Elaphoglossum yoshinagae	-	-	-
+jm:1227390:1	Q2450450	latin	斑頭六線魚	Hexagrammos agrammus	-	-	-
+jm:1334980:2	Q15224061	latin	紫背金盘	Ajuga nipponensis	-	ジュウニヒトエ	-
+jm:1364150:1	Q2089268	latin	桂竹	Phyllostachys bambusoides	-	-	-
+jm:1446690:2	Q164772	latin	南苜蓿	Medicago polymorpha	Medicago polymorpha	ウマゴヤシ	-
+jm:1467100:1	Q4392799	latin	象大蒜	Allium ampeloprasum	Elephant garlic	ジャンボニンニク	-
+jm:1475430:1	Q2879988	latin	少鳞鱚	Sillago japonica	Japanese whiting	シロギス	-
+jm:1502320:2	Q44109	latin	三宝鸟	Eurystomus orientalis	Oriental dollarbird	ブッポウソウ	-
+jm:1507490:1	Q2157453	latin	黄条鰤	Seriola lalandi	Yellowtail amberjack	ヒラマサ	-
+jm:1515250:1	Q856646	latin	南京椴	Tilia miqueliana	Tilia miqueliana	ボダイジュ	-
+jm:1563780:2	Q1523518	latin	阿氏偕老同穴	Euplectella aspergillum	Venus' flower basket	カイロウドウケツ	-
+jm:1572240:1	Q1135429	latin	长竹蛏	Solen strictus	Gould's razor shell	マテガイ	-
+jm:1586090:1	Q3957556	latin	大泷六线鱼	Hexagrammos otakii	-	アイナメ	-
+jm:1637010:1	Q14503687	latin	日本象拔蚌	Tresus keenae	-	ミルクイ	-
+jm:1637060:1	Q780352	latin	太平洋褶柔鱼	Todarodes pacificus	Japanese flying squid	スルメイカ	-
+jm:1712090:1	Q1588177	latin	硫黄鹀	Emberiza sulphurata	Yellow bunting	ノジコ	-
+jm:1712120:1	Q27075678	latin	红喉歌鸲	Luscinia calliope	Siberian rubythroat	ノゴマ	-
+jm:1785470:1	Q25612	latin	大天鹅	Cygnus cygnus	Whooper swan	オオハクチョウ	Cygnus cygnus
+jm:1829290:2	Q1072518	latin	珠星擬赤稍魚	Tribolodon hakonensis	Tribolodon hakonensis	ウグイ	-
+jm:1833340:1	Q208707	latin	水鹨	Anthus spinoletta	Water pipit	タヒバリ	-
+jm:1954210:1	Q187986	latin	虹鱒	Oncorhynchus mykiss	Rainbow trout	ニジマス	-
+jm:1954790:1	Q1076007	latin	三道眉草鹀	Emberiza cioides	Meadow bunting	ホオジロ	-
+jm:1955880:1	Q1367236	latin	黄眉姬鹟	Ficedula narcissina	Narcissus flycatcher	キビタキ	-
+jm:2006410:1	Q823941	latin	中華絨螯蟹	Eriocheir sinensis	Chinese mitten crab	チュウゴクモクズガニ	Eriocheir sinensis
+jm:2016180:1	Q1575272	latin	銀鱈	Anoplopoma fimbria	Sablefish	ギンダラ	-
+jm:2066530:1	Q7691623	latin	鸦胆子	Brucea javanica	Brucea javanica	-	-
+jm:2145630:1	Q143686	latin	渥丹	Lilium concolor	Lilium concolor	スカシユリ#近縁種	-
+jm:2145790:1	Q1328587	latin	金黃突額隆頭魚	Semicossyphus reticulatus	Asian sheephead wrasse	コブダイ	-
+jm:2145790:2	Q703393	latin	藍豬齒魚	Choerodon azurio	Azurio tuskfish	イラ	-
+jm:2153680:1	Q131227	latin	毒蠅傘	Amanita muscaria	Amanita muscaria	ベニテングタケ	Amanita muscaria
+jm:2154000:1	Q846231	latin	黄线狭鳕	Theragra chalcogramma	Alaska pollock	スケトウダラ	-
+jm:2160530:1	Q651175	latin	悦目金蛛	Argiope amoena	Argiope amoena	コガネグモ	-
+jm:2165490:1	Q132922	latin	双峰骆驼	Camelus bactrianus	Bactrian camel	フタコブラクダ	Camelus bactrianus
+jm:2165640:1	Q82544	latin	紅背蜘蛛	Latrodectus hasselti	Redback spider	セアカゴケグモ	-
+jm:2166420:1	Q203208	latin	环斑海豹	Pusa hispida	Ringed seal	ワモンアザラシ	-
+jm:2166840:1	Q14950867	latin	绿豆象	Callosobruchus chinensis	Callosobruchus chinensis	-	-
+jm:2167610:1	Q13429441	latin	飯蛸	Octopus ocellatus	Amphioctopus fangsiao	イイダコ	-
+jm:2167620:1	Q39514	latin	扁船蛸	Argonauta argo	Argonauta argo	アオイガイ	-
+jm:2172800:1	Q846891	latin	犁齒鯛	Evynnis japonica	-	-	-
+jm:2172820:1	Q2117242	latin	白星笛鯛	Lutjanus stellatus	-	フエダイ	-
+jm:2172830:1	Q2141341	latin	奧氏笛鯛	Lutjanus ophuysenii	-	-	-
+jm:2172880:3	Q2256655	latin	松原平鮋	Sebastes matsubarae	-	アコウダイ	-
+jm:2172980:1	Q26821893	latin	歐鰱	Leuciscus cephalus	Squalius cephalus	チャブ	-
+jm:2174130:1	Q31713	latin	家雨燕	Apus nipalensis	House swift	ヒメアマツバメ	-
+jm:2174680:1	Q771668	latin	雲斑錦䲁	Pholis nebulosa	-	-	-
+jm:2183950:1	Q29220	latin	苏门答腊犀	Dicerorhinus sumatrensis	Sumatran rhinoceros	スマトラサイ	Dicerorhinus sumatrensis
+jm:2187430:1	Q3957556	latin	大泷六线鱼	Hexagrammos otakii	-	アイナメ	-
+jm:2189840:2	Q3539079	latin	油点草	Tricyrtis macropoda	Tricyrtis macropoda	ヤマホトトギス	-
+jm:2189940:1	Q73477	latin	白腹藍鶲	Cyanoptila cyanomelana	Blue-and-white flycatcher	オオルリ	-
+jm:2189950:1	Q27075670	latin	蓝歌鸲	Luscinia cyane	Siberian blue robin	コルリ	-
+jm:2190270:1	Q18865	latin	金鸻	Pluvialis fulva	Pacific golden plover	ムナグロ	-
+jm:2190310:1	Q1589031	latin	白腹鸫	Turdus pallidus	Pale thrush	シロハラ	-
+jm:2190320:1	Q18851	latin	金眶鸻	Charadrius dubius	Little ringed plover	コチドリ	-
+jm:2190400:1	Q18841	latin	黑尾塍鹬	Limosa limosa	Black-tailed godwit	オグロシギ	-
+jm:2190430:1	Q206840	latin	红颈瓣蹼鹬	Phalaropus lobatus	Red-necked phalarope	アカエリヒレアシシギ	-
+jm:2190450:1	Q18859	latin	红脚鹬	Tringa totanus	Common redshank	アカアシシギ	-
+jm:2190470:1	Q26892	latin	翻石鹬	Arenaria interpres	Ruddy turnstone	キョウジョシギ	-
+jm:2190510:1	Q460967	latin	旅鶇	Turdus migratorius	American robin	コマツグミ	Turdus migratorius
+jm:2190530:1	Q600880	latin	東藍鴝	Sialia sialis	Eastern bluebird	ルリツグミ	-
+jm:2190560:1	Q25234	latin	欧乌鸫	Turdus merula	Common blackbird	クロウタドリ	Turdus merula
+jm:2191530:2	Q2243840	latin	馬氏烏賊	Sepia madokai	-	-	-
+jm:2192090:1	Q188879	latin	大西洋鮭	Atlantic salmon	Atlantic salmon	タイセイヨウサケ	Salmo salar
+jm:2192220:2	Q583540	latin	麦穗鱼	Pseudorasbora parva	Stone moroko	モツゴ	-
+jm:2192780:1	Q181318	latin	胡颓子	Elaeagnus pungens	Elaeagnus pungens	ナワシログミ	-
+jm:2199560:1	Q702794	latin	碧凤蝶	Papilio bianor	Papilio bianor	ヤエヤマカラスアゲハ	-
+jm:2199650:1	Q1041503	latin	多须须鼬鳚	Brotula multibarbata	Brotula multibarbata	イタチウオ	-
+jm:2199660:1	Q1044404	latin	暗色沙塘鳢	Odontobutis obscura	Dark sleeper	ドンコ	-
+jm:2200120:1	Q4097283	latin	楮构	Broussonetia kazinoki	-	ヒメコウゾ	-
+jm:2200180:1	Q466426	latin	东北石松	Lycopodium clavatum	Lycopodium clavatum	ヒカゲノカズラ	-
+jm:2200670:1	Q26969	latin	林百灵	Lullula arborea	Woodlark	モリヒバリ	-
+jm:2202300:1	Q932258	latin	穇子	Eleusine coracana	Finger millet	シコクビエ	-
+jm:2209050:1	Q1439107	latin	星宿菜	Lysimachia fortunei	-	ヌマトラノオ	-
+jm:2209110:1	Q902211	latin	铁角蕨	Asplenium trichomanes	Asplenium trichomanes	-	-
+jm:2209140:1	Q10890069	latin	光千屈菜	Lythrum anceps	-	ミソハギ	-
+jm:2216390:1	Q10933023	latin	多花泡花树	Meliosma myriantha	-	アワブキ	-
+jm:2222930:1	Q893048	latin	非洲樹蛇	Dispholidus typus	Boomslang	ブームスラング	-
+jm:2227980:1	Q22110899	latin	倭河马	Choeropsis liberiensis	Pygmy hippopotamus	コビトカバ	Choeropsis
+jm:2228060:1	Q496154	latin	鱸鰻	Anguilla marmorata	Giant mottled eel	オオウナギ	-
+jm:2228070:1	Q1336863	latin	黃鱔	Monopterus albus	Asian swamp eel	タウナギ	-
+jm:2234990:1	Q165403	latin	油棕	Elaeis guineensis	Elaeis guineensis	ギニアアブラヤシ	-
+jm:2235020:1	Q1069046	latin	王棕	Roystonea regia	Roystonea regia	-	-
+jm:2241370:2	Q1482093	latin	五葉木通	Akebia quinata	Akebia quinata	アケビ	-
+jm:2241940:1	Q1309665	latin	大腹园蛛	Araneus ventricosus	Araneus ventricosus	オニグモ	-
+jm:2242720:1	Q1882388	latin	側牙鱸	Variola louti	Yellow-edged lyretail	バラハタ	-
+jm:2242780:2	Q11126644	latin	毛叶石楠	Photinia villosa	Photinia villosa	カマツカ (植物)	-
+jm:2254480:1	Q1260205	latin	扁嘴海雀	Synthliboramphus antiquus	Ancient murrelet	ウミスズメ	-
+jm:2254510:1	Q212055	latin	白翅斑海鸽	Cepphus grylle	Black guillemot	ハジロウミバト	-
+jm:2254560:1	Q161829	latin	皇帝企鹅	Aptenodytes forsteri	Emperor penguin	コウテイペンギン	-
+jm:2254630:1	Q217494	latin	长眉企鹅	Eudyptes chrysolophus	Macaroni penguin	マカロニペンギン	-
+jm:2262890:1	Q15247215	latin	米面蓊	Buckleya lanceolata	-	ツクバネ	-
+jm:2264900:1	Q11046800	latin	山萆蓣	Dioscorea tokoro	-	-	-
+jm:2269100:1	Q11291825	latin	烏心石	Michelia compressa	Magnolia compressa	オガタマノキ	-
+jm:2400210:1	Q1070309	latin	金樱子	Rosa laevigata	Rosa laevigata	-	-
+jm:2400710:1	Q674136	latin	玉蝉花	Iris ensata	Iris ensata	ノハナショウブ	-
+jm:2404400:1	Q121791	latin	大虎頭蜂	Vespa mandarinia	Asian giant hornet	オオスズメバチ	-
+jm:2426050:1	Q7691623	latin	鸦胆子	Brucea javanica	Brucea javanica	-	-
+jm:2439160:1	Q2574852	latin	斑紋條鰨	Zebrias zebrinus	Zebrias zebrinus	-	-
+jm:2444340:1	Q1767310	latin	板齒鼠	Bandicota indica	Greater bandicoot rat	-	-
+jm:2446400:1	Q740588	latin	亚洲油鲽	Microstomus achne	Slime flounder	-	-
+jm:2447290:1	Q654064	latin	苏丹凤仙花	Impatiens walleriana	Impatiens walleriana	アフリカホウセンカ	-
+jm:2448000:1	Q2613405	latin	红茄苳	Rhizophora mucronata	Rhizophora mucronata	ヤエヤマヒルギ	-
+jm:2449120:1	Q1327535	latin	紫八宝	Hylotelephium telephium	Hylotelephium telephium	-	-
+jm:2449170:1	Q15232184	latin	珠芽景天	Sedum bulbiferum	-	コモチマンネングサ	-
+jm:2452480:1	Q10955066	latin	寒莓	Rubus buergeri	-	フユイチゴ	-
+jm:2452810:1	Q15559539	latin	荊三稜	Scirpus yagara	Bolboschoenus yagara	-	-
+jm:2460580:1	Q214571	latin	松雀	Pinicola enucleator	Pine grosbeak	ギンザンマシコ	-
+jm:2464200:1	Q157442	latin	手参	Gymnadenia conopsea	Gymnadenia conopsea	テガタチドリ	-
+jm:2464610:1	Q3060418	latin	白苞猩猩草	Euphorbia heterophylla	Euphorbia heterophylla	ショウジョウソウモドキ	-
+jm:2476410:1	Q1582612	latin	东方豹鲂鮄	Dactyloptena orientalis	Oriental flying gurnard	セミホウボウ	-
+jm:2477300:1	Q27164	latin	法國菊	Leucanthemum vulgare	Leucanthemum vulgare	-	-
+jm:2504100:1	Q2963991	latin	凡氏下銀漢魚	Hypoatherina valenciennei	-	トウゴロウイワシ	-
+jm:2508280:1	Q5769787	latin	无翅猪毛菜	Salsola komarovii	Salsola komarovii	オカヒジキ	-
+jm:2532710:1	Q1759410	latin	月斑蝴蝶魚	Chaetodon lunula	Raccoon butterflyfish	チョウハン	-
+jm:2540130:1	Q3384	latin	芸薹	Brassica rapa	Brassica rapa	ブラッシカ・ラパ	-
+jm:2541390:1	Q2735010	latin	单列齿鲷	Monotaxis grandoculis	Monotaxis grandoculis	-	-
+jm:2541470:1	Q1043750	latin	六带海猪鱼	Halichoeres ornatissimus	-	-	-
+jm:2543370:1	Q2215649	latin	副蝴蝶鱼	Parachaetodon ocellatus	Parachaetodon ocellatus	-	-
+jm:2543420:1	Q1021947	latin	點藍子魚	Siganus guttatus	Orange-spotted spinefoot	-	-
+jm:2543490:1	Q153537	latin	凹吻蓝子鱼	Siganus corallinus	Blue-spotted spinefoot	-	-
+jm:2543540:1	Q1950693	latin	爪哇蓝子鱼	Siganus javus	Streaked spinefoot	-	-
+jm:2543990:1	Q1042503	latin	杜寶荷包魚	Chaetodontoplus duboulayi	Chaetodontoplus duboulayi	-	-
+jm:2544070:1	Q729897	latin	三色刺蝶魚	Holacanthus tricolor	Rock beauty	-	-
+jm:2544150:1	Q304691	latin	白梢蝴蝶魚	Chaetodon litus	Easter Island butterflyfish	-	-
+jm:2544670:1	Q1519010	latin	似菱形刺蓋魚	Pomacanthus rhomboides	Old woman angelfish	-	-
+jm:2544680:1	Q1135596	latin	胸帶刺蓋魚	Pomacanthus zonipectus	Pomacanthus zonipectus	-	-
+jm:2544740:1	Q2316568	latin	巴林荷包魚	Chaetodontoplus ballinae	Chaetodontoplus ballinae	-	-
+jm:2545080:1	Q3507077	latin	扁背尖鼻魨	Canthigaster compressa	Canthigaster compressa	-	-
+jm:2545090:1	Q2057796	latin	亮麗尖鼻魨	Canthigaster epilampra	Canthigaster epilampra	-	-
+jm:2545160:1	Q2704218	latin	黃褐阿波魚	Apolemichthys xanthurus	Apolemichthys xanthurus	-	-
+jm:2545170:1	Q2462473	latin	格里菲斯阿波魚	Apolemichthys griffisi	Apolemichthys griffisi	-	-
+jm:2545180:1	Q3149926	latin	金點阿波魚	Apolemichthys xanthopunctatus	Apolemichthys xanthopunctatus	-	-
+jm:2545280:1	Q2785225	latin	海棲前頜蝴蝶魚	Prognathodes marcellae	-	-	-
+jm:2545360:1	Q1951948	latin	似條斑副緋鯉	Parupeneus barberinoides	Parupeneus barberinoides	-	-
+jm:2545740:1	Q3253988	latin	灰錦魚	Thalassoma ballieui	Blacktail wrasse	-	-
+jm:2545810:1	Q2179536	latin	紅頰錦魚	Thalassoma genivittatum	Red-cheek wrasse	-	-
+jm:2545820:1	Q2271005	latin	魯氏錦魚	Thalassoma rueppellii	Klunzinger's wrasse	-	-
+jm:2546270:1	Q518665	latin	三叉裸棘杜父魚	Gymnocanthus tricuspis	Arctic staghorn sculpin	-	-
+jm:2546420:1	Q3756428	latin	紅帶盔魚	Coris auricularis	Coris auricularis	-	-
+jm:2546430:1	Q2128540	latin	紅喉盔魚	Coris aygula	Clown coris	カンムリベラ	-
+jm:2546530:1	Q2440549	latin	紅尾盔魚	Coris formosa	Queen coris	-	-
+jm:2546860:1	Q3703910	latin	白帶眶鋸雀鯛	Stegastes albifasciatus	Stegastes albifasciatus	-	-
+jm:2546890:1	Q2488893	latin	黃椒雀鯛	Stegastes aureus	Plectroglyphidodon aureus	-	-
+jm:2547010:1	Q972863	latin	長臀光鰓魚	Chromis analis	Chromis analis	-	-
+jm:2547200:1	Q2483644	latin	緣光鰓魚	Chromis limbata	Chromis limbata	-	-
+jm:2547410:1	Q3075092	latin	灰光鰓雀鯛	Chromis cinerascens	Chromis cinerascens	-	-
+jm:2547810:1	Q15233438	latin	蓝光鳃鱼	Chromis caerulea	-	-	-
+jm:2548260:1	Q1091626	latin	圓身普提魚	Bodianus cylindriatus	Bodianus cylindriatus	-	-
+jm:2548380:1	Q1043601	latin	益田普提鱼	Bodianus masudai	Bodianus masudai	シマキツネベラ	-
+jm:2548430:1	Q1936146	latin	勒氏多鱗普提魚	Polylepion russelli	Polylepion russelli	-	-
+jm:2549660:1	Q11233934	latin	日本双蝴蝶	Tripterospermum japonicum	-	ツルリンドウ	-
+jm:2550060:1	Q607591	latin	透明磨塘鱧	Trimma anaima	-	-	-
+jm:2550910:1	Q13223659	latin	白頰刺尾魚	Acanthurus leucopareius	Acanthurus leucopareius	スジクロハギ	-
+jm:2551000:1	Q2656290	latin	布氏刺尾魚	Acanthurus blochii	Acanthurus blochii	オスジクロハギ	Acanthurus blochii
+jm:2553190:1	Q260097	latin	星鯊	Mustelus mustelus	Common smooth-hound	-	-
+jm:2553200:1	Q2554167	latin	南極星鯊	Mustelus antarcticus	Gummy shark	-	-
+jm:2553300:1	Q1936194	latin	黑鳍下盔鲨	Hypogaleus hyugaensis	Blacktip tope	-	-
+jm:2554010:1	Q833586	latin	灰色真鲨	Carcharhinus obscurus	Dusky shark	ドタブカ	-
+jm:2554550:1	Q920569	latin	宽尾斜齿鲨	Scoliodon laticaudus	Spadenose shark	トガリアンコウザメ	-
+jm:2555390:1	Q3703892	latin	六棘鼻魚	Naso hexacanthus	Sleek unicornfish	テングハギモドキ	-
+jm:2558060:1	Q3753085	latin	小鱗多板盾尾魚	Prionurus microlepidotus	Prionurus microlepidotus	-	-
+jm:2558180:1	Q1661589	latin	德氏高鰭刺尾魚	Zebrasoma desjardinii	Zebrasoma desjardinii	-	-
+jm:2558330:1	Q2435964	latin	圓白鯧	Ephippus orbis	Ephippus orbis	-	-
+jm:2559410:1	Q1840928	latin	九斑澳白鯧	Zabidius novemaculeatus	Ninespine batfish	-	-
+jm:2581230:1	Q14623323	latin	滨蛇床	Cnidium japonicum	-	ハマゼリ	-
+jm:2586190:1	Q1377463	latin	麝鳳蝶	Chinese Windmill	-	ジャコウアゲハ	Atrophaneura alcinous
+jm:2600220:1	Q739209	latin	粉红腹岭雀	Leucosticte arctoa	Asian rosy finch	ハギマシコ	-
+jm:2601590:1	Q59420273	latin	斐濟果	Acca sellowiana	Feijoa sellowiana	フェイジョア	-
+jm:2604250:1	Q3801124	latin	二色裂江珧	Pinna bicolor	Pinna bicolor	-	-
+jm:2604320:1	Q10951518	latin	宽壳全海笋	Barnea dilatata	-	ウミタケ	-
+jm:2605150:1	Q2007926	latin	绮蛳螺	Epitonium scalare	Epitonium scalare	オオイトカケ	-
+jm:2617030:1	Q534875	latin	大水青蛾	Actias artemis	Actias artemis	-	-
+jm:2618860:1	Q338891	latin	窄头双髻鲨	Sphyrna tiburo	Bonnethead	ウチワシュモクザメ	-
+jm:2619710:1	Q695344	latin	灰三齿鲨	Triaenodon obesus	Whitetip reef shark	ネムリブカ	-
+jm:2621930:1	Q324044	latin	耳帶蝴蝶魚	Chaetodon auripes	Chaetodon auripes	チョウチョウウオ	-
+jm:2626020:1	Q900781	latin	棕樹蛇	Boiga irregularis	Brown tree snake	ミナミオオガシラ	-
+jm:2628750:1	Q181565	latin	尖吻靈貓	Eupleres goudotii	Eastern falanouc	コバマングース属	-
+jm:2635010:1	Q1831824	latin	突額鸚嘴魚	Scarus ovifrons	Knobsnout parrotfish	アオブダイ	-
+jm:2635030:1	Q909455	latin	青鱼	Mylopharyngodon piceus	Black carp	アオウオ	-
+jm:2635060:1	Q1101074	latin	琵琶湖鰁	Sarcocheilichthys biwaensis	Sarcocheilichthys biwaensis	アブラヒガイ	-
+jm:2635120:1	Q5703934	latin	後鰭花鰍	Niwaella delicata	-	アジメドジョウ	-
+jm:2635180:1	Q713680	latin	阿部氏鯔鰕虎魚	Mugilogobius abei	-	アベハゼ	-
+jm:2635210:1	Q133707	latin	褴鱼	Icosteus aenigmaticus	Ragfish	イレズミコンニャクアジ	-
+jm:2635250:1	Q2645755	latin	絲鰭猴鯊	Myersina filifer	-	イトヒキハゼ	-
+jm:2635260:1	Q598761	latin	黑蓑蛛鱼	Bathypterois atricolor	-	イトヒキイワシ	-
+jm:2635370:1	Q29243	latin	肩章鯊	Hemiscyllium ocellatum	Epaulette shark	マモンツキテンジクザメ	-
+jm:2635410:1	Q243934	latin	寬海蛾魚	Eurypegasus draconis	Little dragonfish	ウミテング	-
+jm:2635430:1	Q2370510	latin	日本小姥魚	Aspasma minima	Aspasma minima	ウバウオ	-
+jm:2635440:1	Q2626345	latin	單角革魨	Aluterus monoceros	Unicorn leatherjacket	ウスバハギ	-
+jm:2635450:1	Q1104623	latin	中村擬赤稍魚	Tribolodon nakamurai	Tribolodon nakamurai	ウケクチウグイ	-
+jm:2635500:1	Q860794	latin	日本鬼鮋	Inimicus japonicus	-	オニオコゼ	-
+jm:2635530:1	Q327067	latin	花羔红点鲑	Salvelinus malma malma	Dolly Varden trout	-	-
+jm:2635630:1	Q1048612	latin	小鰭紅娘魚	Lepidotrigla microptera	-	カナガシラ	-
+jm:2636590:1	Q2579709	latin	美肩鰓䲁	Omobranchus elegans	Omobranchus elegans	ナベカ	-
+jm:2636700:1	Q1785903	latin	尖吻南茴魚	Prototroctes oxyrhynchus	New Zealand grayling	ニュージーランドミナミアユ	-
+jm:2637090:1	Q1162971	latin	花斑劍尾魚	Xiphophorus maculatus	Southern platyfish	サザンプラティフィッシュ	-
+jm:2637170:1	Q1332088	latin	吞鳗	Eurypharynx pelecanoides	Pelican eel	フクロウナギ	-
+jm:2637200:1	Q81850748	latin	篩口雙線䲁	Enneapterygius etheostomus	Enneapterygius etheostomus	ヘビギンポ	-
+jm:2637610:1	Q2703878	latin	高身銀板魚	Metynnis hypsauchen	Metynnis hypsauchen	-	-
+jm:2637630:3	Q1852775	latin	松江鱸	Trachidermus fasciatus	Roughskin sculpin	ヤマノカミ	Trachidermus fasciatus
+jm:2637710:1	Q501644	latin	葉形海龍	Phycodurus eques	Leafy seadragon	リーフィーシードラゴン	-
+jm:2642640:1	Q2196903	latin	焦氏平鮋	Sebastes joyneri	Sebastes joyneri	トゴットメバル	-
+jm:2661410:1	Q654718	latin	非洲爪蟾	Xenopus laevis	African clawed frog	アフリカツメガエル	-
+jm:2673430:2	Q1072335	latin	大吴风草	Farfugium japonicum	Farfugium japonicum	ツワブキ	-
+jm:2673530:1	Q11322247	latin	短褶毛蚌	Lanceolaria grayana	-	ササノハガイ	-
+jm:2673660:1	Q11340141	latin	环纹蚬	Corbicula leana	Corbicula leana	マシジミ	-
+jm:2674810:1	Q207043	latin	南非劍羚	Oryx gazella	Gemsbok	オリックス (動物)	-
+jm:2683870:1	Q5700194	latin	束尾草	Phacelurus latifolius	-	アイアシ	-
+jm:2693660:1	Q157862	latin	海韭菜	Triglochin maritima	Triglochin maritima	-	-
+jm:2702490:1	Q902876	latin	六带犰狳	Euphractus sexcinctus	Six-banded armadillo	ムツオビアルマジロ	-
+jm:2707300:1	Q1099975	latin	日本缺齿鼹	Mogera wogura	Japanese mole	コウベモグラ	-
+jm:2707330:1	Q547663	latin	星鼻鼴	Condylura cristata	Star-nosed mole	ホシバナモグラ	-
+jm:2733930:1	Q11176093	latin	大叶桂樱	Prunus zippeliana	Prunus zippeliana	バクチノキ	-
+jm:2738270:2	Q11287281	latin	苦苣苔	Conandron ramondioides	Conandron ramondioides	イワタバコ	-
+jm:2751920:1	Q913777	latin	长嘴剑鸻	Charadrius placidus	Long-billed plover	イカルチドリ	-
+jm:2774430:1	Q866491	latin	棘鼬鳚	Hoplobrotula armata	-	ヨロイイタチウオ	-
+jm:2774440:1	Q1321783	latin	铠鲨	Dalatias licha	Kitefin shark	ヨロイザメ	-
+jm:2774500:1	Q762817	latin	溪鱧	Rhyacichthys aspro	Loach goby	ツバサハゼ	-
+jm:2774540:1	Q917209	latin	黑身管鼻鯙	Rhinomuraena quaesita	Ribbon eel	ハナヒゲウツボ	-
+jm:2774590:1	Q2006236	latin	小後鰭金眼鯛	Gibberichthys pumilus	-	-	-
+jm:2784200:1	Q1054721	latin	多帶蝴蝶魚	Chaetodon multicinctus	Pebbled butterflyfish	-	-
+jm:2788520:1	Q2165939	latin	寄生鰻	Simenchelys parasitica	Snubnosed eel	コンゴウアナゴ	-
+jm:2788590:1	Q215335	latin	索氏中喙鯨	Mesoplodon bidens	Sowerby's beaked whale	ヨーロッパオウギハクジラ	-
+jm:2788620:1	Q551786	latin	長齒中喙鯨	Mesoplodon layardii	Strap-toothed whale	ヒモハクジラ	-
+jm:2788640:1	Q944981	latin	热氏中喙鯨	Mesoplodon europaeus	Gervais's beaked whale	ヒガシアメリカオウギハクジラ	-
+jm:2789520:1	Q244172	latin	小虎鯨	Feresa attenuata	Pygmy killer whale	ユメゴンドウ	-
+jm:2789530:1	Q751965	latin	砂拉越海豚	Lagenodelphis hosei	Fraser's dolphin	サラワクイルカ	-
+jm:2789620:1	Q764242	latin	熱帶斑海豚	Stenella attenuata	Pantropical spotted dolphin	マダライルカ	-
+jm:2800660:1	Q1831652	latin	长尾鼠耳蝠	Myotis frater	Fraternal myotis	カグヤコウモリ	-
+jm:2800750:1	Q1830600	latin	宽耳蝠	Barbastella leucomelas	Arabian barbastelle	チチブコウモリ	-
+jm:2819040:1	Q3544834	latin	锯缘青蟹	Scylla serrata	Scylla serrata	-	Scylla serrata
+jm:2819050:1	Q2227776	latin	絲尾紅鑽魚	Etelis coruscans	Etelis coruscans	ハマダイ	-
+jm:2822370:1	Q161211	latin	小米	Setaria italica	Foxtail millet	アワ	-
+jm:2828008:1	Q2919313	latin	尖头塘鳢	Eleotris oxycephala	-	カワアナゴ	-
+jm:2828009:1	Q1499287	latin	黄体叶鰕虎鱼	Gobiodon okinawae	Yellow clown goby	キイロサンゴハゼ	-
+jm:2828012:1	Q1817179	latin	黑刃蛇鯖	Gempylus serpens	Snake mackerel	クロタチカマス	Gempylus serpens
+jm:2828015:1	Q211316	latin	小體鰉	Acipenser ruthenus	Sterlet	コチョウザメ	Acipenser ruthenus
+jm:2828016:1	Q3546	latin	九間始麗魚	Amatitlania nigrofasciata	Convict cichlid	コンビクトシクリッド	-
+jm:2828327:1	Q5873898	latin	戟叶耳蕨	Polystichum tripteron	-	ジュウモンジシダ	-
+jm:2828332:1	Q3008075	latin	筆筒樹	Cyathea lepifera	Sphaeropteris lepifera	ヒカゲヘゴ	-
+jm:2828382:1	Q135191	latin	鸡麻	Rhodotypos scandens	-	シロヤマブキ	-
+jm:2828482:1	Q5977871	latin	岩坡玉凤兰	Habenaria iyoensis	-	イヨトンボ	-
+jm:2828485:1	Q10910996	latin	厚唇斑葉蘭	Goodyera foliosa	-	-	-
+jm:2828529:1	Q5979068	latin	葱叶兰	Microtis unifolia	Microtis unifolia	ニラバラン	-
+jm:2828580:1	Q5371482	latin	野凤仙花	Impatiens textori	Impatiens textorii	ツリフネソウ	-
+jm:2829772:1	Q2019071	latin	布氏擬盔魚	Pseudocoris bleekeri	-	-	-
+jm:2831813:2	Q3656216	latin	诸葛菜	Orychophragmus violaceus	Orychophragmus violaceus	オオアラセイトウ	-
+jm:2832122:1	Q15235669	latin	青皮木	Schoepfia jasminodora	-	ボロボロノキ	-
+jm:2844325:1	Q767050	latin	洋斑燕	Hirundo tahitica	Tahiti swallow	リュウキュウツバメ	-
+jm:2845019:1	Q11099362	latin	杜茎山	Maesa japonica	-	イズセンリョウ	-
+jm:2852253:1	Q185295	latin	土狼	Proteles cristatus	Aardwolf	アードウルフ	-
+jm:2855949:1	Q15228564	latin	狼牙委陵菜	Potentilla cryptotaeniae	-	ミツモトソウ	-
+jm:2856138:1	Q1949241	latin	日本櫛鯧	Hyperoglyphe japonica	-	-	-
+jm:2859830:1	Q545071	latin	转角牛羚	Damaliscus lunatus	Damaliscus lunatus	-	-
+jm:2861164:1	Q1209922	latin	桂花	Osmanthus fragrans	Osmanthus fragrans	モクセイ	-
+jm:2862597:1	Q11316246	latin	田葱	Philydrum lanuginosum	Philydrum	タヌキアヤメ	-
+jm:2865566:1	Q733704	latin	东北雨蛙	Hyla japonica	Japanese tree frog	ニホンアマガエル	-
+jm:2866806:1	Q846950	latin	長鰳	Ilisha elongata	Ilisha elongata	-	-
+jm:2867069:1	Q163090	latin	陌上草	Lindernia procumbens	-	アゼナ	-
+jm:2867289:1	Q5978054	latin	尖叶火烧兰	Epipactis thunbergii	-	カキラン	-
+jm:2867291:1	Q15577048	latin	梓木草	Lithospermum zollingeri	-	ホタルカズラ	-
+jm:2867367:1	Q3236596	latin	鸭舌草	Monochoria vaginalis	Pontederia vaginalis	コナギ	-
+jm:2868131:1	Q12600632	latin	马㼎儿	Zehneria japonica	-	スズメウリ	-
+jm:2871097:1	Q10914924	latin	台湾糖星草	Luzula plumosa	-	ヌカボシソウ	-
+jm:2872328:1	Q328803	latin	薮羚	Tragelaphus scriptus	Harnessed bushbuck	ブッシュバック	-
+jm:2872681:1	Q756714	latin	紐西蘭秧雞	Gallirallus australis	Weka	ニュージーランドクイナ	-
+jm:2872682:1	Q756714	latin	紐西蘭秧雞	Gallirallus australis	Weka	ニュージーランドクイナ	-
+jm:2872684:1	Q387297	latin	西非海牛	Trichechus senegalensis	African manatee	アフリカマナティー	-
+jm:2872686:1	Q747813	latin	黑胸麻鸭	Tadorna variegata	Paradise shelduck	クロアカツクシガモ	-
+jm:2872691:1	Q889639	latin	夜鸚鵡	Pezoporus occidentalis	Night parrot	ヒメフクロウインコ	-
+jm:2872693:1	Q402885	latin	黑足鼬	Mustela nigripes	Black-footed ferret	クロアシイタチ	-
+jm:2872694:1	Q300964	latin	南非山兔	Bunolagus monticularis	Riverine rabbit	ブッシュマンウサギ	-
+jm:2872696:1	Q301068	latin	粗毛兔	Caprolagus hispidus	Hispid hare	アラゲウサギ	-
+jm:2872697:1	Q178089	latin	斑鬣狗	Crocuta crocuta	Spotted hyena	ブチハイエナ	-
+jm:2872698:1	Q320632	latin	金蟾蜍	Incilius periglenes	Golden toad	オレンジヒキガエル	-
+jm:2872701:1	Q178089	latin	斑鬣狗	Crocuta crocuta	Spotted hyena	ブチハイエナ	-
+jm:2872723:1	Q615690	latin	黃帶箭毒蛙	Dendrobates leucomelas	Yellow-banded poison dart frog	キオビヤドクガエル	-
+jm:2872724:1	Q312054	latin	大角鹿	Megaloceros giganteus	Irish elk	ギガンテウスオオツノジカ	-
+jm:2872775:1	Q369889	latin	小臭鼩	Suncus etruscus	Etruscan shrew	コビトジャコウネズミ	-
+jm:2872776:1	Q686287	latin	灰颈鹭鸨	Ardeotis kori	Kori bustard	アフリカオオノガン	-
+jm:2872777:1	Q184751	latin	卷羽鵜鶘	Pelecanus crispus	Dalmatian pelican	ニシハイイロペリカン	-
+jm:2872779:1	Q1766970	latin	岩松鼠	Sciurotamias davidianus	Père David's rock squirrel	イワリス	-
+jm:2872781:1	Q840036	latin	日本海獅	Zalophus japonicus	Japanese sea lion	ニホンアシカ	-
+jm:2872834:1	Q166442	latin	雪鹱	Pagodroma nivea	Snow petrel	ユキドリ	-
+jm:2872837:1	Q129413	latin	纯褐鹱	Bulweria bulwerii	Bulwer's petrel	アナドリ	-
+jm:2872869:1	Q752465	latin	楔尾鵰	Aquila audax	Wedge-tailed eagle	オナガイヌワシ	-
+jm:2872870:1	Q834053	latin	長尾毛絲鼠	Chinchilla lanigera	Long-tailed chinchilla	オナガチンチラ	-
+jm:2872871:1	Q4114739	latin	蚓腹银斑蛛	Ariamnes cylindrogaster	Ariamnes cylindrogaster	オナガグモ	-
+jm:2872979:1	Q5965024	latin	蓝花参	Wahlenbergia marginata	-	ヒナギキョウ	-
+jm:2873028:1	Q141490808	latin	提爾卡約虎貓	Leopardus tilcayo	Tilcayo	Leopardus tilcayo	Leopardus tilcayo
+jm:2873322:1	Q27079	latin	菊蒿	Tanacetum vulgare	Tansy	タンジー	-
+jm:5220560:1	Q779730	en	共同通讯社	Kyodo News	Kyodo News	共同通信社	-
+jm:5094319:1	Q702385	en	威望公司	Revell	Revell	レベル (模型メーカー)	-
+jm:5037930:1	Q62	en	旧金山	San Francisco	San Francisco	サンフランシスコ	Franciscopolis (California)
+jm:5037930:2	Q173395	en	思科系统	Cisco Systems	Cisco	シスコシステムズ	-
+jm:5025531:1	Q62621	en	佳能	Canon	Canon Inc.	キヤノン	-
+jm:5038514:2	Q53227	en	夏普	Sharp	Sharp Corporation	シャープ	-
+jm:5741405:1	Q23768	en	拉斯维加斯	Las Vegas	Las Vegas	ラスベガス	Campi (Nivata)
+jm:5072595:1	Q11260	en	百老匯大道	Broadway	Broadway (Manhattan)	ブロードウェイ (ニューヨーク)	-
+jm:5020387:2	Q688619	en	奧林巴斯	Olympus	Olympus Corporation	オリンパス	Olympus (societas)
+jm:5035426:1	Q20716	en	三星集团	Samsung	Samsung	サムスングループ	Samsung
+jm:5009481:1	Q207922	en	雅達利	Atari	Atari	アタリ (企業)	-
+jm:5025518:1	Q27436	en	凯迪拉克	Cadillac	Cadillac	キャデラック	-
+jm:5741994:1	Q1636958	en	小米集團	Xiaomi	Xiaomi	Xiaomi	-
+jm:5010417:1	Q194360	en	美國運通	American Express	American Express	アメリカン・エキスプレス	-
+jm:5746342:1	Q463632	en	本田雅阁	Accord	Honda Accord	ホンダ・アコード	-
+jm:5025869:1	Q1310990	en	麒麟啤酒	KIRIN	Kirin Brewery Company	麒麟麦酒	-
+jm:5563541:1	Q921088	jp	同志社大學	同大	Doshisha University	同志社大学	-
+jm:5010995:1	Q13477	en	半岛电视台	Aljazeera	Al Jazeera Arabic	アルジャジーラ	Al-Ǧazīrah
+jm:5080315:2	Q38076	en	麦当劳	Mcdonalds	McDonald's	マクドナルド	McDonald's
+jm:5743870:1	Q1322206	jp	京濱急行電鐵	京急	Keikyu	京浜急行電鉄	-
+jm:5063226:1	Q980	en	巴伐利亚	Bavaria	Bavaria	バイエルン州	Bavaria
+jm:5742559:1	Q246	en	大众汽车	Volkswagen	Volkswagen	フォルクスワーゲン	Volkswagen
+jm:5024564:1	Q38095	en	加拉帕戈斯群岛	Galápagos	Galápagos Islands	ガラパゴス諸島	Insulae Galapagenses
+jm:5741059:1	Q37158	en	星巴克	Starbucks	Starbucks	スターバックス	Starbucks
+jm:5219997:1	Q336264	jp	京都大学	京大	Kyoto University	京都大学	Universitas Kiotoensis
+jm:5023285:2	Q538587	en	卡地亞	Cartier	Cartier (brand)	カルティエ	-
+jm:5741364:1	Q483915	en	耐克	Nike	Nike, Inc.	ナイキ	-
+jm:5062562:1	Q980	en	巴伐利亚	Bavaria	Bavaria	バイエルン州	Bavaria
+jm:5062562:2	Q15789	en	拜仁慕尼黑足球俱乐部	FC Bayern Munich	FC Bayern Munich	FCバイエルン・ミュンヘン	-
+jm:5000020:1	Q54173	en	通用电气	General Electric	General Electric	ゼネラル・エレクトリック	-
+jm:5000021:1	Q81965	en	通用汽车	General Motors	General Motors	ゼネラルモーターズ	-
+jm:5000069:1	Q333894	en	東京電力	TEPCO	Tokyo Electric Power Company	東京電力ホールディングス	-
+jm:5001597:1	Q1152391	jp	御茶水女子大學	お茶の水女子大学	Ochanomizu University	お茶の水女子大学	-
+jm:5003608:1	Q1761653	en	崇光百貨	Sogo	Sogo	そごう	-
+jm:5007769:1	Q11281447	jp	里索那銀行	りそな銀行	-	りそな銀行	-
+jm:5010063:1	Q179575	en	阿胡拉·馬茲達	Ahuramazda	Ahura Mazda	アフラ・マズダー	Horomazes
+jm:5010861:1	Q13477	en	半岛电视台	Aljazeera	Al Jazeera Arabic	アルジャジーラ	Al-Ǧazīrah
+jm:5013633:1	Q2068984	en	因美纳	Illumina	Illumina, Inc.	-	-
+jm:5013916:1	Q311394	en	英飞凌科技	Infineon	Infineon Technologies	インフィニオン・テクノロジーズ	-
+jm:5016865:1	Q156238	en	埃克森美孚	ExxonMobil	ExxonMobil	エクソンモービル	ExxonMobil
+jm:5016866:1	Q156238	en	埃克森美孚	ExxonMobil	ExxonMobil	エクソンモービル	ExxonMobil
+jm:5017521:1	Q1343212	en	艾尼克斯	Enix	Enix	エニックス	-
+jm:5019270:1	Q34433	en	牛津大学	Oxford University	University of Oxford	オックスフォード大学	Universitas Oxoniensis
+jm:5019716:1	Q34433	en	牛津大学	Oxford University	University of Oxford	オックスフォード大学	Universitas Oxoniensis
+jm:5020903:1	Q708290	en	卡通頻道	Cartoon Network	Cartoon Network	カートゥーン ネットワーク	-
+jm:5020904:1	Q708290	en	卡通頻道	Cartoon Network	Cartoon Network	カートゥーン ネットワーク	-
+jm:5022151:1	Q1155740	en	加拿大統計局	Statistics Canada	Statistics Canada	-	-
+jm:5023098:1	Q184478	en	加州大學	University of California	University of California	カリフォルニア大学	-
+jm:5024869:1	Q5089	en	恒河	Ganges	Ganges	ガンジス川	Ganges
+jm:5024870:1	Q5089	en	恒河	Ganges	Ganges	ガンジス川	Ganges
+jm:5029342:1	Q620875	en	固特异	Goodyear	Goodyear Tire and Rubber Company	グッドイヤー	-
+jm:5037532:1	Q319642	en	雪佛龍	Chevron	Chevron Corporation	シェブロン	Chevron Corporation
+jm:5047104:1	Q2214105	en	軟銀	Softbank	-	ソフトバンク	-
+jm:5052340:1	Q1423789	en	特库摩	Tecmo	Tecmo	テクモ	-
+jm:5054396:1	Q176508	en	電裝	Denso	Denso	デンソー	-
+jm:5054575:1	Q696334	en	玩具反斗城	Toys R Us	"Toys ""R"" Us"	トイザらス	-
+jm:5056387:1	Q56013	en	德国空军	German Air Force	German Air and Space Force	ドイツ空軍 (ドイツ連邦軍)	-
+jm:5057268:1	Q214480	en	杜嘉班纳	Dolce and Gabbana	Dolce & Gabbana	ドルチェ&ガッバーナ	-
+jm:5058660:1	Q1218180	en	尼康	Nikon	Nikon	ニコン	-
+jm:5058798:1	Q20165	en	日產汽車	Nissan	Nissan	日産自動車	-
+jm:5060627:1	Q13371	en	哈佛大学	Harvard university	Harvard University	ハーバード大学	Universitas Harvardiana
+jm:5060760:1	Q13371	en	哈佛大学	Harvard university	Harvard University	ハーバード大学	Universitas Harvardiana
+jm:5061469:1	Q898208	en	霍尼韦尔	Honeywell	Honeywell	ハネウェル	-
+jm:5080524:1	Q28227	en	馬格里布	Maghreb	Maghreb	マグリブ	Barbaria (Africa)
+jm:5085363:1	Q334122	en	美林证券	Merrill Lynch	Merrill (company)	メリルリンチ	-
+jm:5087269:1	Q1096390	jp	山田電機	ヤマダ電機	Yamada Denki	ヤマダデンキ	-
+jm:5087744:1	Q26070	en	優衣庫	Uniqlo	Uniqlo	ユニクロ	-
+jm:5088105:1	Q168467	en	友都八喜	Yodobashi Camera	Yodobashi Camera	ヨドバシカメラ	-
+jm:5092970:1	Q1196269	en	瑞薩電子	Renesas	Renesas Electronics	ルネサスエレクトロニクス	-
+jm:5095977:1	Q62288	en	劳力士	Rolex	Rolex	ロレックス	-
+jm:5096226:1	Q126399	en	华纳兄弟	Warner Brothers	Warner Bros. Entertainment	ワーナー・ブラザース	-
+jm:5150767:1	Q1067916	en	岡山大學	Okayama University	Okayama University	岡山大学	-
+jm:5228366:1	Q1531085	jp	近畿日本鐵道	近畿日本鉄道	Kintetsu Railway	近畿日本鉄道	-
+jm:5228367:1	Q1531085	jp	近畿日本鐵道	近畿日本鉄道	Kintetsu Railway	近畿日本鉄道	-
+jm:5241075:1	Q815432	jp	慶應義塾大學	慶大	Keio University	慶應義塾大学	Universitas Keiō
+jm:5291950:1	Q5360559	jp	日本高等学校棒球联盟	高野連	Japan High School Baseball Federation	日本高等学校野球連盟	-
+jm:5310690:1	Q651233	jp	大阪大学	阪大	University of Osaka	大阪大学	-
+jm:5311899:1	Q4671591	jp	埼玉里索那銀行	埼玉りそな銀行	-	埼玉りそな銀行	-
+jm:5319332:1	Q1423176	jp	三菱綜合材料	三菱マテリアル	Mitsubishi Materials	三菱マテリアル	-
+jm:5471156:1	Q270794	en	美国国家科学院	National Academy of Sciences	National Academy of Sciences	米国科学アカデミー	Academia Nationalis Scientiarum Civitatum Foederatarum
+jm:5475738:1	Q274486	jp	早稻田大学	早大	Waseda University	早稲田大学	Universitas Waseda
+jm:5487819:1	Q6126202	jp	台灣糖業公司	台糖	Taiwan Sugar Corporation	台湾糖業公司	-
+jm:5527170:1	Q1366527	jp	長城航空	長城航空	Great Wall Airlines	長城航空	-
+jm:5556550:1	Q333894	en	東京電力	TEPCO	Tokyo Electric Power Company	東京電力ホールディングス	-
+jm:5572860:1	Q1125980	en	南非工会大会	COSATU	Congress of South African Trade Unions	-	-
+jm:5580863:1	Q213140	jp	日本航空	日航	Japan Airlines	日本航空	-
+jm:5581081:1	Q20165	jp	日產汽車	日産自動車	Nissan	日産自動車	-
+jm:5581801:1	Q763637	jp	日東電工	日東電工	Nitto Denko	日東電工	-
+jm:5582540:1	Q11507170	jp	日本交通公社	日本交通公社	-	日本交通公社 (公益財団法人)	-
+jm:5583038:1	Q1372543	jp	日本郵政公社	日本郵政公社	Japan Post	日本郵政公社	-
+jm:5617366:1	Q164740	en	富士胶片	Fujifilm	Fujifilm	富士フイルムホールディングス	-
+jm:5630719:1	Q270794	en	美国国家科学院	National Academy of Sciences	National Academy of Sciences	米国科学アカデミー	Academia Nationalis Scientiarum Civitatum Foederatarum
+jm:5630720:1	Q270794	en	美国国家科学院	National Academy of Sciences	National Academy of Sciences	米国科学アカデミー	Academia Nationalis Scientiarum Civitatum Foederatarum
+jm:5630846:1	Q11224	en	美国海岸警卫队	U.S. Coast Guard	United States Coast Guard	アメリカ沿岸警備隊	-
+jm:5630996:1	Q193755	en	美國地質調查局	USGS	United States Geological Survey	アメリカ地質調査所	-
+jm:5646052:2	Q857141	en	北斗卫星导航系统	BeiDou Navigation Satellite System	BeiDou	北斗衛星導航系統	-
+jm:5661706:1	Q1191132	jp	名古屋大學	名大	Nagoya University	名古屋大学	Universitas Nagoia
+jm:5666380:1	Q5816	jp	毛泽东	毛沢東	Mao Zedong	毛沢東	Mao Zedong
+jm:5680413:1	Q300120	jp	友達光電	友達光電	AUO Corporation	AU Optronics	-
+jm:5740670:1	Q1076542	jp	產業技術綜合研究所	産総研	National Institute of Advanced Industrial Science and Technology	産業技術総合研究所	-
+jm:5740768:1	Q705392	en	希捷科技	Seagate	Seagate Technology	シーゲイト・テクノロジー	-
+jm:5740848:1	Q10865282	jp	三井财阀	三井財閥	-	三井財閥	-
+jm:5740849:1	Q10866745	jp	三菱财阀	三菱財閥	-	三菱財閥	-
+jm:5740850:1	Q10885869	jp	住友財閥	住友財閥	-	住友財閥	-
+jm:5740902:1	Q774842	en	日本音樂著作權協會	JASRAC	Japanese Society for Rights of Authors, Composers and Publishers	日本音楽著作権協会	-
+jm:5740915:1	Q612276	en	美國國防情報局	Defense Intelligence Agency	Defense Intelligence Agency	アメリカ国防情報局	-
+jm:5740951:1	Q9531	en	英国广播公司	British Broadcasting Corporation	BBC	英国放送協会	BBC
+jm:5740956:1	Q7768	en	东南亚国家联盟	ASEAN	ASEAN	東南アジア諸国連合	Societas Civitatum Asiae Meridionalis et Orientalis
+jm:5740959:1	Q131566	en	电气电子工程师学会	Institute of Electrical and Electronics Engineers	Institute of Electrical and Electronics Engineers	IEEE	IEEE
+jm:5740969:1	Q54129	en	國際勞工組織	International Labour Organization	International Labour Organization	国際労働機関	Ordo internationalis a laboribus
+jm:5741008:1	Q62621	en	佳能	Canon	Canon Inc.	キヤノン	-
+jm:5741018:1	Q587326	jp	東京工業大學	東工大	Tokyo Institute of Technology	東京工業大学	Institutum Technologiae Tokiense
+jm:5741035:1	Q886564	en	萨莉亚	Saizeriya	Saizeriya	サイゼリヤ	-
+jm:5741045:1	Q173395	en	思科系统	Cisco Systems	Cisco	シスコシステムズ	-
+jm:5741046:1	Q173395	en	思科系统	Cisco Systems	Cisco	シスコシステムズ	-
+jm:5741094:1	Q83164	en	英国东印度公司	British East India Company	East India Company	イギリス東インド会社	Societas Britannica Indiarum Orientalium
+jm:5741098:1	Q485750	en	互联网名称与数字地址分配机构	ICANN	ICANN	ICANN	Internet Corporation for Assigned Names and Numbers
+jm:5741362:1	Q863259	en	美国全国步枪协会	National Rifle Association of America	National Rifle Association	全米ライフル協会	-
+jm:5741506:1	Q1142901	en	联合国亚洲及太平洋经济社会委员会	ESCAP	United Nations Economic and Social Commission for Asia and the Pacific	アジア太平洋経済社会委員会	-
+jm:5741697:1	Q9448	en	英格兰足球超级联赛	Premier League	Premier League	プレミアリーグ	-
+jm:5741740:1	Q11201	en	美国最高法院	SCOTUS	Supreme Court of the United States	合衆国最高裁判所	Iudicium Maximum Civitatum Foederatarum
+jm:5741922:1	Q719625	jp	中国银联	銀聯	UnionPay	銀聯	-
+jm:5741998:1	Q465328	en	美国以色列公共事务委员会	AIPAC	AIPAC	アメリカ・イスラエル公共問題委員会	-
+jm:5742012:1	Q27585	en	美国在线	Aol.	AOL	AOL	-
+jm:5742053:1	Q11281134	jp	吉本興業	吉本興業	-	吉本興業	-
+jm:5742548:1	Q155805	en	伦敦交响乐团	London Symphony Orchestra	London Symphony Orchestra	ロンドン交響楽団	-
+jm:5742655:1	Q169889	en	美国广播公司	American Broadcasting Company	American Broadcasting Company	アメリカン・ブロードキャスティング・カンパニー	American Broadcasting Company
+jm:5742681:1	Q53293	jp	日清食品	日清	Nissin Foods	日清食品	-
+jm:5742686:1	Q1359568	jp	阿里巴巴集团	阿里巴巴	Alibaba Group	アリババグループ	-
+jm:5743132:1	Q182477	en	英伟达	Nvidia	Nvidia	NVIDIA	-
+jm:5743149:1	Q495015	jp	复旦大学	复旦大学	Fudan University	復旦大学	-
+jm:5743313:1	Q153770	en	德国之声	Deutsche Welle	Deutsche Welle	ドイチェ・ヴェレ	Deutsche Welle
+jm:5743314:1	Q130879	en	路透社	Reuters	Reuters	ロイター	-
+jm:5743726:1	Q30850	en	名古屋鐵道	Meitetsu	Meitetsu	名古屋鉄道	-
+jm:5743805:1	Q313542	jp	青岛啤酒	青島啤酒	Tsingtao Brewery	青島ビール	-
+jm:5743929:1	Q205650	en	联合国人权理事会	UNHRC	United Nations Human Rights Council	国際連合人権理事会	Consilium iurum humanorum Nationum Unitarum
+jm:5746679:1	Q338825	en	埃森哲	Accenture	Accenture	アクセンチュア	-
+jm:5746944:1	Q217082	en	互联网工程任务组	Internet Engineering Task Force	Internet Engineering Task Force	Internet Engineering Task Force	-
+jm:5747004:1	Q37033	en	万维网联盟	World Wide Web Consortium	World Wide Web Consortium	World Wide Web Consortium	-
+jm:5747264:1	Q40469	en	美联社	Associated press	Associated Press	AP通信	-

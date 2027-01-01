@@ -398,6 +398,66 @@ class DictionaryTest {
         assertEquals(listOf(b), listOf(b).overview("银行"))
     }
 
+    @Test fun duplicateGroupsPreserveAlternativesReadingsAndAmbiguity() {
+        val bank = Sense("jm:1", "JMdict · 名", "银行", "", "bank", "", "銀行【ぎんこう】", "")
+        val short = bank.copy(id = "cc:2", zh = "银行／銀行", ja = "")
+        val same = bank.copy(id = "wtj:3", ja = "銀行", kana = "ぎんこう")
+        val river = bank.copy(id = "jm:4", zh = "河岸", ja = "川岸")
+        val third = bank.copy(id = "jm:5", zh = "倾斜", ja = "傾ける")
+        val records = listOf(short, bank, same, river, third)
+        val groups = records.groupMeanings()
+        assertEquals(listOf(bank, river, third), groups.summary("bank"))
+        assertEquals(setOf(same, short), groups.first().variants.toSet())
+        assertEquals(2, listOf(short, short.copy(id = "cc:4")).groupMeanings().size)
+        val english = short.copy(id = "wze:5", zh = "银行")
+        assertEquals(1, listOf(short, english).groupMeanings().size)
+        // Outside CC-CEDICT, a slash need not mark a traditional spelling.
+        assertEquals(2, listOf(short, english.copy(zh = "银行／銀行")).groupMeanings().size)
+        for (different in listOf(
+            same.copy(label = "名 · 古"), same.copy(kana = "べつ"), same.copy(label = "动"), same.copy(zh = "银行（机构）"),
+            same.copy(en = "Bank"), same.copy(label = "整词反查候选 · 名"), same.copy(id = "jm:6")
+        )) assertEquals(2, listOf(bank, different).groupMeanings().size)
+        val shared = bank.copy(id = "wn:7", ja = "バンク")
+        assertEquals(3, listOf(short, bank, shared).groupMeanings().size)
+        val diet = bank.copy(zh = "日本帝国议会", ja = "帝国議会", en = "Imperial Diet")
+        val other = diet.copy(id = "wtj:9", zh = "神圣罗马帝国议会")
+        assertEquals(2, listOf(diet, other).groupMeanings().size)
+    }
+
+    @Test fun longPhraseReadingStartsOnItsOwnLine() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val a = controller.get()
+            val phrase = Sense("expr:p021", "熟语 · 麻烦接连不断", "一波未平一波又起", "",
+                "one trouble after another", "", "一難去ってまた一難", "いちなんさってまたいちなん")
+            a.showResults(Results(true, listOf(phrase)))
+            a.waitFor("一難去ってまた一難\nいちなんさってまたいちなん")
+            a.waitFor("全部 1").performClick()
+            a.waitFor("一難去ってまた一難\nいちなんさってまたいちなん")
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun fullViewCountsMeaningsAndCanExpandEveryOriginal() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val a = controller.get()
+            val card = Sense("jm:1", "名词", "银行", "", "bank", "", "銀行【ぎんこう】", "")
+            val variant = card.copy(id = "cc:2", zh = "银行／銀行", ja = "")
+            a.showResults(Results(true, listOf(card, variant)))
+            a.waitFor("全部 1").performClick()
+            fun visible() = texts(a.findViewById(R.id.content)).any { it.text.contains("银行／銀行") }
+            assertFalse(visible())
+            a.waitFor("展开同义记录").performClick()
+            assertTrue(visible())
+            a.waitFor("收起同义记录").performClick()
+            assertFalse(visible())
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test fun comparisonHasTwoReadingsAndOnlyAppearsForMatchingQueries() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
