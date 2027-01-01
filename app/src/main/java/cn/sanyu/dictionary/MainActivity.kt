@@ -439,7 +439,11 @@ class MainActivity : Activity() {
         if (word.isEmpty()) return
         val text = SpannableStringBuilder(word)
         if (word != reading && reading.isNotEmpty()) {
-            text.append("   ").append(reading)
+            // Keep the beginning of a long spoken phrase with the rest of its kana.
+            // Some dictionaries also store definitions in this field.
+            val longKana = language == Language.JA.title && reading.length >= 9 &&
+                reading.all { it in 'ぁ'..'ゖ' || it == 'ー' }
+            text.append(if (longKana) "\n" else "   ").append(reading)
             text.setSpan(RelativeSizeSpan(0.75f), word.length, text.length, 0)
             text.setSpan(ForegroundColorSpan(muted), word.length, text.length, 0)
         }

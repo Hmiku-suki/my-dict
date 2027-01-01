@@ -424,6 +424,21 @@ class DictionaryTest {
         assertEquals(2, listOf(diet, other).groupMeanings().size)
     }
 
+    @Test fun longPhraseReadingStartsOnItsOwnLine() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val a = controller.get()
+            val phrase = Sense("expr:p021", "熟语 · 麻烦接连不断", "一波未平一波又起", "",
+                "one trouble after another", "", "一難去ってまた一難", "いちなんさってまたいちなん")
+            a.showResults(Results(true, listOf(phrase)))
+            a.waitFor("一難去ってまた一難\nいちなんさってまたいちなん")
+            a.waitFor("全部 1").performClick()
+            a.waitFor("一難去ってまた一難\nいちなんさってまたいちなん")
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test fun fullViewCountsMeaningsAndCanExpandEveryOriginal() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
