@@ -101,6 +101,37 @@ class DictionaryTest {
         }
     }
 
+    @Test fun projectedGlossDoesNotDisplaceAnOriginalThreeWayConcept() {
+        val direct = Sense("wn:1", "WordNet · 名词 · 同概念候选", "秒", "", "second", "", "秒", "")
+        val projected = direct.copy(id = "wn:2", zh = "次品", ja = "二級品", label = direct.label + " · 补译")
+        val result = combine("second", listOf(Results(true, listOf(projected, direct))))
+        assertEquals(listOf(direct, projected), result.senses)
+    }
+
+    @Test fun fillsAllThreeDirectionsAndPreservesDistinctSenses() {
+        if (!BuildConfig.FULL_LEXICON) return
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dictionary ->
+            fun sense(query: String, id: String): Sense {
+                val hit = dictionary.find(query)
+                assertTrue(query, hit.exact)
+                return hit.senses.single { it.id == id }.also { assertTrue(it.complete) }
+            }
+            assertTrue("白白浪费" in sense("猫に小判", "jm:1467650:1").zh)
+            assertEquals("ミルクティー", sense("milk tea", "wze:1673222:1").ja)
+            assertEquals("dictionary", sense("辞書", "wzj:93523:1").en)
+            assertEquals("invent", sense("发明", "wjz:67143:1").en)
+
+            val music = sense("モード", "jm:1134620:3")
+            val stats = sense("モード", "jm:1134620:4")
+            assertEquals(music.en, stats.en)
+            assertTrue("music" in music.label && "调式" in music.zh)
+            assertTrue("statistics" in stats.label && "众数" in stats.zh)
+            assertFalse("酒" in sense("弱い", "jm:1324520:1").zh)
+            assertTrue("不擅长" in sense("弱い", "jm:1324520:2").zh)
+            assertTrue("酒味淡" in sense("弱い", "jm:1324520:3").zh)
+        }
+    }
+
     @Test fun overviewAndDetailsShowTranslationsWithoutSourceNames() {
         if (!BuildConfig.FULL_LEXICON) return
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -387,6 +418,11 @@ class DictionaryTest {
             activity.waitFor("河岸")
             assertEquals(1, labels().count { it.startsWith("bank") })
             assertTrue(labels().any { "贷款" in it })
+            if (BuildConfig.FULL_LEXICON) {
+                input.setText("猫に小判")
+                activity.waitFor("把金币给猫")
+                assertEquals(1, labels().count { it.startsWith("猫に小判") })
+            }
             assertNull(shadowOf(activity).nextStartedActivity)
         } finally {
             controller.pause().stop().destroy()

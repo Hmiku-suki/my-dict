@@ -45,7 +45,7 @@ def fetch(folder, sources, review):
             continue
         temp = folder / (name + ".part")
         request = urllib.request.Request(info["url"], headers={
-            "User-Agent": "SanYuDictionary/0.7 (+https://github.com/Hmiku-suki/my-dict)"})
+            "User-Agent": "SanYuDictionary/0.8 (+https://github.com/Hmiku-suki/my-dict)"})
         with urllib.request.urlopen(request, timeout=120) as stream, temp.open("wb") as file:
             shutil.copyfileobj(stream, file)
         actual = digest(temp)
@@ -60,8 +60,8 @@ def fetch(folder, sources, review):
         with gzip.open(folder / "JMdict_e.gz", "rt", encoding="utf-8") as file:
             date = next(line for line in file if line.startswith("<!-- JMdict created: "))
             sources["JMdict_e.gz"]["version"] = date.split()[3]
-        for language in ("zh", "ja"):
-            name = language + "wiktionary.gz"
+        for language in ("zh", "ja", "en"):
+            name = "enwiktionary-en.gz" if language == "en" else language + "wiktionary.gz"
             if sources[name]["sha256"] != json.loads(LOCK.read_text(encoding="utf-8"))[name]["sha256"]:
                 sources[name]["version"] = "REVIEW dump and extraction dates on Kaikki rawdata.html"
         save_json(folder / LOCK.name, sources)
@@ -75,7 +75,7 @@ def header(folder):
             yield line
 
 
-def build_one(folder, sources, name, heads):
+def build_one(folder, sources, name, heads, proposals):
     parser, files = PACKS[name]
     db_path = OUTPUT / (name + ".db")
     db_path.unlink(missing_ok=True)
@@ -98,7 +98,7 @@ def build_one(folder, sources, name, heads):
                 db.executemany("INSERT INTO lookup VALUES(?,?)", [(k, number) for k in keys])
                 stats["postings"] += len(keys)
             if name == "jmdict":
-                extra, pending = enrich(folder, db)
+                extra, pending = enrich(folder, db, proposals)
                 stats.update(extra)
                 pending = add_names(db, pending, stats)
                 with (OUTPUT / "jm-pending.tsv").open("w", encoding="utf-8", newline="") as file:
@@ -141,11 +141,19 @@ Jitendex for Yomitan · {sources['jitendex-en.zip']['version']} · https://jiten
 Jitendex-Yomitan 中文版 · greyindex · {sources['jitendex-zh.zip']['version']}
 https://github.com/greyindex/jitendex-yomitan-zh
 {attribution}
-中文增补使用社区模型翻译和模型复核的释义，可能有误。排除上游存疑编号，对照英文全义项、日文写法及读音，筛选、去重，另有项目补译。只抽取释义，不使用例句。jm 的改编数据以 CC BY-SA 4.0 分发。
+中文增补使用社区模型翻译和模型复核的释义，可能有误。初筛排除存疑编号，二次核对仅采纳未被标为存疑的完整义项，未定位的争议仍整条隔离，对照英文全义项、日文写法及读音，筛选、去重，另有项目补译。只抽取释义，不使用例句。jm 的改编数据以 CC BY-SA 4.0 分发。
 
 Wikidata · https://www.wikidata.org/ · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
 Wikidata 贡献者提供部分专名。按同一实体的日文和英文名称核对中文标签，实体编号和快照见项目 data/wikidata-names.tsv。仅使用结构化标签。
 部分中英、中日、日英双语记录的两个完整词项同时匹配同一条日英中记录时，补入唯一的第三语种候选。此类改编沿用 CC BY-SA 4.0。
+
+三语增补 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+英文维基词典贡献者 {sources['enwiktionary-en.gz']['version']} · Kaikki.org / Wiktextract
+https://en.wiktionary.org/wiki/ · https://kaikki.org/dictionary/English/
+日文维基百科贡献者 {sources['jawiki-20261201-page.sql.gz']['version']} · Wikimedia Dumps
+https://ja.wikipedia.org/wiki/ · https://dumps.wikimedia.org/jawiki/20261201/
+按同一义项的中日翻译表、跨语言标题及直接重定向核对。仅取匹配词语，部分转为简体。以原词头访问对应页面及编辑历史。译名、同义词和名称直译可能有误。新增对译以 CC BY-SA 4.0 分发，原许可与免责声明保留。
+https://github.com/Hmiku-suki/my-dict/blob/main/docs/v0.8.md
 
 维基词典 · wzz / wjj / wjz / wzj / wze / wje / wtz / wtj
 中文维基词典贡献者 {sources['zhwiktionary.gz']['version']}
@@ -182,14 +190,18 @@ def build(folder, sources):
     with TemporaryDirectory(dir=OUTPUT) as temp:
         assets = Path(temp)
         notices(folder, sources, assets)
+        inputs = local_hashes()
         heads = defaultdict(set)
-        stats = {name: build_one(folder, sources, name, heads) for name in PACKS}
+        proposals = {}
+        stats = {name: build_one(folder, sources, name, heads, proposals) for name in PACKS}
         stats["wordnet"]["dual_evidence"] = report(OUTPUT)
         expected = next(int(line.split("=")[1]) for line in header(folder) if line.startswith("#! entries="))
         if expected != stats["cedict"]["entries"]:
             raise ValueError("CC-CEDICT count differs from header")
         stats["headword_forms"] = {lang: len(words) for lang, words in heads.items()}
-        stats["trilingual"] = integrate(OUTPUT, assets)
+        stats["trilingual"] = integrate(OUTPUT, assets, folder, proposals, sources)
+        if inputs != local_hashes():
+            raise ValueError("Local inputs changed during build")
         print("trilingual", stats["trilingual"])
         hashes = {p.relative_to(assets).as_posix(): digest(p) for p in sorted(assets.rglob("*")) if p.is_file()}
         save_json(assets / "manifest.json", {"sources": sources, "local": local_hashes(),

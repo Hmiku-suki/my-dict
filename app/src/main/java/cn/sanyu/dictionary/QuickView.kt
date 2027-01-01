@@ -86,6 +86,9 @@ internal fun Sense.shortJapanese(key: String): Pair<String, String> {
     return preferred(forms) to preferred(readings)
 }
 
+internal fun Sense.summaryForm(language: Language, key: String): Pair<String, String> =
+    if (language == Language.JA) shortJapanese(key) else word(language) to reading(language)
+
 private fun usageTag(text: String) = when (text) {
     "noun (common) (futsuumeishi)" -> "名词"
     "adjectival nouns or quasi-adjectives (keiyodoshi)" -> "形容动词"

@@ -75,7 +75,8 @@ internal fun combine(key: String, results: List<Results>): Results {
                 source == "cc" && (s.en.startsWith("surname ") || s.en.startsWith("variant of ") ||
                     s.en.startsWith("old variant of ") || s.en.startsWith("used in ")) -> 3
                 source != "wn" -> 0
-                s.zh.isNotEmpty() && s.ja.isNotEmpty() -> 0
+                // Original three-way synset links outrank inferred translations.
+                s.complete && !s.label.endsWith(" · 补译") -> 0
                 s.zh.isNotEmpty() || s.ja.isNotEmpty() -> 1
                 else -> 2
             }
