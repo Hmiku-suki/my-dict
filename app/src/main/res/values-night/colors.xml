@@ -7,4 +7,7 @@
     <color name="rule">#32443F</color>
     <color name="outline">#52776B</color>
     <color name="nav">#101817</color>
+    <color name="japanese">#EFB493</color>
+    <color name="japanese_bg">#493229</color>
+    <color name="chinese_bg">#243F36</color>
 </resources>

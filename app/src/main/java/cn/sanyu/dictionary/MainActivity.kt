@@ -2,13 +2,15 @@ package cn.sanyu.dictionary
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.content.Context
+import android.content.Intent
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
+import android.text.Layout
+import android.text.TextUtils
 import android.text.SpannableStringBuilder
 import android.text.TextWatcher
 import android.text.style.ForegroundColorSpan
@@ -33,6 +35,8 @@ class MainActivity : Activity() {
     private lateinit var clear: View
     private lateinit var content: LinearLayout
     private lateinit var scroll: ScrollView
+    private val contrasts by lazy { resources.comparisons() }
+    private var detailed = false
     private val ink get() = getColor(R.color.ink)
     private val muted get() = getColor(R.color.muted)
     private val green get() = getColor(R.color.accent)
@@ -81,7 +85,19 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("detailed", detailed)
+    }
+
+    override fun onRestoreInstanceState(state: Bundle) {
+        super.onRestoreInstanceState(state)
+        // Restoring the EditText triggers refresh before its asynchronous lookup returns.
+        detailed = state.getBoolean("detailed")
+    }
+
     private fun refresh() {
+        detailed = false
         searches.submit(query.text.toString())
         clear.visibility = if (query.text.isEmpty()) View.GONE else View.VISIBLE
         content.removeAllViews()
@@ -99,6 +115,7 @@ class MainActivity : Activity() {
             this.text = text
             textSize = size.toFloat()
             setTextColor(color)
+            breakStrategy = Layout.BREAK_STRATEGY_BALANCED
             if (bold) setTypeface(typeface, Typeface.BOLD)
         }
 
@@ -129,8 +146,8 @@ class MainActivity : Activity() {
             setPadding(2.dp, 15.dp, 0, 14.dp)
         })
         val box = card()
-        listOf("猫の手も借りたい" to "日语惯用语", "塞翁失马" to "中文成语",
-            "break the ice" to "英语习语", "大丈夫" to "中日同形词", "bank" to "一词多义").forEachIndexed { index, (word, hint) ->
+        listOf("手紙" to "中日同形词", "bank" to "一词多义", "猫の手も借りたい" to "日语惯用语",
+            "塞翁失马" to "中文成语", "break the ice" to "英语习语").forEachIndexed { index, (word, hint) ->
             if (index > 0) box.divider()
             box.addView(row().apply {
                 minimumHeight = 62.dp
@@ -145,7 +162,7 @@ class MainActivity : Activity() {
                 }
             })
         }
-        message(if (BuildConfig.FULL_LEXICON) "词库已内置，可离线查词。试试拼音、假名或英文原形。"
+        message(if (BuildConfig.FULL_LEXICON) "已内置离线词库，支持拼音和假名。"
                 else "示例版含基础词条和专题词卡。")
     }
 
@@ -156,11 +173,12 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun heading(title: String) {
+    private fun heading(title: String) = heading(label(title, 14, muted))
+
+    private fun heading(leading: View) {
         content.addView(row().apply {
-            addView(label(title, 14, muted).apply {
-                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
-            }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            leading.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            addView(leading, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(label(getString(R.string.online), 14, green, true).apply {
                 minimumHeight = 48.dp
                 gravity = Gravity.CENTER_VERTICAL
@@ -177,12 +195,159 @@ class MainActivity : Activity() {
             message("本地词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
             return
         }
-        heading(when {
-            results.exact -> "本地 · ${results.senses.size} 条结果"
-            results.baseForms.isNotEmpty() -> "可能的原形 · " + results.baseForms.joinToString("、")
-            else -> "前缀匹配 · 相关词"
+        if (!results.exact && results.baseForms.isEmpty()) {
+            heading("前缀匹配 · 相关词")
+            appendCards(results.senses, 0)
+            return
+        }
+        heading(viewTabs(results))
+        renderMeanings(results)
+    }
+
+    private fun viewTabs(results: Results): View {
+        val count = results.senses.size
+        return row().apply {
+            fun tab(title: String, all: Boolean) {
+                val active = detailed == all
+                addView(label(title, 15, if (active) green else muted, active).apply {
+                    isSelected = active
+                    gravity = Gravity.CENTER
+                    minimumHeight = 48.dp
+                    minimumWidth = 52.dp
+                    setPadding(8.dp, 0, 8.dp, 0)
+                    if (active) {
+                        setCompoundDrawablesWithIntrinsicBounds(null, null, null, GradientDrawable().apply {
+                            setColor(green)
+                            setSize(24.dp, 2.dp)
+                        })
+                        compoundDrawablePadding = 4.dp
+                        setPadding(8.dp, 6.dp, 8.dp, 0)
+                    } else {
+                        setBackgroundResource(android.R.drawable.list_selector_background)
+                        setOnClickListener {
+                            detailed = all
+                            scroll.scrollTo(0, 0)
+                            showResults(results)
+                        }
+                    }
+                })
+            }
+            tab("速览", false)
+            tab("全部 $count", true)
+        }
+    }
+
+    private fun renderMeanings(results: Results) {
+        if (results.baseForms.isNotEmpty()) {
+            content.addView(label("可能的原形 · " + results.baseForms.joinToString("、"), 14, muted)
+                .apply { setPadding(2.dp, 0, 0, 10.dp) })
+        }
+        if (detailed) {
+            appendCards(results.senses, 0)
+            return
+        }
+        val key = normalize(query.text.toString())
+        val pair = if (results.exact) contrasts[key] else null
+        if (pair != null) compareLanguages(pair) else summarize(key, results.senses.take(3))
+    }
+
+    private fun compareLanguages(pair: List<Usage>) {
+        val box = card()
+        pair.forEachIndexed { index, usage ->
+            if (index > 0) box.divider()
+            box.addView(row().apply {
+                setPadding(0, 12.dp, 0, 0)
+                val japanese = usage.language == "日语"
+                val tint = getColor(if (japanese) R.color.japanese else R.color.accent)
+                addView(label(usage.language, 14, tint, true).apply {
+                    setPadding(9.dp, 4.dp, 9.dp, 4.dp)
+                    background = GradientDrawable().apply {
+                        setColor(getColor(if (japanese) R.color.japanese_bg else R.color.chinese_bg))
+                        cornerRadius = 7.dp.toFloat()
+                    }
+                })
+                addView(label(usage.word + "   " + usage.reading, 16, muted).apply {
+                    setPadding(12.dp, 0, 0, 0)
+                    setTextIsSelectable(true)
+                })
+            })
+            box.addView(label(usage.meaning, 23, ink, true).apply {
+                setPadding(0, 10.dp, 0, 5.dp)
+                setTextIsSelectable(true)
+            })
+            box.addView(label(usage.example, 16, muted).apply {
+                setPadding(0, 0, 0, 16.dp)
+                setTextIsSelectable(true)
+            })
+        }
+    }
+
+    private fun summarize(key: String, senses: List<Sense>) {
+        val authored = senses.filter { it.authored }
+        val source = authored.sharedHead(key)
+        val box = card()
+        if (source != null) {
+            val first = authored.first()
+            box.translation(source.title, first.word(source), first.reading(source), 18)
+        }
+        val targets = Language.entries.filter { it != source }
+        senses.forEachIndexed { index, sense ->
+            if (index > 0 || source != null) box.divider()
+            if (!sense.authored) {
+                box.externalSummary(sense, key)
+                return@forEachIndexed
+            }
+            val primary = targets.first()
+            box.translation(primary.title, sense.word(primary), sense.reading(primary), 22, true)
+            box.addView(label(sense.label.substringAfter(" · "), 15, muted).apply {
+                setPadding(0, 0, 0, 3.dp)
+            })
+            for (other in targets.drop(1)) {
+                box.translation(other.title, sense.word(other), sense.reading(other), 17)
+            }
+        }
+    }
+
+    private fun LinearLayout.shortDefinition(title: String, body: String, source: Language) {
+        val tint = if (source == Language.JA) getColor(R.color.japanese) else green
+        addView(label(title, 13, tint, true).apply { setPadding(0, 11.dp, 0, 4.dp) })
+        addView(label(body, 18, ink).apply {
+            setPadding(0, 0, 0, 11.dp)
+            setTextIsSelectable(true)
+            maxLines = 3
+            ellipsize = TextUtils.TruncateAt.END
         })
-        appendCards(results.senses, 0)
+    }
+
+    private fun LinearLayout.externalSummary(sense: Sense, key: String) {
+        val direction = sense.direction(key)
+        if (direction != null) {
+            val (from, to) = direction
+            val qualifier = if (sense.id.startsWith("w")) sense.label.substringAfter(" · ")
+                .substringAfter(" · ", "") else ""
+            val title = from.title + " → " + to.title +
+                if (qualifier.isBlank()) "" else " · $qualifier"
+            shortDefinition(title, sense.word(to), from)
+            return
+        }
+        // Same-language Wiktionary entries store a definition in the secondary field.
+        if (sense.id.startsWith("wjj:") && normalize(sense.ja) == key) {
+            shortDefinition("日语释义", sense.kana, Language.JA)
+            return
+        }
+        if (sense.id.startsWith("wzz:") && normalize(sense.zh) == key) {
+            shortDefinition("中文释义", sense.pinyin, Language.ZH)
+            return
+        }
+        val network = sense.label.startsWith("WordNet")
+        val languages = Language.entries.filter { sense.word(it).isNotEmpty() }
+        val title = if (sense.id.startsWith("jm:")) "JMdict" else sense.label
+        addView(label(title, 13, muted, true).apply { setPadding(0, 9.dp, 0, 0) })
+        for (language in languages) {
+            // In WordNet these extra fields are long definitions, not pronunciations.
+            val extra = if (network && languages.size > 1) "" else sense.reading(language)
+            translation(language.title, sense.word(language), extra, 17, compact = true)
+        }
     }
 
     // Avoid constructing hundreds of views on the UI thread for a common reading.
@@ -203,11 +368,11 @@ class MainActivity : Activity() {
             val wiki = sense.id.substringBefore(':').takeIf { it in wikiSources }
             val source = wiki?.last()
             val japaneseFirst = sense.id.startsWith("jm:") || source == 'j'
-            if (japaneseFirst) box.translation("日", sense.ja, sense.kana)
-            if (source == 'e') box.translation("英", sense.en, sense.ipa)
-            box.translation("中", sense.zh, sense.pinyin)
-            if (source != 'e') box.translation("英", sense.en, sense.ipa)
-            if (!japaneseFirst) box.translation("日", sense.ja, sense.kana)
+            if (japaneseFirst) box.translation("日语", sense.ja, sense.kana)
+            if (source == 'e') box.translation("英语", sense.en, sense.ipa)
+            box.translation("中文", sense.zh, sense.pinyin)
+            if (source != 'e') box.translation("英语", sense.en, sense.ipa)
+            if (!japaneseFirst) box.translation("日语", sense.ja, sense.kana)
             if (wiki != null) {
                 val language = if (wiki[1] == 'z') "zh" else "ja"
                 val head = when (source) { 'j' -> sense.ja; 'e' -> sense.en; else -> sense.zh }
@@ -232,7 +397,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun LinearLayout.translation(language: String, word: String, reading: String) {
+    private fun LinearLayout.translation(language: String, word: String, reading: String,
+                                         size: Int = 20, bold: Boolean = false, compact: Boolean = false) {
         if (word.isEmpty()) return
         val text = SpannableStringBuilder(word)
         if (word != reading && reading.isNotEmpty()) {
@@ -242,8 +408,15 @@ class MainActivity : Activity() {
         }
         addView(row().apply {
             minimumHeight = 44.dp
-            addView(label(language, 13, muted), 35.dp, WRAP_CONTENT)
-            addView(label(text, 20, ink).apply { setTextIsSelectable(true) })
+            addView(label(language, 13, if (language == "日语") getColor(R.color.japanese) else green, true)
+                .apply { setPadding(0, 0, 12.dp, 0) })
+            addView(label(text, size, ink, bold).apply {
+                setTextIsSelectable(true)
+                if (compact) {
+                    maxLines = 3
+                    ellipsize = TextUtils.TruncateAt.END
+                }
+            }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         })
     }
 
