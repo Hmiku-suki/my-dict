@@ -1,0 +1,301 @@
+id	kind	zh	ja	kana	en	note	aliases
+v1001	日常口语	彼此彼此	お互い様	おたがいさま	it goes both ways	回应感谢或道歉，表示大家也都互相照应	お互いさま|お互い様です|we help each other out
+v1002	日常口语	说来也是	それもそうだね	それもそうだね	you have a point	听了对方的话，承认对方说得有道理	有道理|それもそうだ|that's a fair point
+v1003	日常口语	这就尴尬了	気まずいね	きまずいね	this is awkward	气氛突然变得令人不自在	好尴尬|きまずいな|that's awkward
+v1004	日常口语	是我想多了	考えすぎだった	かんがえすぎだった	I was overthinking it	发现自己把事情想复杂了	我想多了|考え過ぎだった|I read too much into it
+v1005	日常口语	我可没那个意思	そんなつもりじゃない	そんなつもりじゃない	I didn't mean it like that	对方误解了自己的意图时解释	我不是那个意思|そんなつもりじゃなかった|that's not what I meant
+v1006	日常口语	说到这个	そういえば	そういえば	now that you mention it	顺着刚才的话题想起另一件事	说起来|そう言えば|come to think of it
+v1007	日常口语	看你怎么想	考え方次第だよ	かんがえかたしだいだよ	it depends on how you look at it	同一件事换个角度也能有不同感受	看你怎么看|考え方次第|it depends on your perspective
+v1008	日常口语	下次一定	今度こそ	こんどこそ	next time for sure	这次没能做到，表示下次有决心做到	下回一定|こんどこそ
+v1009	日常口语	好险	危なかった	あぶなかった	that was close	差一点就出事，事后松了一口气	好险啊|あぶなかった|what a close call
+v1010	日常口语	来得正好	ちょうどいいところに来た	ちょうどいいところにきた	you're just in time	正需要对方时对方出现	你来得正好|丁度いいところに来た|perfect timing
+v1011	日常口语	说定了	約束だよ	やくそくだよ	it's a promise	双方约好一件事，提醒对方别忘记	一言为定|約束ね|we have a deal
+v1012	日常口语	真拿你没办法	しょうがないなあ	しょうがないなあ	what am I going to do with you	带着无奈或宠溺答应对方的请求	しょうがないな|しょうがないなぁ|真拿你没辙
+v1013	日常口语	别放在心上	気にすることないよ	きにすることないよ	it's nothing to worry about	宽慰为小事懊恼的朋友	不用在意|気にすることはないよ
+v1014	日常口语	轮到我了	私の番だ	わたしのばんだ	it's my turn	轮流做事时轮到自己	该我了|私の番です|my turn
+v1015	日常口语	这事交给我	私に任せて	わたしにまかせて	leave it to me	主动表示愿意负责处理	交给我吧|私にまかせて|you can count on me
+v1016	日常口语	我得走了	そろそろ行かないと	そろそろいかないと	I'd better get going	准备离开时委婉地结束谈话	我该走了|そろそろ行かなきゃ|I have to get going
+v1017	日常口语	我晚点再来	また後で来るね	またあとでくるね	I'll come back later	暂时离开并表示稍后再来	我待会儿再来|またあとで来るね
+v1018	日常口语	我马上回来	すぐ戻るね	すぐもどるね	I'll be right back	只离开一小会儿	马上回来|すぐ戻ります|be right back|BRB
+v1019	日常口语	我记错了	勘違いしてた	かんちがいしてた	I had it wrong	意识到先前理解错了或记岔了	我搞错了|勘違いしていた|I got mixed up
+v1020	日常口语	我说错了	言い間違えた	いいまちがえた	I misspoke	想表达的意思没变，刚才口误了	说错了|口误了|言いまちがえた
+v1021	日常口语	差不多就行了	ほどほどにね	ほどほどにね	don't overdo it	提醒对方做事有节制	适可而止吧|ほどほどに|keep it in moderation
+v1022	日常口语	你说了算	君が決めていいよ	きみがきめていいよ	it's your call	把决定权交给对方	听你的|你来决定|your call
+v1023	日常口语	别闹了	ふざけないで	ふざけないで	stop messing around	要求对方停止不合时宜的玩笑或胡闹	别胡闹|ふざけないでよ|quit fooling around
+v1024	日常口语	我就知道	やっぱりね	やっぱりね	I knew it	结果果然和自己预料的一样	果然如此|やっぱりな|just as I thought
+v1025	日常口语	真巧	奇遇ですね	きぐうですね	what a coincidence	意外相遇或发现共同点时的感叹	好巧啊|奇遇だね|what a coincidence!
+v1026	日常口语	越想越气	考えれば考えるほど腹が立つ	かんがえればかんがえるほどはらがたつ	the more I think about it, the angrier I get	事后反复回想，越来越生气	越想越生气|考えれば考えるほど腹がたつ
+v1027	日常口语	真没想到	まさかと思った	まさかとおもった	I could hardly believe it	事情出乎意料，一时难以相信	まさかと思ったよ|真是没想到
+v1028	日常口语	有点舍不得	ちょっと名残惜しい	ちょっとなごりおしい	I'm a little sad to leave	离别时依依不舍	有些留恋|名残惜しいな
+v1029	日常口语	总算赶上了	なんとか間に合った	なんとかまにあった	I just made it in time	差一点迟到，终于及时赶到	好歹赶上了|何とか間に合った|I made it just in time
+v1030	日常口语	饶了我吧	勘弁してよ	かんべんしてよ	give me a break	求对方饶了自己，带有无奈的语气	放我一马吧|勘弁して|give me a break!
+v1031	日常口语	别太当真	本気にしないで	ほんきにしないで	don't take it too seriously	提醒对方刚才说的是玩笑	别当真|本気にしないでね
+v1032	日常口语	你吓我一跳	びっくりしたよ	びっくりしたよ	you startled me	对方突然出现或说出惊人消息时说	吓我一跳|びっくりした|you scared me
+v1033	日常口语	总会有办法的	何とかなるよ	なんとかなるよ	we'll figure something out	遇到困难时安慰自己或别人	总有办法的|なんとかなる|it'll work out
+v1034	日常口语	太扫兴了	興ざめだね	きょうざめだね	what a buzzkill	本来兴致很高却被某件事情打断	真扫兴|興醒めだね|what a letdown
+v1035	日常口语	真是帮了大忙	本当に助かった	ほんとうにたすかった	that was a huge help	感谢对方解决了自己的燃眉之急	帮大忙了|本当に助かりました|you really helped me out
+v1036	日常口语	让我想想	ちょっと考えさせて	ちょっとかんがえさせて	let me think about it	需要一点时间再作决定	让我考虑一下|ちょっと考えさせてください
+v1037	日常口语	聊到哪儿了	どこまで話したっけ	どこまではなしたっけ	where were we	交谈中断后接着原先的话题	刚才说到哪了|どこまで話したっけ？|where were we?
+v1038	日常口语	我不是故意的	わざとじゃない	わざとじゃない	I didn't do it on purpose	失误后澄清并非有意为之	不是故意的|わざとじゃないよ|it was an accident
+v1039	生活场景	请问这是去车站的路吗	駅に行くにはこの道でいいですか	えきにいくにはこのみちでいいですか	is this the way to the station	向路人确认前往车站的方向	这是去车站的路吗|駅に行くにはこの道でいいですか？
+v1040	生活场景	哪站换乘	どの駅で乗り換えますか	どのえきでのりかえますか	which station do I change at	询问需要中途换车的车站	在哪站换车|どこで乗り換えますか|where do I transfer
+v1041	生活场景	这趟车停这站吗	この電車はこの駅に止まりますか	このでんしゃはこのえきにとまりますか	does this train stop at this station	指着路线图确认所乘列车是否停靠目标站	这班车停这站吗|この電車はこの駅に停まりますか
+v1042	生活场景	坐反了	反対方向に乗ってしまった	はんたいほうこうにのってしまった	I went the wrong way on the train	乘车后才发现方向相反	坐错方向了|逆方向に乗ってしまった
+v1043	生活场景	下一站下车	次の駅で降りる	つぎのえきでおりる	get off at the next station	乘坐列车时说明下车地点	下一站下|次の駅で降ります
+v1044	生活场景	单程票	片道切符	かたみちきっぷ	one-way ticket	只包含去程的车票	单程车票|片道きっぷ|one way ticket
+v1045	生活场景	往返票	往復切符	おうふくきっぷ	round-trip ticket	包含去程和返程的车票	来回票|往復きっぷ|round trip ticket|return ticket
+v1046	生活场景	错过末班车	終電を逃す	しゅうでんをのがす	miss the last train	因来晚了没坐上最后一班列车	没赶上末班车|終電に乗り遅れる|missed the last train
+v1047	生活场景	坐出租车	タクシーに乗る	たくしーにのる	take a taxi	乘出租车出行	打车|打的|take a cab
+v1048	生活场景	在这里停车就行	ここで降ろしてください	ここでおろしてください	please drop me off here	乘客请司机在此让自己下车	我在这里下车|请让我在这里下车|drop me off here
+v1049	生活场景	可以寄存行李吗	荷物を預けてもいいですか	にもつをあずけてもいいですか	can I leave my luggage here	问酒店或车站能否代为保管行李	能寄存行李吗|荷物を預かってもらえますか|can I store my bags here
+v1050	生活场景	我要办理入住	チェックインをお願いします	ちぇっくいんをおねがいします	I'd like to check in	到达酒店后向前台说明来意	办理入住|チェックインお願いします|I'd like to check in please
+v1051	生活场景	我要退房	チェックアウトをお願いします	ちぇっくあうとをおねがいします	I'd like to check out	离开酒店前到前台办理退房手续	办理退房|チェックアウトお願いします|I'd like to check out please
+v1052	生活场景	有空房吗	空いている部屋はありますか	あいているへやはありますか	do you have any vacancies	向旅馆询问还有没有可供入住的房间	还有房间吗|空室はありますか|do you have any rooms available
+v1053	生活场景	请给我菜单	メニューをください	めにゅーをください	could I have the menu	在餐馆请服务员拿来菜单	给我一份菜单|メニューをお願いします|can I see the menu
+v1054	生活场景	我已经点过了	もう注文しました	もうちゅうもんしました	I've already ordered	告知服务员自己已经点好了菜	已经点好了|もう注文した|I already ordered
+v1055	生活场景	不要放香菜	パクチー抜きでお願いします	ぱくちーぬきでおねがいします	no cilantro, please	点餐时请店家去掉香菜	不要香菜|パクチー抜きで|no cilantro please|no coriander please
+v1056	生活场景	不要冰	氷なしでお願いします	こおりなしでおねがいします	no ice, please	点冷饮时要求不加冰块	去冰|氷抜きで|no ice please|no ice
+v1057	生活场景	我对花生过敏	ピーナッツアレルギーがあります	ぴーなっつあれるぎーがあります	I'm allergic to peanuts	向餐馆或医护人员说明自己的食物过敏情况	花生过敏|ピーナッツアレルギーです|I have a peanut allergy
+v1058	生活场景	再来一碗饭	ご飯のおかわりをお願いします	ごはんのおかわりをおねがいします	another bowl of rice, please	吃完一碗米饭后请求添饭	再添一碗饭|ご飯をおかわりしたいです|another bowl of rice please
+v1059	生活场景	请分开结账	別々にお会計をお願いします	べつべつにおかいけいをおねがいします	separate checks, please	一桌客人请店员分别收款	分开结账|お会計は別々で|separate checks please
+v1060	生活场景	可以试穿吗	試着してもいいですか	しちゃくしてもいいですか	can I try this on	在服装店询问能不能先试一下	能试穿吗|試着できますか|may I try this on
+v1061	生活场景	有大一号的吗	もう一つ大きいサイズはありますか	もうひとつおおきいさいずはありますか	do you have this in a larger size	买衣服或鞋时想换大一码	有大一码的吗|ワンサイズ上はありますか|do you have a bigger size
+v1062	生活场景	能便宜一点吗	少し安くしてもらえますか	すこしやすくしてもらえますか	can you lower the price a little	买东西时与卖家商量价格	便宜点可以吗|もう少し安くなりますか|could you give me a discount
+v1063	生活场景	不用袋子	袋は要りません	ふくろはいりません	I don't need a bag	结账时婉拒购物袋	不要袋子|袋はいりません|no bag thanks
+v1064	生活场景	请给我收据	領収書をお願いします	りょうしゅうしょをおねがいします	could I have a receipt	付款后索取用于报销等用途的收据	请开收据|領収書をください|can I get a receipt
+v1065	生活场景	我想退货	返品したいです	へんぴんしたいです	I'd like to return this	向店员提出退回已购商品	我要退货|返品したい|I want to return this
+v1066	生活场景	落东西了	忘れ物をした	わすれものをした	I left something behind	离开后发现有物品没带走	忘拿东西了|忘れ物をしました|I've left something behind
+v1067	生活场景	手机没电了	スマホの充電が切れた	すまほのじゅうでんがきれた	my phone died	手机因为电池耗尽而关机	手机没电|スマホの電池が切れた|my phone is out of battery
+v1068	生活场景	这里有无线网吗	ここでワイファイは使えますか	ここでわいふぁいはつかえますか	is there Wi-Fi here	询问店内或住处能否使用无线网络	这里有WiFi吗|ここはWi-Fiが使えますか|is there wifi here
+v1069	生活场景	我能借用一下洗手间吗	お手洗いをお借りしてもいいですか	おてあらいをおかりしてもいいですか	may I use the restroom	在别人的场所礼貌地请求用洗手间	能借用厕所吗|トイレをお借りしてもいいですか|may I use the bathroom
+v1070	生活场景	请帮我叫救护车	救急車を呼んでください	きゅうきゅうしゃをよんでください	please call an ambulance	紧急情况下请求旁人呼叫急救服务	叫救护车|救急車を呼んで|call an ambulance
+v1071	生活场景	我从昨天开始发烧	昨日から熱があります	きのうからねつがあります	I've had a fever since yesterday	就医时说明发热从什么时候开始	从昨天开始发烧|昨日から熱がある
+v1072	生活场景	有点头晕	少しめまいがします	すこしめまいがします	I feel a little dizzy	说明自己感到眩晕	我有点头晕|少し目眩がします|I'm a bit dizzy
+v1073	生活场景	附近有药店吗	近くに薬局はありますか	ちかくにやっきょくはありますか	is there a pharmacy nearby	询问附近能否找到药房	附近有药房吗|近くに薬局がありますか|is there a drugstore nearby
+v1074	职场敬语	冒昧打扰了	突然のご連絡失礼いたします	とつぜんのごれんらくしつれいいたします	I apologize for contacting you out of the blue	初次联系或突然致信时的礼貌开场白	冒昧联系您|突然のご連絡失礼します|sorry to contact you out of the blue
+v1075	职场敬语	感谢您及时回复	早速のご返信ありがとうございます	さっそくのごへんしんありがとうございます	thank you for your prompt reply	对方很快回信时表示感谢	感谢您的快速回复|早速のご返信ありがとうございます。|thanks for getting back to me so quickly
+v1076	职场敬语	抱歉回复晚了	返信が遅くなり申し訳ございません	へんしんがおそくなりもうしわけございません	I apologize for the delayed response	回信较迟时先向对方致歉	抱歉回晚了|返信が遅くなってすみません|sorry for the late reply
+v1077	职场敬语	百忙之中打扰您	お忙しいところ恐れ入ります	おいそがしいところおそれいります	I'm sorry to trouble you when you're busy	向忙碌的客户或同事提出请求前的客套话	您这么忙还打扰您|お忙しいところ恐縮ですが
+v1078	职场敬语	方便说几句吗	今、お時間を少しいただけますか	いまおじかんをすこしいただけますか	do you have a moment	礼貌询问对方现在能否抽空交谈	现在方便吗|今お時間よろしいでしょうか|could I have a moment of your time
+v1079	职场敬语	请问怎么称呼您	お名前を伺ってもよろしいでしょうか	おなまえをうかがってもよろしいでしょうか	may I have your name	在电话或接待中礼貌地询问对方姓名	请问您贵姓|お名前をお伺いしてもよろしいですか|may I ask your name
+v1080	职场敬语	请问哪位	どちら様でしょうか	どちらさまでしょうか	may I ask who's calling	接电话时礼貌地询问来电者身份	请问您是哪位|どちらさまですか|who's calling please
+v1081	职场敬语	请稍等不要挂断	そのまま少々お待ちください	そのまましょうしょうおまちください	please hold the line	电话转接或查资料时请对方在线等候	请不要挂断|そのまま少々お待ち下さい|please hold
+v1082	职场敬语	他现在不在座位上	ただいま席を外しております	ただいませきをはずしております	he's away from his desk at the moment	代接电话时说明要找的人暂时离席，日语不限定性别	目前暂时离席|ただいま席を外しています|she's away from her desk at the moment
+v1083	职场敬语	稍后给您回电	折り返しお電話いたします	おりかえしおでんわいたします	I'll call you back shortly	告知来电者过一会儿再打给他	稍后回电|折り返しお電話します|I'll return your call shortly
+v1084	职场敬语	需要帮您转告吗	伝言を承りましょうか	でんごんをうけたまわりましょうか	may I take a message	代接电话时询问对方是否有话要留	需要留言吗|ご伝言を承りましょうか|can I take a message
+v1085	职场敬语	感谢您的理解	ご理解いただきありがとうございます	ごりかいいただきありがとうございます	thank you for your understanding	向体谅特殊情况的客户或同事道谢	谢谢理解|ご理解ありがとうございます|thanks for understanding
+v1086	职场敬语	给您添麻烦了	ご迷惑をおかけしました	ごめいわくをおかけしました	I'm sorry for the inconvenience	因自己的行为给对方带来不便时致歉	给您造成了不便|ご迷惑をおかけして申し訳ございません|sorry for the inconvenience
+v1087	职场敬语	恭候您的回复	ご返信をお待ちしております	ごへんしんをおまちしております	I look forward to your reply	在邮件结尾表示期待收到回信	期待您的回复|ご返事をお待ちしております|I look forward to hearing from you
+v1088	职场敬语	无须回复	ご返信には及びません	ごへんしんにはおよびません	no reply is necessary	通知或致谢时礼貌地说明不必回信	无需回复|不用回复|返信不要です|no reply needed
+v1089	职场敬语	请查收附件	添付ファイルをご確認ください	てんぷふぁいるをごかくにんください	please check the attachment	提醒收件人查看随邮件发送的文件	请查看附件|添付資料をご確認ください|please see the attachment
+v1090	职场敬语	请查收	ご査収ください	ごさしゅうください	please review the enclosed materials	附送文件或款项时请对方核查并接收	请核收|ご査収のほどよろしくお願いいたします|ご査収下さい
+v1091	职场敬语	仅供参考	ご参考までに	ごさんこうまでに	for your reference	附上背景资料，供对方酌情参考	供您参考|参考までに|for reference only
+v1092	职场敬语	如有疑问请随时联系	ご不明な点がございましたらお気軽にご連絡ください	ごふめいなてんがございましたらおきがるにごれんらくください	please feel free to contact me with any questions	商务邮件末尾邀请对方继续咨询	有问题请随时联系|ご不明な点がございましたらご連絡ください
+v1093	职场敬语	我确认后再联系您	確認のうえご連絡いたします	かくにんのうえごれんらくいたします	I'll check and get back to you	需要核实情况后才能答复	确认后回复您|確認の上ご連絡いたします|確認してからご連絡します|let me check and get back to you
+v1094	职场敬语	我回去研究一下	一度持ち帰って検討します	いちどもちかえってけんとうします	I'll take this back for consideration	会议中保留意见，准备回去和团队讨论	带回去讨论|持ち帰って検討いたします
+v1095	职场敬语	我会尽快处理	早急に対応いたします	そうきゅうにたいおういたします	I'll take care of it as soon as possible	承诺优先处理反馈的问题	尽快处理|さっきゅうにたいおういたします|早急に対応します
+v1096	职场敬语	请告知您方便的时间	ご都合のよい日時をお知らせください	ごつごうのよいにちじをおしらせください	please let me know when you're available	安排会面前询问对方有空的日期和时间	请告知您的空闲时间|ご都合の良い日時をお知らせください
+v1097	职场敬语	可以改天吗	別の日に変更してもよろしいでしょうか	べつのひにへんこうしてもよろしいでしょうか	could we reschedule for another day	已定的日期不合适时提出更改	可以改期吗|別の日でもよろしいでしょうか|could we move this to another day
+v1098	职场敬语	会议延期	会議を延期する	かいぎをえんきする	postpone the meeting	把原定会议推迟到以后召开	推迟会议|会議を先延ばしにする|put off the meeting
+v1099	职场敬语	把会议提前	会議を前倒しする	かいぎをまえだおしする	move the meeting up	把会议改到更早的时间	会议提前|会議を早める|bring the meeting forward
+v1100	职场敬语	您那边能听见吗	こちらの声は聞こえますか	こちらのこえはきこえますか	can you hear me	视频会议开始时确认声音是否正常	听得到吗|聞こえますか|can you hear me?
+v1101	职场敬语	您开了静音	マイクがミュートになっています	まいくがみゅーとになっています	you're on mute	提醒远程会议中的发言人打开麦克风	你的麦克风静音了|ミュートになっています|your microphone is muted
+v1102	职场敬语	我来共享屏幕	画面を共有します	がめんをきょうゆうします	I'll share my screen	视频会议中向其他人展示自己的屏幕	共享屏幕|画面共有します|share my screen
+v1103	职场敬语	今后也请多多关照	今後ともよろしくお願いいたします	こんごともよろしくおねがいいたします	I look forward to our continued cooperation	写信或会谈结束时表达继续合作的愿望	今后请多关照|今後ともよろしくお願いします|引き続きよろしくお願いいたします
+v1104	网络用语	已读不回	既読スルー	きどくするー	leave someone on read	聊天软件显示对方已经看过消息，却一直没有回复	已讀不回|既読スルーする|既読無視|きどくむし|left on read|leave me on read|left me on read|leave somebody on read
+v1105	网络用语	一直没读消息	未読スルー	みどくするー	leave a message unread	收到消息后迟迟不点开阅读	未读不回|未読無視|みどくむし|leave someone on delivered
+v1106	网络用语	秒回	即レスする	そくれすする	reply instantly	收到消息后马上回复	秒回消息|即レス|instant reply|reply right away
+v1107	网络用语	撤回消息	メッセージの送信を取り消す	めっせーじのそうしんをとりけす	unsend a message	将自己刚发出的聊天消息撤回	撤回信息|送信を取り消す|unsend a text
+v1108	网络用语	拉黑某人	相手をブロックする	あいてをぶろっくする	block someone	在社交平台阻止对方继续联系自己	拉黑|ブロックする|block somebody
+v1109	网络用语	取消关注	フォローを外す	ふぉろーをはずす	unfollow someone	停止在个人动态里订阅某人的更新	取关|フォローを解除する|unfollow somebody
+v1110	网络用语	互相关注	相互フォロー	そうごふぉろー	follow each other	两名用户分别关注了对方的账号	互关|相互フォローする|mutual follow
+v1111	网络用语	只看不发言	見る専	みるせん	just lurking	在群聊或社区里只浏览内容，很少参与讨论	潜水不发言|只看不说|見るだけの人|lurk in a chat
+v1112	网络用语	给个赞	いいねを押して	いいねをおして	hit the like button	请观看者给帖子或视频点赞	点个赞|いいねして|give it a like
+v1113	网络用语	私信我	ダイレクトメッセージを送って	だいれくとめっせーじをおくって	send me a direct message	请对方转到私下聊天	私聊我|DMして|DMください|DM me
+v1114	网络用语	发错群了	送るグループを間違えた	おくるぐるーぷをまちがえた	I sent it to the wrong group chat	误把消息发到了别的群聊里	发错群|グループを間違えた|wrong group chat
+v1115	网络用语	群里刷屏	連投でチャットを埋める	れんとうでちゃっとをうめる	flood the chat	连续发送大量消息，占满聊天窗口	刷屏|連投で埋める|spam the chat
+v1116	网络用语	发帖	投稿する	とうこうする	make a post	在社交平台或论坛上公开发布内容	发帖子|ポストする|post online
+v1117	网络用语	开直播	ライブ配信を始める	らいぶはいしんをはじめる	go live	开始实时播送画面或声音	开始直播|配信を始める|start a livestream
+v1118	网络用语	上热搜	トレンド入りする	とれんどいりする	start trending	话题登上社交平台的热门榜单	登上热搜|トレンド入り|trend on social media
+v1119	网络用语	在网上火了	ネットでバズった	ねっとでばずった	it went viral online	某个帖子或视频在短时间内大量传播	火遍全网|バズった|went viral|go viral
+v1120	网络用语	别剧透	ネタバレしないで	ねたばれしないで	no spoilers, please	请对方别提前说出剧情或结局	不要剧透|ネタバレ禁止|no spoilers|don't spoil it
+v1121	网络用语	一口气看完	一気見する	いっきみする	binge-watch	连续看完一整季剧或多集动画	一口气刷完|一気見|binge watch|binge-watch a series
+v1122	网络用语	追番	毎週アニメを追う	まいしゅうあにめをおう	follow an anime as it airs	随着动画连载持续观看最新一集	每周追番|アニメを追う|watch an anime weekly
+v1123	网络用语	补番	見逃したアニメをまとめて見る	みのがしたあにめをまとめてみる	catch up on an anime	把之前错过的几集动画补看完	补动画|アニメをまとめて見る|catch up on anime
+v1124	网络用语	社交账号被盗	アカウントを乗っ取られた	あかうんとをのっとられた	my account was taken over	说明账号落入他人控制	账号被盗|アカウントが乗っ取られた|my account was hacked
+v1125	网络用语	网速很慢	ネットが遅い	ねっとがおそい	the internet is slow	网页加载或下载速度明显变慢	网太慢了|回線が遅い|slow internet
+v1126	网络用语	信号不好	電波が悪い	でんぱがわるい	the signal is weak	移动网络接收不稳定	信号差|電波が弱い|bad reception
+v1127	网络用语	截图发给我	スクショを送って	すくしょをおくって	send me a screenshot	请对方将屏幕上的内容截成图片发过来	给我发个截图|スクリーンショットを送って|send a screenshot
+v1128	网络用语	把链接发给我	リンクを送って	りんくをおくって	send me the link	请对方分享网页或其他资源的网址	发个链接|URLを送って|send me a link
+v1129	网络用语	笑死我了	めっちゃ笑った	めっちゃわらった	I'm dying laughing	夸张地表示某事非常好笑	笑死了|爆笑した|I'm cracking up
+v1130	网络用语	太真实了	わかりすぎる	わかりすぎる	that's so relatable	看到和自己经历很像的内容而产生强烈共鸣	太有共鸣了|分かりすぎる|so relatable
+v1131	网络用语	这就是我	これ完全に私だ	これかんぜんにわたしだ	this is so me	某个描述和自己的习惯或性格很像	这不就是我吗|これ完全に私|that's so me
+v1132	游戏用语	组队吗	一緒にチームを組まない？	いっしょにちーむをくまない	want to team up	邀请朋友在游戏中组成一队	一起组队吗|一緒にチームを組まない|チームを組まない？|wanna team up|want to team up?
+v1133	游戏用语	再来一局	もう一戦やろう	もういっせんやろう	let's play one more round	对局结束时提议再玩一次	再开一把|もう一戦|one more round|one more game
+v1134	游戏用语	我掉线了	回線が切れた	かいせんがきれた	I got disconnected	联机时网络中断导致离开游戏	我断线了|接続が切れた|I disconnected
+v1135	游戏用语	游戏卡顿	ゲームがカクつく	げーむがかくつく	the game is stuttering	游戏画面不连贯，一顿一顿地播放	游戏一卡一卡的|ゲームがカクカクする|game stutter
+v1136	游戏用语	延迟很高	ラグがひどい	らぐがひどい	the lag is terrible	网络延迟导致操作很久才得到响应	太卡了|ラグい|high ping|bad lag
+v1137	游戏用语	匹配不到人	マッチングしない	まっちんぐしない	I can't find a match	游戏排队很久仍凑不齐对手或队友	排不到人|なかなかマッチしない|can't get a match
+v1138	游戏用语	掩护我	援護して	えんごして	cover me	请求游戏队友在自己行动时提供支持	帮我掩护|援護を頼む|give me cover
+v1139	游戏用语	帮我回血	回復して	かいふくして	heal me	请求队友帮助恢复角色生命值	奶我一下|回復お願い|I need healing
+v1140	游戏用语	技能冷却中	スキルがクールダウン中	すきるがくーるだうんちゅう	the ability is on cooldown	刚使用的技能暂时无法再次发动	技能还没好|クールタイム中|on cooldown
+v1141	游戏用语	先存个档	先にセーブしよう	さきにせーぶしよう	let's save first	继续游戏前先保存当前进度	先存档|先にセーブする|save the game first
+v1142	游戏用语	刷经验值	経験値を稼ぐ	けいけんちをかせぐ	grind for experience points	反复参加游戏活动来获取升级所需的经验值	刷经验|経験値稼ぎ|farm XP|grind XP
+v1143	游戏用语	打通关了	ゲームをクリアした	げーむをくりあした	I beat the game	完成游戏的主要关卡或剧情	通关了|クリアした|finished the game
+v1144	游戏用语	不花钱玩游戏	無課金で遊ぶ	むかきんであそぶ	play without spending money	不购买付费道具或其他游戏内商品	零氪|无氪|無課金プレイ|play without paying
+v1145	游戏用语	玩得漂亮	ナイスプレイ	ないすぷれい	nice play	称赞队友刚才的精彩操作	好操作|ナイスプレー|well played|nice move
+v1146	游戏用语	这局打得好	いい試合だった	いいしあいだった	good game	对局结束时向队友或对手表示肯定	这场打得不错|いい試合でした|gg
+v1147	日语惯用语	察言观色	空気を読む	くうきをよむ	read the room	留意现场气氛和别人没有明说的意思	察言觀色|看气氛|空気をよむ|read the mood
+v1148	日语惯用语	手头拮据	懐が寂しい	ふところがさびしい	be short of cash	眼下手边没有多少钱可用	手头紧|懐がさびしい|short on cash
+v1149	日语惯用语	难以应付	手に負えない	てにおえない	be more than one can handle	事情或人已经超出自己的应付能力	应付不来|手におえない|too much to handle
+v1150	日语惯用语	没办法插手	手が出せない	てがだせない	be unable to get involved	因条件限制而无法采取行动	无法插手|手を出せない
+v1151	日语惯用语	敷衍了事	お茶を濁す	おちゃをにごす	give a noncommittal answer	用模棱两可的话暂时敷衍过去	含糊其辞|お茶をにごす|dodge the question
+v1152	日语惯用语	别有用心	下心がある	したごころがある	have an ulterior motive	表面理由之外还藏着自己的企图	另有所图|下心あり|have a hidden agenda
+v1153	日语惯用语	使眼色	目配せする	めくばせする	signal with one's eyes	不用说话，用眼神向别人示意	递眼色|目くばせする|give someone a look
+v1154	日语惯用语	有两下子	なかなかやる	なかなかやる	be pretty good at it	用略带惊讶的口气肯定对方的本领	真有两下子|なかなかやるね|not bad at all
+v1155	日语惯用语	见好就收	いいところで切り上げる	いいところできりあげる	quit while you're ahead	趁形势有利时适可而止	适时收手|いい所で切り上げる
+v1156	日语惯用语	直言不讳	歯に衣着せぬ	はにきぬきせぬ	not mince one's words	说话直截了当，不加掩饰	快言快语|歯に衣着せない|not mince words
+v1157	日语惯用语	动不动就发火	頭に血が上りやすい	あたまにちがのぼりやすい	be quick to lose one's temper	形容容易激动生气的性格	容易上火发脾气|頭に血がのぼりやすい|have a short fuse
+v1158	日语惯用语	信口胡诌	口から出まかせ	くちからでまかせ	make things up off the top of one's head	没根据地信口胡说，不宜当真	信口开河|口からでまかせ|make things up as one goes
+v1159	日语惯用语	反应快	頭の回転が速い	あたまのかいてんがはやい	be quick on the uptake	很快理解情况并作出反应	脑子转得快|頭の回転が早い|be quick-witted
+v1160	日语惯用语	放下心来	胸をなで下ろす	むねをなでおろす	breathe a sigh of relief	担心的事情平安解决后松了一口气	松一口气|胸を撫で下ろす|胸をなでおろす|heave a sigh of relief
+v1161	日语惯用语	出手相助	一肌脱ぐ	ひとはだぬぐ	go out of one's way to help	主动出力帮助有困难的人	主动出力|ひと肌脱ぐ|lend a helping hand
+v1162	日语惯用语	十分投缘	馬が合う	うまがあう	hit it off	彼此性情相投，容易相处	合得来|脾气相投|ウマが合う|get along well
+v1163	日语惯用语	开不了口	言い出せない	いいだせない	can't bring oneself to say it	有话想说，却因顾虑无法开口	难以启齿|言いだせない
+v1164	日语惯用语	摆架子	偉そうにする	えらそうにする	put on airs	故意表现得高人一等	装腔作势|えらそうにする|act superior
+v1165	日语惯用语	一听就懂	話が早い	はなしがはやい	be quick to understand	对方一点就通，事情很快能谈妥	一点就通|話がはやい
+v1166	日语惯用语	浑身不自在	居心地が悪い	いごこちがわるい	feel out of place	待在某个场合感到不自在	待着不舒服|居心地がわるい|feel uncomfortable there
+v1167	日语惯用语	体贴周到	気が利く	きがきく	be thoughtful and attentive	能预先想到别人的需要并适时帮忙	很会来事|気がきく|be considerate
+v1168	日语惯用语	眼光好	見る目がある	みるめがある	have a good eye	善于鉴别人的才干或事物的好坏	有眼光|人を見る目がある|have good judgment
+v1169	日语惯用语	不分青红皂白	頭ごなしに	あたまごなしに	without hearing someone out	还没听完对方解释就一味斥责或否定	劈头盖脸地|頭ごなし|without listening to the other side
+v1170	日语惯用语	被人牵着鼻子走	相手の言いなりになる	あいてのいいなりになる	let someone lead you by the nose	没有自己的主张，一切听从别人安排	任人摆布|人の言いなりになる
+v1171	日语惯用语	吃了苦头	痛い目にあった	いたいめにあった	learned the hard way	亲身经历不好的后果，受到教训	吃了亏|痛い目に遭った|learnt the hard way
+v1172	日语惯用语	认真倾听	耳を傾ける	みみをかたむける	listen attentively	愿意认真倾听对方的意见	侧耳倾听|耳をかたむける|lend an ear
+v1173	四字熟语	异口同声	異口同音	いくどうおん	in unison	许多人不约而同说出同样的话	異口同聲|异口同音|with one voice
+v1174	四字熟语	日新月异	日進月歩	にっしんげっぽ	make rapid progress	形容进步或发展非常迅速	一日千里|日新月異|by leaps and bounds
+v1175	四字熟语	优柔寡断	優柔不断	ゆうじゅうふだん	be indecisive	面对选择时犹豫不定，迟迟做不了决定	犹豫不决|優柔寡斷|indecisive
+v1176	四字熟语	一心一意	一心不乱	いっしんふらん	with undivided attention	专注于一件事，心无旁骛	一心不乱|专心致志|wholeheartedly
+v1177	四字熟语	自相矛盾	自己矛盾	じこむじゅん	self-contradiction	自己的说法或行为前后不相容	自我矛盾|self contradiction|contradict oneself
+v1178	四字熟语	自由自在	自由自在	じゆうじざい	as freely as one likes	行动或运用某种本领时不受拘束	随心所欲|at will
+v1179	成语	万事休矣	万事休す	ばんじきゅうす	all is lost	已无计可施，事情无法挽回	萬事休矣|it's all over
+v1180	成语	似曾相识	既視感	きしかん	déjà vu	眼前情景仿佛以前经历过的感觉	既视感|既視感がある|deja vu
+v1181	四字熟语	一网打尽	一網打尽	いちもうだじん	catch them all in one sweep	把要捕捉或搜集的对象一次全部拿下	一網打盡|一網打尽にする|in one fell swoop
+v1182	四字熟语	始终如一	首尾一貫	しゅびいっかん	consistent from start to finish	从开始到结束，方针或说法保持一致	首尾一贯|始終如一|首尾一貫する
+v1183	四字熟语	焕然一新	面目一新	めんもくいっしん	take on a completely new look	面貌发生很大变化，令人耳目一新	煥然一新|めんぼくいっしん|a fresh new look
+v1184	成语	心神不宁	落ち着かない	おちつかない	feel ill at ease	心里不安定，无法平静下来	心神不寧|落ち着かない気持ち
+v1185	四字熟语	相辅相成	相互補完	そうごほかん	complement each other	双方彼此补充，共同发挥作用	相互补充|相互補完する|be mutually complementary
+v1186	成语	保持平常心	平常心を保つ	へいじょうしんをたもつ	keep a level head	紧张的场合也尽量保持平常的心态	平常心|平常心をたもつ
+v1187	四字熟语	天真烂漫	天真爛漫	てんしんらんまん	innocent and carefree	性情纯真自然，没有矫饰	天真爛漫|天真らんまん|guileless and innocent
+v1188	四字熟语	慌作一团	右往左往	うおうさおう	run around in confusion	因慌乱而没头没脑地东奔西跑	慌乱奔走|右往左往する|rush about in confusion
+v1189	四字熟语	一喜一忧	一喜一憂	いっきいちゆう	alternate between joy and worry	随着情况的变化，时而高兴时而担心	一喜一憂|一喜一憂する
+v1190	四字熟语	千钧一发	危機一髪	ききいっぱつ	a very close call	危险就在眼前，险些酿成事故	千鈞一髮|危机一发|a narrow escape
+v1191	歇后语	八仙过海，各显神通	それぞれが得意技を発揮する	それぞれがとくいわざをはっきする	everyone shows what they can do	用八仙各显本领的故事，比喻每个人各有妙招	八仙过海|八仙过海各显神通|八仙过海——各显神通|八仙過海，各顯神通
+v1192	歇后语	竹篮打水，一场空	骨折り損のくたびれもうけ	ほねおりぞんのくたびれもうけ	all that work for nothing	费了很多力气，最后却一无所获	竹篮打水|竹篮打水一场空|竹篮打水——一场空|骨折り損のくたびれ儲け|all in vain
+v1193	歇后语	哑巴吃黄连，有苦说不出	つらくても口に出せない	つらくてもくちにだせない	suffer in silence	明明受了委屈，却有难言之隐	哑巴吃黄连|哑巴吃黄连有苦说不出|哑巴吃黄连——有苦说不出|有苦说不出
+v1194	歇后语	泥菩萨过河，自身难保	自分の身を守るのがやっとだ	じぶんのみをまもるのがやっとだ	barely able to save oneself	自己尚且处境危险，顾不上帮助别人	泥菩萨过河|泥菩萨过河自身难保|泥菩萨过河——自身难保|自身难保
+v1195	歇后语	擀面杖吹火，一窍不通	まるでわからない	まるでわからない	not have a clue	擀面杖没有孔，借此形容对一件事完全不懂	擀面杖吹火|擀面杖吹火一窍不通|擀面杖吹火——一窍不通|一窍不通|まるで分からない
+v1196	歇后语	外甥打灯笼，照旧	相変わらずだ	あいかわらずだ	same as before	借照舅与照旧的谐音，表示仍和从前一样	外甥打灯笼|外甥打灯笼照旧|外甥打灯笼——照旧|外甥打灯笼照舅|相変わらず|same as always
+v1197	歇后语	小葱拌豆腐，一清二白	潔白でやましいところがない	けっぱくでやましいところがない	have a completely clear conscience	借一青二白的谐音，形容清白坦荡	小葱拌豆腐|小葱拌豆腐一清二白|小葱拌豆腐——一清二白|一清二白
+v1198	歇后语	黄鼠狼给鸡拜年，没安好心	親切を装って悪だくみをする	しんせつをよそおってわるだくみをする	pretend to be kind while plotting harm	表面上很殷勤，实际上另有恶意	黄鼠狼给鸡拜年|黄鼠狼给鸡拜年没安好心|黄鼠狼给鸡拜年——没安好心|没安好心
+v1199	歇后语	十五个吊桶打水，七上八下	気が気でない	きがきでない	be on tenterhooks	形容内心忐忑，坐立不安	十五个吊桶打水|十五个吊桶打水七上八下|十五个吊桶打水——七上八下|七上八下
+v1200	歇后语	骑驴看唱本，走着瞧	今に見ていろ	いまにみていろ	just you wait and see	让对方等着看结果，往往带点不服气	骑驴看唱本|骑驴看唱本走着瞧|骑驴看唱本——走着瞧|走着瞧|今に見てろ
+v1201	歇后语	猫哭耗子，假慈悲	うわべだけの同情	うわべだけのどうじょう	shed crocodile tears	假装同情受害者，其实并不真心	猫哭耗子|猫哭耗子假慈悲|猫哭耗子——假慈悲|猫哭老鼠|crocodile tears
+v1202	歇后语	和尚打伞，无法无天	法も何もあったものではない	ほうもなにもあったものではない	show no regard for law or order	借无发无天的谐音，批评人肆无忌惮	和尚打伞|和尚打伞无法无天|和尚打伞——无法无天|无法无天
+v1203	中文惯用语	背黑锅	ぬれぎぬを着せられる	ぬれぎぬをきせられる	take the blame for someone else	替别人承担本不属于自己的过错	替人背锅|背锅|濡れ衣を着せられる|take the fall for someone
+v1204	中文惯用语	划水	仕事中にサボる	しごとちゅうにさぼる	slack off at work	工作时偷懒，常用于口语或网络	上班摸鱼|摸鱼|仕事をサボる
+v1205	中文惯用语	打圆场	その場を取りなす	そのばをとりなす	smooth things over	设法缓和冲突，免得场面尴尬	出来打圆场|その場を取り成す
+v1206	中文惯用语	兜圈子	遠回しに話す	とおまわしにはなす	beat around the bush	说话绕来绕去，不直接谈正题	绕圈子|拐弯抹角|beat about the bush
+v1207	中文惯用语	开小差	上の空になる	うわのそらになる	let one's mind wander	听课或工作时走神，注意力跑到了别处	走神|上の空|zone out
+v1208	中文惯用语	当耳旁风	聞き流す	ききながす	let it go in one ear and out the other	听了别人的忠告却不放在心上	当成耳边风|左耳进右耳出|聞きながす
+v1209	中文惯用语	卖关子	もったいぶる	もったいぶる	keep someone in suspense	故意不把关键信息说出来，吊人胃口	吊人胃口|勿体ぶる
+v1210	中文惯用语	吹牛皮	大ぼらを吹く	おおぼらをふく	tell tall tales	夸大事实，吹嘘自己的本领	吹牛|吹大牛|大法螺を吹く
+v1211	中文惯用语	拍马屁	ごまをする	ごまをする	butter someone up	为讨好对方而说奉承话，带贬义	溜须拍马|胡麻をする|suck up to someone
+v1212	中文惯用语	下马威	最初に相手を威圧する	さいしょにあいてをいあつする	intimidate someone from the start	一开始就摆出强势姿态，让对方不敢轻视	给个下马威|最初に威圧する
+v1213	中文惯用语	打水漂	無駄になる	むだになる	go down the drain	投入的金钱或精力没有得到回报	钱打水漂了|付诸东流|むだになる
+v1214	中文惯用语	放下架子	気取るのをやめる	きどるのをやめる	stop putting on airs	不再端着身份，平等地与人相处	放下身段|気取らない
+v1215	中文惯用语	给台阶下	相手の顔を立てる	あいてのかおをたてる	give someone a way to save face	给对方体面地退出尴尬处境的机会	给个台阶下|顔を立てる|help someone save face
+v1216	中文惯用语	钻牛角尖	一つのことにこだわりすぎる	ひとつのことにこだわりすぎる	get hung up on one thing	对一个细节过分纠结，想不出别的办法	钻死胡同|こだわりすぎる
+v1217	中文惯用语	铁饭碗	安定した職	あんていしたしょく	a secure job	比喻收入稳定、不容易失去的工作	鐵飯碗|安定した仕事|an iron rice bowl
+v1218	中文惯用语	通宵赶工	徹夜で作業する	てつやでさぎょうする	pull an all-nighter	为了赶工或复习而通宵不睡	开夜车到天亮|徹夜する|pull an all nighter
+v1219	英语短语动词	仔细检查	念入りに調べる	ねんいりにしらべる	go over	从头到尾认真核对文件或细节	仔细过一遍|入念に調べる|go over it|went over
+v1220	英语短语动词	提起话题	話題に出す	わだいにだす	bring up	在交谈中提起某件事	提起此事|話題にする|bring it up|brought up
+v1221	英语短语动词	抚养长大	育て上げる	そだてあげる	bring up	把孩子养育成人	养育成人|育てあげる|bring up a child|brought up
+v1222	英语短语动词	查明真相	真相を突き止める	しんそうをつきとめる	find out the truth	通过询问或调查弄清真实情况	查清真相|真相をつきとめる|found out the truth
+v1223	英语短语动词	分手	恋人と別れる	こいびととわかれる	break up	两个人结束恋爱关系	和恋人分手|恋人と別れた|broke up|break up with someone
+v1224	英语短语动词	出故障	故障する	こしょうする	break down	机器或车辆停止正常运转	坏掉了|故障した|broke down|car broke down
+v1225	英语短语动词	情绪崩溃	泣き崩れる	なきくずれる	break down in tears	情绪失控，忍不住痛哭	崩溃大哭|泣きくずれる|broke down in tears
+v1226	英语短语动词	临时取消	取りやめる	とりやめる	call off	决定不再举行原定的活动	取消活动|取り止める|call it off|called off
+v1227	英语短语动词	迟迟才到	遅れて現れる	おくれてあらわれる	show up late	在约定时间之后才出现	迟到露面|遅れて来る|showed up late
+v1228	英语短语动词	露面	姿を見せる	すがたをみせる	show up	在预定地点露面或到场	到场|姿を見せた|showed up
+v1229	英语短语动词	填写表格	用紙に記入する	ようしにきにゅうする	fill out a form	按栏目填写申请表或登记表	填表|書類に記入する|fill in a form|filled out a form
+v1230	英语短语动词	代替同事上班	同僚の代わりに勤務する	どうりょうのかわりにきんむする	fill in for a coworker	同事请假时代为值班	替同事顶班|同僚の代わりに働く|fill in for someone|cover a shift
+v1231	英语短语动词	向上看	見上げる	みあげる	look up	抬起头或把目光转向上方	抬头看|上を向く|looked up
+v1232	英语短语动词	尊敬某人	人を尊敬する	ひとをそんけいする	look up to someone	敬佩某人的品格或成就，把对方当作榜样	敬仰某人|人を敬う|look up to|looked up to
+v1233	英语短语动词	瞧不起人	人を見下す	ひとをみくだす	look down on someone	自认为比对方优越，轻视对方	看不起人|人を見下げる|look down on|looked down on
+v1234	英语短语动词	调查原因	原因を調べる	げんいんをしらべる	look into the cause	着手调查事情发生的原因	查找原因|原因を調査する|look into it|looked into the cause
+v1235	英语短语动词	收起东西	物を片付ける	ものをかたづける	put things away	把散放的物品放回合适的位置	把东西收好|物を片づける|put away|put it away
+v1236	英语短语动词	熄灭火焰	火を消す	ひをけす	put out a fire	使燃烧的火熄灭	灭火|火をけす|put out the fire|extinguish a fire
+v1237	英语短语动词	把衣服穿上	服を着る	ふくをきる	put on clothes	把衣服穿到身上，强调穿的动作	穿衣服|服をきる|put your clothes on
+v1238	英语短语动词	弄清楚怎么回事	事情を把握する	じじょうをはあくする	work out what's going on	通过思考或分析逐渐弄明白情况	搞清状况|状況を把握する|worked out what was going on
+v1239	英语短语动词	锻炼身体	体を鍛える	からだをきたえる	work out	通过运动健身或增强体力	健身|身体を鍛える|working out|work out at the gym
+v1240	英语短语动词	顺利解决	うまくいく	うまくいく	work out	事情最后有了好结果	进展顺利|上手くいく|it worked out|things worked out
+v1241	英语短语动词	整理妥当	きちんと整理する	きちんとせいりする	sort out	将混乱的物品或信息分类理清	理清头绪|整理しておく|sort it out|sorted out
+v1242	英语短语动词	接手工作	仕事を引き継ぐ	しごとをひきつぐ	take over the work	接替别人继续负责原来的工作	接手业务|業務を引き継ぐ|take over|took over
+v1243	英语短语动词	开始一项爱好	新しい趣味を始める	あたらしいしゅみをはじめる	take up a hobby	开始经常参与一种新的兴趣活动	培养新爱好|趣味を始める|took up a hobby
+v1244	英语短语动词	占用空间	場所を取る	ばしょをとる	take up space	某物摆放时需要占据一定的地方	占地方|場所をとる|takes up space
+v1245	英语短语动词	编造故事	話をでっち上げる	はなしをでっちあげる	make up a story	虚构一件事，常含为自己找借口的意思	瞎编故事|話をでっちあげる|made up a story
+v1246	英语短语动词	和好	仲直りする	なかなおりする	make up	争吵后恢复友好关系	和好了|仲直りした|kiss and make up|make up after a fight
+v1247	英语短语动词	弥补损失	損失を埋め合わせる	そんしつをうめあわせる	make up for the loss	设法补偿已经造成的损失	挽回损失|損失を補う|make up for a loss|made up for the loss
+v1248	英语短语动词	追上某人	人に追いつく	ひとにおいつく	catch up with someone	速度加快后追到前面的人身边	赶上某人|人に追い付く|caught up with someone
+v1249	英语短语动词	叙叙旧	近況を話し合う	きんきょうをはなしあう	catch up with an old friend	久别重逢后聊聊彼此的近况	叙旧|近況を語り合う|catch up with friends|let's catch up
+v1250	英语短语动词	逐渐疏远	だんだん疎遠になる	だんだんそえんになる	drift apart	原来亲近的人慢慢失去联系	渐行渐远|疎遠になる|drifted apart
+v1251	英语短语动词	与人相处融洽	人とうまくやっていく	ひとうまくやっていく	get along with someone	与某人的关系和睦	相处得好|人と仲良くする|get on with someone|get along well with someone
+v1252	英语短语动词	走出失恋的阴影	失恋から立ち直る	しつれんからたちなおる	get over a breakup	从恋爱结束的痛苦中逐渐恢复	从失恋中走出来|失恋から立ちなおる|get over a break-up
+v1253	英语短语动词	跟得上	ついていける	ついていける	keep up	能够跟上进度或理解别人说的话	跟上进度|付いていける|keep up with the pace
+v1254	英语短语动词	落后于进度	予定より遅れる	よていよりおくれる	fall behind schedule	实际完成速度低于原定计划	进度落后|予定より遅れている|fell behind schedule
+v1255	英语短语动词	挺过去	何とか乗り切る	なんとかのりきる	pull through	在困难或危急处境中撑到好转	熬过去|なんとか乗り切る|pulled through
+v1256	英语短语动词	分发资料	資料を配る	しりょうをくばる	hand out materials	将资料分给每位参加者	发放资料|資料を配布する|hand out the materials
+v1257	英语短语动词	提交作业	宿題を提出する	しゅくだいをていしゅつする	hand in homework	把做好的作业交给老师	交作业|宿題を出す|turn in homework|hand in your homework
+v1258	英语短语动词	熬夜不睡	夜更かしする	よふかしする	stay up late	过了平常睡觉的时间仍不睡	熬夜|夜ふかしする|stayed up late
+v1259	英语习语	别以貌取人	人を見かけで判断するな	ひとをみかけではんだんするな	don't judge a book by its cover	不要只凭外表就给人或事物下结论	人不可貌相|人は見かけによらない|you can't judge a book by its cover
+v1260	英语习语	胜券在握	勝ったも同然だ	かったもどうぜんだ	have it in the bag	几乎肯定能赢或办成某件事	稳操胜券|勝ったも同然|it's in the bag
+v1261	英语习语	如释重负	肩の荷が下りる	かたのにがおりる	a weight off one's shoulders	压力或责任终于卸下，感到轻松	卸下心头重担|肩の荷がおりる|a weight off my shoulders
+v1262	英语习语	一模一样	瓜二つ	うりふたつ	like two peas in a pod	两个人外貌十分相像	像一个模子刻出来的|うり二つ|two peas in a pod
+v1263	英语习语	扫大家的兴	場をしらけさせる	ばをしらけさせる	be a wet blanket	言行让原本热闹愉快的气氛冷下来	扫兴的人|場を白けさせる|a wet blanket
+v1264	英语习语	到时候再说	その時になったら考えよう	そのときになったらかんがえよう	we'll cross that bridge when we come to it	事情还没有发生，先不为它操心	到时候再想办法|その時はその時|cross that bridge when we come to it
+v1265	英语习语	正合我意	まさに望みどおりだ	まさにのぞみどおりだ	that's just what I wanted	事情的发展恰好符合自己的愿望	正合我心意|望み通りだ|just what I wanted
+v1266	英语习语	消息传得飞快	うわさはあっという間に広まる	うわさはあっというまにひろまる	news travels fast	刚发生的事很快就被许多人知道	消息传得真快|噂はあっという間に広まる|word travels fast
+v1267	英语习语	非常开心	天にも昇る気持ち	てんにものぼるきもち	be on cloud nine	兴奋得像飘到天上一样	欣喜若狂|天にも昇る心地|on cloud nine|over the moon
+v1268	英语习语	势均力敌	互角の勝負だ	ごかくのしょうぶだ	be neck and neck	双方实力相当，比赛中难分高下	不分伯仲|平分秋色|互角だ|neck and neck
+v1269	英语习语	毫无线索	皆目見当がつかない	かいもくけんとうがつかない	have no idea whatsoever	完全猜不到答案或事情的缘由	毫无头绪|皆目見当が付かない|not have the faintest idea
+v1270	英语习语	尚未确定	まだ宙に浮いている	まだちゅうにういている	be up in the air	计划尚未敲定，最终结果仍有变数	悬而未决|宙に浮いている|still up in the air
+v1271	英语习语	转眼间	あっという間に	あっというまに	in the blink of an eye	形容时间极短，事情发生得很快	一眨眼的工夫|あっと言う間に|in a flash
+v1272	成语	同舟共济	力を合わせて難局を乗り切る	ちからをあわせてなんきょくをのりきる	pull together in a crisis	身处同一困境时互相帮助	共渡难关|力を合わせて困難を乗り越える
+v1273	英语习语	出乎意料地	思いがけず	おもいがけず	out of the blue	毫无预兆地发生	突如其来|思い掛けず|completely out of the blue
+v1274	英语习语	你说出了我的心声	私も同じことを考えていた	わたしもおなじことをかんがえていた	you read my mind	对方说出了自己正想的事	我也是这么想的|私もそう思っていた|you took the words right out of my mouth
+v1275	成语	迎刃而解	たちどころに解決する	たちどころにかいけつする	be solved in no time	抓住关键后，难题很顺利地得到解决	迎刃而解了|一気に解決する|be resolved in no time
+v1276	成语	不了了之	うやむやのまま終わる	うやむやのままおわる	fizzle out without a resolution	事情没有得到妥善处理就结束了	不了了之了|うやむやになる|come to nothing
+v1277	成语	一劳永逸	一度の手間で後の苦労をなくす	いちどのてまであとのくろうをなくす	settle it once and for all	花一次力气就把问题彻底解决	一勞永逸|一度で解決する|once and for all
+v1278	成语	小题大做	ささいなことを大げさに扱う	ささいなことをおおげさにあつかう	make a mountain out of a molehill	把微不足道的事情看得过于严重	小題大做|些細なことを大げさに扱う|make a big deal out of nothing
+v1279	成语	将心比心	相手の立場に立って考える	あいてのたちばにたってかんがえる	put yourself in someone else's shoes	从别人的处境出发，体谅对方的感受	将心比心地想一想|换位思考|人の身になって考える|put yourself in my shoes
+v1280	成语	雪中送炭	困っている時に手を差し伸べる	こまっているときにてをさしのべる	offer help when it's needed most	在别人处境艰难时及时给予帮助	雪中送炭般的帮助|困った時に助ける
+v1281	成语	锦上添花	花を添える	はなをそえる	be the icing on the cake	使已经很好的事情变得更加美好	錦上添花|華を添える|the icing on the cake
+v1282	成语	一无所知	何も知らない	なにもしらない	know nothing about it	对某个话题或事件完全不了解	一無所知|何も知らなかった|know nothing about something
+v1283	成语	无能为力	どうすることもできない	どうすることもできない	be powerless to help	想要帮忙或改变处境，但没有能力做到	無能為力|どうすることも出来ない|be unable to do anything
+v1284	成语	束之高阁	棚上げにする	たなあげにする	shelve the matter	把问题放在一旁，暂不处理	束之高閣|棚上げする|put the matter on hold
+v1285	成语	心有余悸	今でも思い出すとぞっとする	いまでもおもいだすとぞっとする	still shudder at the thought	危险过去了，回想起来还是害怕	心有餘悸|思い出すだけでぞっとする
+v1286	成语	不约而同	示し合わせたように	しめしあわせたように	as if by prior agreement	事先没有商量，大家却做出了相同的选择	不約而同|示し合わせたかのように|without planning it
+v1287	谚语	不怕慢，就怕站	遅くても歩みを止めないことが大切だ	おそくてもあゆみをとめないことがたいせつだ	slow progress is better than no progress	进度慢不要紧，重要的是持续前进	不怕慢就怕站|不怕慢，只怕站
+v1288	谚语	有志者事竟成	志あれば事ついに成る	こころざしあればことついになる	where there's a will, there's a way	有坚定志向并坚持努力，事情就有可能成功	有志者，事竟成|志あれば事遂に成る|where there's a will there's a way
+v1289	谚语	熟人好办事	知り合いがいると話が早い	しりあいがいるとはなしがはやい	it helps to know the right people	有合适的人脉，事情更容易办成	有熟人好办事|知り合いがいると話がはやい
+v1290	谚语	光说不练假把式	口で言うだけではだめだ	くちでいうだけではだめだ	talk is cheap	批评光会说漂亮话却拿不出行动的人	光说不练|光说不练，假把式|口先だけではだめだ
+v1291	谚语	隔行如隔山	畑が違えば勝手が違う	はたけがちがえばかってがちがう	every trade has its own tricks	换了行业，原来的知识和经验未必适用	隔行如隔山啊|畑が違うと勝手が違う
+v1292	谚语	家家有本难念的经	どの家庭にもそれぞれ事情がある	どのかていにもそれぞれじじょうがある	every family has its own troubles	每家都有外人不容易了解的难处	家家有本難念的經|どの家にも事情がある
+v1293	固定搭配	遵守截止日期	締め切りを守る	しめきりをまもる	meet a deadline	在规定的最后期限之前完成任务	按时交付|締切を守る|meet the deadline|met the deadline
+v1294	固定搭配	错过截止日期	締め切りに間に合わない	しめきりにまにあわない	miss a deadline	没能赶在规定期限之前完成任务	逾期未交|締切に間に合わない|miss the deadline|missed the deadline
+v1295	固定搭配	出差	出張に行く	しゅっちょうにいく	go on a business trip	为了工作暂时前往其他地方	去出差|出張する|on a business trip
+v1296	固定搭配	记录会议纪要	議事録を取る	ぎじろくをとる	take meeting minutes	把会议中的重点发言和决定记录下来	做会议记录|議事録をとる|take the minutes
+v1297	固定搭配	交换名片	名刺を交換する	めいしをこうかんする	exchange business cards	商务初次见面时互相递交名片	互换名片|名刺交換をする|exchange name cards
+v1298	固定搭配	下订单	注文を出す	ちゅうもんをだす	place an order	向商店或供应商订购商品	下单|下定单|発注する|placed an order
+v1299	固定搭配	申请退款	返金を申請する	へんきんをしんせいする	request a refund	向商家提出退回已付金额的请求	要求退款|返金を求める|ask for a refund
+v1300	固定搭配	提前通知	事前に知らせる	じぜんにしらせる	give advance notice	在事情发生前预先告知相关人员	事先通知|前もって知らせる|let someone know in advance

@@ -1,19 +1,21 @@
-# 三语词典 · Android v0.9.0
+# 三语词典 · Android v1.0.0
 
 打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。右上角的月亮或太阳按钮可选择「跟随系统」「日间模式」「夜间模式」。默认跟随系统，手动选择会保存在本机。切换外观时保留当前搜索词。
 
-[v0.9 补译明细和授权](docs/v0.9.md) · [独立抽样评审](docs/sense-review.md) · [上一版公开测试包](https://github.com/Hmiku-suki/my-dict/releases/tag/v0.6.0)
+[下载 Android 安装包](https://github.com/Hmiku-suki/my-dict/releases/download/v1.0.0/SanYu-v1.0.0.apk) · [v1.0 更新与授权](docs/v1.0.md) · [查询示例](docs/search-v1.md) · [独立抽样](docs/sense-review.md)
 
 **完整词库版**只需一个离线索引。输入「焼き芋」「やきいも」「烤红薯」或「roasted sweet potato」，都能看到同一条中日英释义。查词页按含义展示，数据来源、改动说明与许可在右上角「关于」里。
 
-**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v0.9 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
+**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v1.0 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
 
-**v0.9 已为剩余的 9,807 个 JM 日英义项补写中文，另增 160 组中日直接对译。** 全库三语齐全的来源记录从 334,586 条增至 344,553 / 898,464（38.35%）。新增中文含模型译文，其中 242 条标注暂译、18 条标注存疑。独立抽样的 540 条待双人评审。试试「一日三秋」「一波未平，一波又起」「国士無双」。
+**v1.0** 增加 300 张三语用法卡，复核了此前的 260 条暂译和存疑记录，另校订 611 条多义记录。仍有 19 条存疑、36 条片名意译。补译包含模型辅助结果，个别词义和用法可能不准。试试「お互い様」「適当」「yomimashita」和「applle」。
+
+完整安装包已带全部词库。整包升级直接安装新版 APK 即可。「关于 → 离线更新词库」可以导入针对当前内置词库签发的 `.sydp` 文件。发布页的词库 ZIP 供开发者使用，无需导入。
 
 ## 速览和全部
 
 - 一般查询在「速览」里先看前三条义项，折叠已包含在三语释义里的重复翻译。相同词头和读音只写一次，自编释义附简短用法。中日文字形相同时保留两种语言的标签。带方向的短行只用于词头与输入明确匹配的来源。查不到精确词头和可验证的原形时，前缀建议单独展示。
-- 12 组容易混淆的词另有自编中日对照。试试「手紙」「丈夫」「先生」「勉強」。每种用法都有读音、中文说明、英语对译和中日短例句。对照内容维护在 [contrasts.xml](app/src/main/res/values/contrasts.xml)，只在命中对应写法时出现。
+- 完整词库版的 26 组容易混淆的词另有自编中日对照。试试「手紙」「丈夫」「先生」「勉強」。每种用法都有读音、中文说明、英语对译和中日短例句。对照内容维护在 [contrasts.xml](app/src/main/res/values/contrasts.xml)，只在命中对应写法时出现。
 - 点「全部」按合并后的义项浏览。点「展开同义记录」查看同组的完整写法、读音、用法和原词条链接。页面下方可继续加载。点「速览」返回，换词时自动回到速览。两种视图使用同一次离线检索结果。
 
 ## 先试几次查询
@@ -57,17 +59,19 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 - `lookup` 将规范化检索词映射到一个或多个义项，使用 `(term, sense)` 作为主键。既支持精确查找，也支持按开头查找。
 - `metadata` 记录来源、版本和源文件摘要。总库保留来源快照与独立记录编号，来源与原许可可在首页右上角查阅。
 
-真实词库版可查简繁、数字拼音、无调或带调拼音、假名、部分英语词形及日语活用。片假名统一为平假名。未做任意句子切分、完整模糊纠错及应用内词包管理。
+真实词库版可查简繁、数字拼音、无调或带调拼音、假名、部分英语词形及日语活用。片假名统一为平假名。支持罗马音、部分异体字和英语拼写建议。暂不支持任意句子切分。
 
 ## 体积与响应速度
 
 使用 Android 系统界面组件、内置 zlib 解压和外部浏览器跳转能力。发布构建开启 R8 和资源压缩。基础词库与索引都随 APK 交付，不需要后台服务、账号或首次联网。
 
-词库按 UTF-8 前缀编码，索引和释义分块压缩。内存中保留块目录，解压块缓存的内容预算为 1 MiB。同一次打开查词页期间，最多缓存 32 个查询的结果。超过 10 个义项的结果不进入缓存。缓存使用规范化检索词作为键，离开页面销毁时释放，不保存到磁盘。
+词库按 UTF-8 前缀编码，索引和释义分块压缩。内存中保留块目录，解压块缓存的内容预算为 1 MiB。同一次打开查词页期间，最多缓存 32 个查询的结果，其中最多 8 个位置留给重复查询。超过 10 个义项的结果不进入缓存。缓存使用规范化检索词作为键，离开页面销毁时释放，不保存到磁盘。
 
 [百万级词库存储设计和实测结果](docs/storage.md) · [v0.2 的应用架构和历史测试](docs/architecture.md)
 
 ## 第三方来源
+
+v1.0 新增同一义项翻译表、同一实体标题和跨词典短译的对照，依据、局限及再分发说明见 [v1.0 文档](docs/v1.0.md)。
 
 v0.9 结合 JMdict 日英义项编写中文，参考中文维基百科贡献者提供的标题与语言链接，另从中日维基词典翻译表选取直接对译。见[证据及授权](docs/v0.9.md)。
 
@@ -85,7 +89,7 @@ WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许�
 
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
 
-带词包的工程 ZIP 已包含 `build/lexicon/assets/`。如有独立词库 ZIP，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
+推荐下载同版本的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.0.0/SanYu-v1.0.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
 
 ```sh
 python3 tools/build_lexicons.py --fetch
@@ -118,7 +122,7 @@ python3 tools/build_guide.py
 最新原始词库全部导入后，可使用 JDK 17 和 Kotlin 命令行编译器执行评测。若只有成品词库，前三条自动评测仍可运行。生成含完整卡片和对译证据的审校包需要导入过程生成的 SQLite 中间表。
 
 ```sh
-kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon}.kt tools/Evaluate.kt -jvm-target 17 -include-runtime -d build/evaluate.jar
+kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon,SearchForms,SenseGroups}.kt tools/Evaluate.kt -jvm-target 17 -include-runtime -d build/evaluate.jar
 java -Xmx128m -jar build/evaluate.jar
 ```
 
@@ -134,8 +138,9 @@ python3 tools/review_kit.py
 
 ```sh
 python3 tools/sample_lexicons.py
-kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon}.kt tools/Benchmark.kt -jvm-target 17 -include-runtime -d build/benchmark.jar
+kotlinc app/src/main/java/cn/sanyu/dictionary/{Lookup,Inflection,PackedLexicon,SearchForms,SenseGroups}.kt tools/Benchmark.kt -jvm-target 17 -include-runtime -d build/benchmark.jar
 java -Xmx128m -jar build/benchmark.jar build/lexicon/queries.tsv --combined build/lexicon/assets/trilingual.syd
+java -Xmx128m -jar build/benchmark.jar build/lexicon/queries.tsv --pipeline build/lexicon/assets/trilingual.syd
 ```
 
 ## 飞行模式真机测试

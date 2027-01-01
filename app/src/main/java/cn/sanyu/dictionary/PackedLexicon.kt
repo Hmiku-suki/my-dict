@@ -126,30 +126,78 @@ internal class PackedLexicon(
         return maxOf(0, low - 1)
     }
 
-    fun find(key: String): Results {
+    // Term bytes are reused across rows, so visitors must consume them immediately.
+    // Returning false ends this block's scan before decoding the remaining rows.
+    private inline fun visitTerms(b: Int, consume: (ByteArray, Int, ByteArray, Int, Int) -> Boolean) {
+        val bytes = block(b)
+        val input = Reader(bytes)
+        val count = input.int()
+        require(count in 1..((bytes.size - 4) / 6))
+        input.skip(count * 4)
+        var term = ByteArray(64)
+        var size = 0
+        for (row in 0 until count) {
+            val shared = input.number()
+            val suffix = input.number()
+            require(shared <= size && suffix <= bytes.size - shared)
+            size = shared + suffix
+            if (size > term.size) term = term.copyOf(size)
+            input.copy(term, shared, suffix)
+            if (!consume(term, size, bytes, count, row)) break
+        }
+    }
+
+    // ASCII words sort in unsigned UTF-8 order. Batch the single-edit probes by
+    // index block to avoid inflating and scanning one block per attempted letter.
+    internal fun indexedEnglish(words: Set<String>): Map<String, Int> {
+        val sorted = words.sorted()
+        val matches = linkedMapOf<String, Int>()
+        val needles = sorted.map { it.toByteArray(Charsets.UTF_8) }
+        var position = 0
+        while (position < sorted.size) {
+            val b = firstBlock(needles[position])
+            var end = position + 1
+            while (end < sorted.size && firstBlock(needles[end]) == b) end++
+            visitTerms(b) { term, size, _, _, _ ->
+                while (position < end) {
+                    val query = needles[position]
+                    val diff = compare(term, size, query)
+                    if (diff < 0) break
+                    if (diff == 0 && size == query.size) {
+                        val key = sorted[position]
+                        matches[key] = (matches[key] ?: 0) + 1
+                        break
+                    }
+                    position++
+                }
+                position < end
+            }
+            position = end
+        }
+        return matches
+    }
+
+    fun find(key: String): Results = lookup(key, true, Int.MAX_VALUE)
+
+    // Inflection probes need exact entries only; spelling validation only needs
+    // a few headwords. The user-facing find() still returns every exact posting.
+    internal fun exact(key: String, limit: Int = Int.MAX_VALUE): Results = lookup(key, false, limit)
+
+    private fun lookup(key: String, prefixesAllowed: Boolean, limit: Int): Results {
         if (key.isEmpty()) return Results(false, emptyList())
         val query = key.toByteArray(Charsets.UTF_8)
         val ids = LinkedHashSet<Int>()
         val prefixes = mutableMapOf<Int, String>()
         var exact = false
-        var term = ByteArray(64)
-        search@ for (b in firstBlock(query) until anchors.size) {
-            val bytes = block(b)
-            val input = Reader(bytes)
-            val count = input.int()
-            require(count in 1..((bytes.size - 4) / 6))
-            input.skip(count * 4)
-            var size = 0
-            for (row in 0 until count) {
-                val shared = input.number()
-                val suffix = input.number()
-                require(shared <= size && suffix <= bytes.size - shared)
-                size = shared + suffix
-                if (size > term.size) term = term.copyOf(size)
-                input.copy(term, shared, suffix)
+        for (b in firstBlock(query) until anchors.size) {
+            var finished = false
+            visitTerms(b) { term, size, bytes, count, row ->
                 val order = compare(term, size, query)
-                if (order < 0) continue
-                if (order > 0 || (exact && size != query.size)) break@search
+                if (order < 0) return@visitTerms true
+                if (order > 0 || ((exact || !prefixesAllowed) && size != query.size)) {
+                    finished = true
+                    return@visitTerms false
+                }
                 exact = size == query.size
                 var id = 0
                 for (lane in 0..3) {
@@ -157,10 +205,11 @@ internal class PackedLexicon(
                 }
                 require(id in 0 until senseCount)
                 if (ids.add(id) && !exact) prefixes[id] = String(term, 0, size, Charsets.UTF_8)
-                if (!exact && ids.size == prefixWindow) break@search
+                finished = ids.size == if (exact) limit else prefixWindow
+                !finished
             }
             // The writer never splits the posting list for a single term.
-            if (exact) break
+            if (exact || finished) break
         }
         // In the combined file, earlier ordinals include the curated headwords.
         // Inspect a bounded window of postings, still decode at most five suggestions.

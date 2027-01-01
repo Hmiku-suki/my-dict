@@ -118,6 +118,34 @@ internal fun List<Sense>.groupMeanings(): List<Meaning> {
 
 internal fun List<Meaning>.summary(key: String): List<Sense> {
     val top = take(3).map { it.primary }
-    val focus = key.any { it in 'ぁ'..'ゖ' } && top.any { it.complete && it.matchesJapanese(key) }
-    return if (focus) top.filter { it.complete } else top
+    if (key.none { it in 'ぁ'..'ゖ' }) return top
+    fun Sense.direct() = complete && (matchesJapanese(key) || normalize(kana) == key)
+    if (top.none { it.direct() }) return top
+
+    // A reading can be indexed as a synonym, too. Show the directly matched
+    // cards and authored uses first. Avoid repeating an identical translation
+    // of the same written form in the preview only.
+    val visible = top.filter { it.direct() || it.complete && (':' !in it.id || it.id.startsWith("expr:")) }
+        .distinctBy { it.japaneseHead to it.zh }
+    commonReadings[key]?.let { forms ->
+        if (visible.first().japaneseHead in forms) {
+            // Choose the next spelling only in the preview. Lemma validation
+            // still needs the original headword priority (よむ → 読む).
+            val otherHeads = asSequence().drop(3).map { it.primary }.filter {
+                it.id.startsWith("jm:") && it.japaneseHead in forms && it.direct() &&
+                    "存疑" !in it.zh && "暂译" !in it.zh
+            }
+            return (visible.asSequence() + otherHeads).filter { it.japaneseHead in forms }
+                .distinctBy { it.japaneseHead }.take(forms.size).toList()
+        }
+    }
+    if (visible.size > 1) return visible
+    // Fill a repeated gloss (高い = 高) with the next distinct meaning
+    // (高い = 昂贵) from the same headword. Don't fill spare slots with noise.
+    val first = visible.first()
+    val second = asSequence().drop(3).map { it.primary }.firstOrNull {
+        it.id.startsWith("jm:") && it.japaneseHead == first.japaneseHead &&
+            it.zh != first.zh && it.direct() && "存疑" !in it.zh && "暂译" !in it.zh
+    }
+    return if (second == null) visible else visible + second
 }

@@ -40,5 +40,6 @@ internal fun Activity.showSources() {
                 movementMethod = LinkMovementMethod.getInstance()
             }
         }
-    }.setNegativeButton("关闭", null).show()
+    }.setNeutralButton("离线更新词库") { _, _ -> OfflineUpdate.options(this) }
+        .setNegativeButton("关闭", null).show()
 }

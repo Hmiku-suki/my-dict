@@ -7,7 +7,9 @@ internal data class Usage(val language: String, val word: String, val reading: S
                           val meaning: String, val example: String, val english: String)
 
 internal fun Resources.comparisons(): Map<String, List<Usage>> = buildMap {
-    for (line in getStringArray(R.array.contrasts)) {
+    val rows = getStringArray(R.array.contrasts).toMutableList()
+    if (BuildConfig.FULL_LEXICON) rows.addAll(getStringArray(R.array.more_contrasts))
+    for (line in rows) {
         val columns = line.split('|')
         require(columns.size == 10 && columns.none { it.isBlank() })
         val ja = Usage("日语", columns[0], columns[1], columns[2], columns[3], columns[8])

@@ -13,7 +13,8 @@ from verify_pack import verify
 
 
 def local_hashes():
-    names = ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv", "jm-zh-v08.tsv", "wn-zh-v08.tsv", "jm-zh-v09.tsv", "direct-phrases.tsv")
+    names = ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv", "jm-zh-v08.tsv", "wn-zh-v08.tsv", "jm-zh-v09.tsv", "direct-phrases.tsv",
+             "sense-fixes-v1.tsv", "expressions-v1.tsv", "links-v1.tsv.gz", "errata-v1.tsv")
     return {name: digest(ROOT / "data" / name) for name in names}
 
 
@@ -21,6 +22,38 @@ def authored():
     for row in entries():
         yield tuple(row[f] for f in FIELDS), keys(row)
     yield from expressions()
+
+
+def upgrade(db, entities, tables):
+    import errata_v1
+    import parallel_terms
+    import expressions_v1
+    import lexical_v1
+    import sense_fixes
+    import terms_v1
+
+    fixes = sense_fixes.apply(db)
+    links = lexical_v1.apply(db)
+    expressions_stats = expressions_v1.apply(db)
+    parallel = parallel_terms.apply(db, tables)
+    terms = terms_v1.apply(db, entities)
+    errata = errata_v1.apply(db)
+    return dict(errata=errata, fixes=fixes, links=links, expressions=expressions_stats, parallel=parallel, terms=terms)
+
+
+def remaining(db, output):
+    from fill_gaps import gaps, writer
+    import csv
+
+    path = output / "gaps.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.reader(stream, delimiter="\t")
+        header = next(rows)
+        conflicts = {r[0] for r in rows if r[2] == "conflict"}
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        table = writer(stream)
+        table.writerow(header)
+        return dict(gaps(db, table, conflicts))
 
 
 def integrate(output, assets, folder, proposals, sources):
@@ -51,6 +84,10 @@ def integrate(output, assets, folder, proposals, sources):
         with db:
             coverage = fill(db, output, folder, proposals)
             direct = append_phrases(db)
+        from web_terms import entities, translation_tables
+        with db:
+            v1 = upgrade(db, entities(folder), translation_tables(folder))
+            v1["remaining"] = remaining(db, output)
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("Combined database failed integrity check")
         total, complete = db.execute("SELECT count(*),sum(zh<>'' AND en<>'' AND ja<>'') FROM senses").fetchone()
@@ -58,4 +95,4 @@ def integrate(output, assets, folder, proposals, sources):
     dest = assets / "trilingual.syd"
     pack(path, dest)
     verify(path, dest)
-    return dict(records=total, complete=complete, keys=terms, postings=postings, filled=linked, coverage=coverage, direct=direct, bytes=dest.stat().st_size)
+    return dict(records=total, complete=complete, keys=terms, postings=postings, filled=linked, coverage=coverage, direct=direct, v1=v1, bytes=dest.stat().st_size)

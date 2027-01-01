@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SEED = "sanyu-senses-09-v1"
+SEED = "sanyu-senses-10-published"
 PER_GROUP = 60
 HEADER = "盲号 日文 读音 英文 中文 用法 结论 说明".split()
 RATINGS = {"", "正确", "错义", "不完整", "待定"}
@@ -24,18 +24,18 @@ def key(wid, seed=SEED):
 
 
 def stratum(wid, method, multiple):
-    if wid.startswith(("expr:d", "expr:p")) and wid[6:].isdigit():
-        return "中日直译"
-    if method in ("tentative", "disputed"):
-        return "暂译及争议"
-    if method == "frequent":
-        return "高频"
-    if method == "daily":
-        return "口语及表达"
-    if method and (wid.startswith("jm:5") or method in ("species", "zh_title")):
-        return "专名及物种"
-    if method:
-        return "其他增补多义" if multiple else "其他增补"
+    if wid.startswith("expr:"):
+        return "表达及用法卡"
+    if wid.startswith(("term:", "we:")):
+        return "术语对照"
+    if method in ("fixed", "editor"):
+        return "校订"
+    if method == "joint":
+        return "同条三语"
+    if method == "triangle":
+        return "双路交叉"
+    if method == "reference":
+        return "词形与参照"
     return "原库多义" if multiple else "原库其他"
 
 
@@ -54,8 +54,18 @@ def choose(records, limit=PER_GROUP):
 def draw(db):
     from review_kit import clean
 
-    with (ROOT / "data/jm-zh-v09.tsv").open(encoding="utf-8") as stream:
-        methods = {r["id"]: r["method"] for r in csv.DictReader(stream, delimiter="\t")}
+    import lexical_v1
+    import sense_fixes
+
+    methods = {r["id"]: r["method"] for r in lexical_v1.records()}
+    methods.update(dict.fromkeys(sense_fixes.load(), "fixed"))
+    for wid, zh, en, ja in db.execute("""SELECT id,zh,en,ja FROM senses
+            WHERE label LIKE '% · 补译' AND (id GLOB 'w*:*' OR id GLOB 'cc:*')"""):
+        if wid not in methods and (
+                wid.startswith("wje:") and lexical_v1.reference(wid, "", en, ja) == zh or
+                wid.startswith("cc:") and lexical_v1.reference(wid, zh, en, "") == ja or
+                wid.startswith(("wzj:", "wjz:")) and lexical_v1.reference(wid, zh, "", ja) == en):
+            methods[wid] = "reference"
     # A repeated Japanese spelling/reading with distinct English glosses is a risk
     # indicator. It does not by itself establish that two senses really differ.
     rows = db.execute("""WITH triples AS (

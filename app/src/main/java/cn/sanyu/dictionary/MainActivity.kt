@@ -162,7 +162,7 @@ class MainActivity : Activity() {
                 }
             })
         }
-        message(if (BuildConfig.FULL_LEXICON) "已内置离线词库，支持拼音和假名。"
+        message(if (BuildConfig.FULL_LEXICON) "已内置离线词库，支持拼音、假名和日语罗马音。"
                 else "示例版含基础词条和专题词卡。")
     }
 
@@ -193,12 +193,18 @@ class MainActivity : Activity() {
     internal fun showResults(results: Results) {
         content.removeAllViews()
         if (results.senses.isEmpty()) {
-            heading("未找到匹配词")
-            message("本地词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
+            if (results.suggestions.isNotEmpty()) {
+                heading("你想查的是")
+                spellingChoices(results.suggestions)
+            } else {
+                heading("未找到匹配词")
+                message("本地词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。")
+            }
             return
         }
-        if (!results.exact && results.baseForms.isEmpty()) {
+        if (!results.resolved) {
             heading("前缀匹配 · 相关词")
+            spellingChoices(results.suggestions, "试试")
             appendCards(results.meanings, 0)
             return
         }
@@ -206,7 +212,26 @@ class MainActivity : Activity() {
             results.senses.none { it.word(language).isNotBlank() }
         }
         heading(viewTabs(results), gap)
+        val kana = results.suggestions.firstOrNull()?.any { it in 'ぁ'..'ゖ' } == true
+        spellingChoices(results.suggestions, if (kana) "按日语读音查" else "试试")
         renderMeanings(results)
+    }
+
+    private fun spellingChoices(terms: List<String>, hint: String = "") {
+        for (term in terms) {
+            val prompt = if (hint.isEmpty()) term else "$hint · $term"
+            content.addView(label("$prompt   ›", 16, green, true).apply {
+                minimumHeight = 48.dp
+                gravity = Gravity.CENTER_VERTICAL
+                contentDescription = "查询 $term"
+                setBackgroundResource(android.R.drawable.list_selector_background)
+                setOnClickListener {
+                    query.setText(term)
+                    query.setSelection(term.length)
+                    hideKeyboard()
+                }
+            })
+        }
     }
 
     private fun viewTabs(results: Results): View {
@@ -243,15 +268,23 @@ class MainActivity : Activity() {
     }
 
     private fun renderMeanings(results: Results) {
-        if (results.baseForms.isNotEmpty()) {
-            content.addView(label("可能的原形 · " + results.baseForms.joinToString("、"), 14, muted)
+        val typed = normalize(query.text.toString())
+        val notes = buildList {
+            results.matchedForm?.let {
+                val method = if (typed.any { c -> c in '一'..'鿿' }) "另一种写法" else "罗马音"
+                add("$method · $it")
+            }
+            if (results.baseForms.isNotEmpty()) add("可能的原形 · " + results.baseForms.joinToString("、"))
+        }
+        if (notes.isNotEmpty()) {
+            content.addView(label(notes.joinToString("   "), 14, muted)
                 .apply { setPadding(2.dp, 0, 0, 10.dp) })
         }
         if (detailed) {
             appendCards(results.meanings, 0)
             return
         }
-        val key = normalize(query.text.toString())
+        val key = results.baseForms.singleOrNull() ?: results.matchedForm ?: typed
         val pair = if (results.exact) contrasts[key] else null
         if (pair != null) compareLanguages(pair) else summarize(key, results.meanings.summary(key))
     }
@@ -290,27 +323,38 @@ class MainActivity : Activity() {
 
     private fun summarize(key: String, senses: List<Sense>) {
         val authored = senses.filter { it.authored }
-        val source = authored.sharedHead(key)
-        val box = card()
-        if (source != null) {
-            val first = authored.first()
-            box.translation(source.title, first.word(source), first.reading(source), 18)
+        val shared = authored.sharedHead(key)
+        val first = senses.firstOrNull() ?: return
+        // Japanese readings and romaji often lead to several records with the
+        // same spelling. Show it once without suppressing a distinct homophone.
+        val japaneseHead = key.any { it in 'ぁ'..'ゖ' } && first.complete &&
+            (first.matchesJapanese(key) || normalize(first.kana) == key)
+        val source = if (japaneseHead) Language.JA else shared
+        var header = when {
+            japaneseHead -> first.shortJapanese(key)
+            shared != null -> authored.first().summaryForm(shared, key)
+            else -> null
         }
-        val targets = Language.entries.filter { it != source }
+        val box = card()
+        if (source != null) header?.let { box.translation(source.title, it.first, it.second, 18) }
         senses.forEachIndexed { index, sense ->
             if (index > 0 || source != null) box.divider()
-            if (!sense.authored) {
-                // An enriched record may repeat the word already shown above the definitions.
-                // Keep a different spelling or reading visible even for the same search key.
-                val repeated = source?.takeIf { language ->
-                    val (word, reading) = sense.summaryForm(language, key)
-                    val header = authored.first()
-                    sense.complete && word == header.word(language) &&
-                        (reading.isEmpty() || reading == header.reading(language))
+            val repeated = source?.takeIf { language ->
+                val form = sense.summaryForm(language, key)
+                val previous = header ?: return@takeIf false
+                val same = form.first == previous.first && (form.second.isEmpty() || form.second == previous.second)
+                if (japaneseHead && sense.complete && !same) {
+                    // A new homophone needs its own spelling above its Chinese gloss.
+                    box.translation(language.title, form.first, form.second, 18)
+                    header = form
                 }
+                sense.complete && (same || japaneseHead)
+            }
+            if (!sense.authored) {
                 box.externalSummary(sense, key, repeated)
                 return@forEachIndexed
             }
+            val targets = Language.entries.filter { it != repeated }
             val primary = targets.first()
             box.translation(primary.title, sense.word(primary), sense.reading(primary), 22, true)
             box.addView(label(sense.label.substringAfter(" · "), 15, muted).apply {
@@ -479,6 +523,14 @@ class MainActivity : Activity() {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, "未找到可打开链接的浏览器", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    @Deprecated("Framework file picker")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == OfflineUpdate.REQUEST && resultCode == RESULT_OK) {
+            data?.data?.let { OfflineUpdate.update(this, it) }
         }
     }
 
