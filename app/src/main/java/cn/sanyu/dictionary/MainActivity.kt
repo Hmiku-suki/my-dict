@@ -40,7 +40,7 @@ class MainActivity : Activity() {
     private val ink get() = getColor(R.color.ink)
     private val muted get() = getColor(R.color.muted)
     private val green get() = getColor(R.color.accent)
-    private val wikiSources = setOf("wzz", "wjj", "wzj", "wjz", "wje", "wze")
+    private val wikiSources = setOf("wzz", "wjj", "wzj", "wjz", "wje", "wze", "wtz", "wtj")
     private val rule get() = getColor(R.color.rule)
     private val Int.dp get() = (this * resources.displayMetrics.density).roundToInt()
 
@@ -175,15 +175,17 @@ class MainActivity : Activity() {
 
     private fun heading(title: String) = heading(label(title, 14, muted))
 
-    private fun heading(leading: View) {
+    private fun heading(leading: View, gap: Language? = null) {
         content.addView(row().apply {
             leading.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             addView(leading, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-            addView(label(getString(R.string.online), 14, green, true).apply {
+            val action = if (gap == null) getString(R.string.online) else "补查${gap.title} ↗"
+            addView(label(action, 14, green, true).apply {
                 minimumHeight = 48.dp
                 gravity = Gravity.CENTER_VERTICAL
-                contentDescription = getString(R.string.online_desc)
-                setOnClickListener { openOnline() }
+                contentDescription = if (gap == null) getString(R.string.online_desc)
+                    else "在外部浏览器补查${gap.title}"
+                setOnClickListener { openOnline(gap) }
             })
         })
     }
@@ -200,7 +202,10 @@ class MainActivity : Activity() {
             appendCards(results.senses, 0)
             return
         }
-        heading(viewTabs(results))
+        val gap = Language.entries.firstOrNull { language ->
+            results.senses.none { it.word(language).isNotBlank() }
+        }
+        heading(viewTabs(results), gap)
         renderMeanings(results)
     }
 
@@ -248,7 +253,7 @@ class MainActivity : Activity() {
         }
         val key = normalize(query.text.toString())
         val pair = if (results.exact) contrasts[key] else null
-        if (pair != null) compareLanguages(pair) else summarize(key, results.senses.take(3))
+        if (pair != null) compareLanguages(pair) else summarize(key, results.senses.overview(key))
     }
 
     private fun compareLanguages(pair: List<Usage>) {
@@ -275,6 +280,7 @@ class MainActivity : Activity() {
                 setPadding(0, 10.dp, 0, 5.dp)
                 setTextIsSelectable(true)
             })
+            box.translation("英语", usage.english, "", 16)
             box.addView(label(usage.example, 16, muted).apply {
                 setPadding(0, 0, 0, 16.dp)
                 setTextIsSelectable(true)
@@ -341,12 +347,15 @@ class MainActivity : Activity() {
         }
         val network = sense.label.startsWith("WordNet")
         val languages = Language.entries.filter { sense.word(it).isNotEmpty() }
-        val title = if (sense.id.startsWith("jm:")) "JMdict" else sense.label
-        addView(label(title, 13, muted, true).apply { setPadding(0, 9.dp, 0, 0) })
+        if (sense.label.startsWith("整词反查候选") || network && sense.id.startsWith("wn:")) {
+            addView(label(sense.caption, 13, muted, true).apply { setPadding(0, 9.dp, 0, 0) })
+        }
         for (language in languages) {
-            // In WordNet these extra fields are long definitions, not pronunciations.
-            val extra = if (network && languages.size > 1) "" else sense.reading(language)
-            translation(language.title, sense.word(language), extra, 17, compact = true)
+            val (word, reading) = if (language == Language.JA) sense.shortJapanese(key)
+                else sense.word(language) to sense.reading(language)
+            val primary = language == Language.ZH && sense.complete
+            val extra = if (network && languages.size > 1) "" else reading
+            translation(language.title, word, extra, if (primary) 21 else 17, primary, compact = true)
         }
     }
 
@@ -356,25 +365,19 @@ class MainActivity : Activity() {
         for (i in start until end) {
             val sense = senses[i]
             val box = card()
-            val title = when {
-                sense.id.startsWith("expr:") -> "自编 · " + sense.label
-                BuildConfig.FULL_LEXICON && ':' !in sense.id -> "自编 · " + sense.label
-                else -> sense.label
-            }
+            val title = sense.caption.ifEmpty { "释义" }
             box.addView(label("${(i + 1).toString().padStart(2, '0')}   $title", 14, green, true).apply {
                 setPadding(0, 7.dp, 0, 11.dp)
             })
             box.divider()
             val wiki = sense.id.substringBefore(':').takeIf { it in wikiSources }
             val source = wiki?.last()
-            val japaneseFirst = sense.id.startsWith("jm:") || source == 'j'
-            if (japaneseFirst) box.translation("日语", sense.ja, sense.kana)
-            if (source == 'e') box.translation("英语", sense.en, sense.ipa)
-            box.translation("中文", sense.zh, sense.pinyin)
-            if (source != 'e') box.translation("英语", sense.en, sense.ipa)
-            if (!japaneseFirst) box.translation("日语", sense.ja, sense.kana)
+            box.translation("中文", sense.zh, sense.pinyin, bold = sense.complete)
+            box.translation("日语", sense.ja, sense.kana)
+            box.translation("英语", sense.en, sense.ipa)
             if (wiki != null) {
-                val language = if (wiki[1] == 'z') "zh" else "ja"
+                val edition = if (wiki[1] == 't') wiki.last() else wiki[1]
+                val language = if (edition == 'z') "zh" else "ja"
                 val head = when (source) { 'j' -> sense.ja; 'e' -> sense.en; else -> sense.zh }
                 val page = Uri.parse("https://$language.wiktionary.org/wiki/").buildUpon()
                     .appendPath(head.replace(' ', '_')).build()
@@ -420,10 +423,15 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun openOnline() {
+    private fun openOnline(gap: Language?) {
         val term = query.text.toString().trim()
         if (term.isEmpty()) return
-        val uri = Uri.parse("https://zh.wiktionary.org/w/index.php").buildUpon()
+        val edition = when (gap) {
+            Language.JA -> "ja"
+            Language.EN -> "en"
+            else -> "zh"
+        }
+        val uri = Uri.parse("https://$edition.wiktionary.org/w/index.php").buildUpon()
             .appendQueryParameter("search", term).build()
         openPage(uri)
     }

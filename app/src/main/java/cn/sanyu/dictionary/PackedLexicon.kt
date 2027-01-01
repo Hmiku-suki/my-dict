@@ -14,7 +14,8 @@ internal class PackedLexicon(
     private val channel: FileChannel,
     private val base: Long,
     private val length: Long,
-    private val cacheBytes: Int = 1024 * 1024
+    private val cacheBytes: Int = 1024 * 1024,
+    private val prefixWindow: Int = 5
 ) : Closeable {
     private val sensesPerBlock: Int
     private val senseCount: Int
@@ -156,12 +157,15 @@ internal class PackedLexicon(
                 }
                 require(id in 0 until senseCount)
                 if (ids.add(id) && !exact) prefixes[id] = String(term, 0, size, Charsets.UTF_8)
-                if (!exact && ids.size == 5) break@search
+                if (!exact && ids.size == prefixWindow) break@search
             }
             // The writer never splits the posting list for a single term.
             if (exact) break
         }
-        return Results(exact, ids.map { id ->
+        // In the combined file, earlier ordinals include the curated headwords.
+        // Inspect a bounded window of postings, still decode at most five suggestions.
+        val selected = if (!exact && ids.size > 5) ids.sorted().take(5) else ids
+        return Results(exact, selected.map { id ->
             val result = sense(id)
             if (!exact && result.isReverse(prefixes.getValue(id))) result.reverseCandidate() else result
         })

@@ -55,7 +55,7 @@ class DictionaryTest {
         }
     }
 
-    @Test fun licensedDictionariesAreLocalAndSeparate() {
+    @Test fun oneIndexContainsBothOriginalAndEnrichedMeanings() {
         val context = RuntimeEnvironment.getApplication()
         LocalDictionary(context).use { dictionary ->
             if (!BuildConfig.FULL_LEXICON) {
@@ -64,8 +64,8 @@ class DictionaryTest {
             }
             val results = dictionary.find("海豚")
             assertTrue(results.exact)
-            assertTrue(results.senses.any { it.id.startsWith("cc:") && it.en == "dolphin" && it.ja.isEmpty() })
-            assertTrue(results.senses.any { it.id.startsWith("jm:") && "いるか" in it.ja && it.zh.isEmpty() })
+            assertTrue(results.senses.any { it.id.startsWith("cc:") && it.zh == "海豚" && it.en == "dolphin" && it.ja == "ドルフィン" })
+            assertTrue(results.senses.any { it.id.startsWith("jm:") && "いるか" in it.ja && "海豚" in it.zh })
             assertTrue(dictionary.find("ｵﾆｷﾞﾘ").senses.any { "rice ball" in it.en })
             assertTrue(dictionary.find("yu3 zhou4").senses.any { it.zh == "宇宙" })
             assertTrue(dictionary.find("人工智能").senses.any { "artificial intelligence" in it.en })
@@ -80,6 +80,65 @@ class DictionaryTest {
         }
     }
 
+    @Test fun formerlyJapaneseEnglishOnlyIsNowTheSameOfflineRecordInThreeLanguages() {
+        if (!BuildConfig.FULL_LEXICON) return
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(listOf("trilingual.syd"), context.assets.list("")!!.filter { it.endsWith(".syd") })
+        LocalDictionary(context).use { dictionary ->
+            for (query in listOf("焼き芋", "やきいも", "烤红薯", "roasted sweet potato")) {
+                val hit = dictionary.find(query)
+                assertTrue(query, hit.exact)
+                val s = hit.senses.first { it.id == "jm:1350460:1" }
+                assertEquals("烤红薯", s.zh)
+                assertTrue(s.en.contains("roasted sweet potato"))
+                assertEquals("焼き芋" to "やきいも", s.shortJapanese(normalize(query)))
+                assertNull(s.direction(normalize(query)))
+            }
+            val meanings = dictionary.find("大丈夫").senses.filter { it.id.startsWith("jm:1414150:") }
+            assertTrue(meanings.any { "婉拒" in it.zh && "no thanks" in it.en })
+            assertTrue(meanings.any { "没事" in it.zh && "safe" in it.en })
+            assertTrue(dictionary.find("取り戻しました").senses.any { it.complete && "取回" in it.zh })
+        }
+    }
+
+    @Test fun overviewAndDetailsShowTranslationsWithoutSourceNames() {
+        if (!BuildConfig.FULL_LEXICON) return
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val a = controller.get()
+            a.findViewById<EditText>(R.id.query).setText("焼き芋")
+            repeat(2) { pass ->
+                a.waitFor("烤红薯")
+                a.waitFor("焼き芋")
+                a.waitFor("roasted sweet potato")
+                val visible = texts(a.findViewById(R.id.content)).joinToString { it.text }
+                for (provider in listOf("JMdict", "CC-CEDICT", "WordNet", "维基词典", "自编")) {
+                    assertFalse(visible, provider in visible)
+                }
+                if (pass == 0) a.waitFor("全部 ").performClick()
+            }
+            assertNull(shadowOf(a).nextStartedActivity)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun missingLanguageSearchIsOptional() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val a = controller.get()
+            a.findViewById<EditText>(R.id.query).setText("試験")
+            a.showResults(Results(true, listOf(Sense("jm:1", "JMdict · noun", "", "", "exam", "", "試験", ""))))
+            assertNull(shadowOf(a).nextStartedActivity)
+            texts(a.findViewById(R.id.content)).first { it.text.startsWith("补查中文") }.performClick()
+            val url = shadowOf(a).nextStartedActivity.data!!
+            assertEquals("zh.wiktionary.org", url.host)
+            assertEquals("試験", url.getQueryParameter("search"))
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test fun creditsRemainAccessibleFromSearch() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
@@ -90,7 +149,7 @@ class DictionaryTest {
                 shadowOf(list).clickOnItem(0)
                 val page = ShadowAlertDialog.getLatestAlertDialog()
                 val text = page.findViewById<TextView>(android.R.id.message).text.toString()
-                for (source in listOf("JMdict", "CC-CEDICT", "WordNet", "CC BY-SA 4.0")) {
+                for (source in listOf("JMdict", "CC-CEDICT", "WordNet", "Jitendex", "greyindex", "CC BY-SA 4.0")) {
                     assertTrue(source, source in text)
                 }
                 page.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
@@ -295,6 +354,19 @@ class DictionaryTest {
         assertNull(listOf(water).sharedHead("みず"))
     }
 
+    @Test fun alignedOverviewFoldsDuplicateTranslationsButPreservesDifferentMeanings() {
+        val full = Sense("jm:1", "JMdict · noun (common) (futsuumeishi)", "烤红薯", "",
+            "roasted sweet potato", "", "焼き芋、焼芋【やきいも】", "")
+        val paraphrase = full.copy(id = "wzj:1", ja = "焼き芋", zh = "烤地瓜", en = "")
+        assertEquals("名词", full.caption)
+        assertEquals(listOf(full), listOf(full, paraphrase).overview("焼き芋"))
+        val a = full.copy(zh = "银行", en = "bank", ja = "銀行【ぎんこう】")
+        val b = full.copy(id = "cc:2", zh = "银行／銀行", en = "bank", ja = "")
+        val c = full.copy(id = "jm:2", zh = "河岸", en = "bank", ja = "川岸【かわぎし】")
+        assertEquals(listOf(a, c), listOf(a, b, c).overview("bank"))
+        assertEquals(listOf(b), listOf(b).overview("银行"))
+    }
+
     @Test fun comparisonHasTwoReadingsAndOnlyAppearsForMatchingQueries() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
@@ -346,8 +418,8 @@ class DictionaryTest {
             activity.waitFor("正如")
             input.setText("海豚")
             activity.waitFor("dolphin")
-            activity.waitFor("日语 → 中文")
-            activity.waitFor("中文 → 日语")
+            activity.waitFor("日语")
+            activity.waitFor("中文")
             input.setText("取り戻しました")
             activity.waitFor("可能的原形")
             activity.waitFor("取回")
@@ -374,7 +446,7 @@ class DictionaryTest {
             input.setText("未收录 & A+B?")
             activity.waitFor("未找到匹配词")
             assertNull(shadowOf(activity).nextStartedActivity)
-            activity.waitFor("查维基词典").performClick()
+            activity.waitFor("在线查词").performClick()
             val intent = shadowOf(activity).nextStartedActivity
             assertEquals(Intent.ACTION_VIEW, intent.action)
             assertEquals("zh.wiktionary.org", intent.data?.host)

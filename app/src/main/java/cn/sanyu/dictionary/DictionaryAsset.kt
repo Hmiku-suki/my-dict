@@ -12,9 +12,10 @@ internal object DictionaryAsset {
         // Read the raw APK descriptor. Apply the ZIP entry offset exactly once in PackedLexicon.
         val stream = ParcelFileDescriptor.AutoCloseInputStream(asset.parcelFileDescriptor)
         return try {
-            val lexicon = PackedLexicon(stream.channel, asset.startOffset, asset.length, cacheBytes)
+            val lexicon = PackedLexicon(stream.channel, asset.startOffset, asset.length, cacheBytes,
+                prefixWindow = if (name == "trilingual.syd") 64 else 5)
             // Only the generated copies from v0.1/v0.2 can be removed on upgrade.
-            if (name == "dictionary.syd") {
+            if (name == "dictionary.syd" || name == "trilingual.syd") {
                 File(context.noBackupFilesDir, "lexicon").listFiles()?.forEach {
                     if (it.isFile && previousCopy.matches(it.name)) it.delete()
                 }

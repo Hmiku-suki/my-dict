@@ -10,6 +10,12 @@ data class Sense(
     val ja: String, val kana: String
 )
 
+internal val Sense.complete get() = zh.isNotBlank() && ja.isNotBlank() && en.isNotBlank()
+
+// A Chinese gloss may be a lookup key too. It is not proof of a Japanese headword hit.
+internal fun Sense.matchesJapanese(key: String): Boolean =
+    ja.split('；', '【', '】', '、').any { it.isNotEmpty() && normalize(it) == key }
+
 data class Results(val exact: Boolean, val senses: List<Sense>, val baseForms: List<String> = emptyList())
 
 // Keep in sync with tools/build_dictionary.py. Preserve Han characters across languages.
@@ -56,6 +62,7 @@ internal fun combine(key: String, results: List<Results>): Results {
     // Keep non-name meanings ahead of transliterations when they share a spelling.
     ordered.addAll(usage)
     ordered.addAll(groups["pick"].orEmpty())
+    val curated = ordered.size
     val priority = if (latin) listOf("wze", "wje", "wn", "cc", "jm")
         else if (key.length == 1 && key.first() in '一'..'鿿')
             listOf("wzz", "wjj", "wjz", "wzj", "cc", "jm", "wn", "cow", "wnja")
@@ -76,6 +83,27 @@ internal fun combine(key: String, results: List<Results>): Results {
     }
     sources.forEach { ordered.add(it.first()) }
     sources.forEach { ordered.addAll(it.drop(1)) }
+    // Keep a direct Chinese reading for shared Han spellings, and an English
+    // headword for Latin queries. A translation match alone can be ambiguous.
+    if (exact && curated < 3) {
+        val kana = key.any { it in 'ぁ'..'ゖ' }
+        val lead = if (latin) ordered.take(3).firstOrNull { it.complete && it.id.startsWith("wn:") }
+            else groups["jm"]?.firstOrNull { it.complete && it.matchesJapanese(key) }
+                ?: groups["wtz"]?.firstOrNull() ?: groups["wtj"]?.firstOrNull()
+                ?: groups["wn"]?.firstOrNull { it.complete }
+        if (lead != null && (kana || curated == 0 || lead in ordered.take(3))) {
+            ordered.remove(lead)
+            ordered.add(curated, lead)
+        }
+        if (!kana && !latin && curated == 0 && lead != null) {
+            val chinese = ordered.firstOrNull { it.id.startsWith("cc:") &&
+                it.zh.split('／').any { form -> normalize(form) == key } }
+            if (chinese != null && chinese !in ordered.take(3)) {
+                ordered.remove(chinese)
+                ordered.add(2, chinese)
+            }
+        }
+    }
     // Protect the first three senses and the original article links in both directions.
     val reverse = groups["reverse"].orEmpty().map { if (exact) it.reverseCandidate() else it }
     if (reverse.isNotEmpty()) {

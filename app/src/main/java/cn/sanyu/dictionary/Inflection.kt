@@ -119,7 +119,7 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
             if (isEnglish) {
                 sense.id.startsWith("wn:") && candidates.any { sense.id.last() in it.tag } &&
                     sense.en.split(", ").any { normalize(it) == word }
-            } else sense.id.startsWith("jm:") && candidates.any { it.tag in sense.label }
+            } else sense.id.startsWith("jm:") && sense.matchesJapanese(word) && candidates.any { it.tag in sense.label }
         }
         if (confirmed.isEmpty()) continue
         lemmas.add(word)
@@ -146,7 +146,7 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
                 }
             }
         }
-        for (s in usage + translations + confirmed) matches[s.id] = s
+        for (s in usage + confirmed.filter { it.complete }.take(1) + translations + confirmed) matches[s.id] = s
     }
     return if (matches.isEmpty()) direct else Results(false, matches.values.toList(), lemmas)
 }

@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED
 
 from build_dictionary import PACK, ROOT, ASSETS
+from trilingual import local_hashes
 
 
 def check(path, full=False):
@@ -13,33 +14,21 @@ def check(path, full=False):
         bad = apk.testzip()
         if bad:
             raise ValueError(f"Corrupt APK member: {bad}")
-        data = apk.getinfo("assets/dictionary.syd")
-        if data.compress_type != ZIP_STORED:
-            raise ValueError("Dictionary needs ZIP_STORED for Android AssetManager.openFd")
-        if "assets/dictionary.db" in apk.namelist():
-            raise ValueError("Duplicate unpacked dictionary")
-        with apk.open(data) as packed, PACK.open("rb") as local:
-            while True:
-                chunk = local.read(1024 * 1024)
-                if packed.read(1024 * 1024) != chunk:
-                    raise ValueError("Packaged dictionary differs from the local build")
-                if not chunk:
-                    break
-        phrases = apk.getinfo("assets/phrases.syd")
-        if phrases.compress_type != ZIP_STORED or apk.read(phrases) != (ASSETS / "phrases.syd").read_bytes():
-            raise ValueError("Phrase pack mismatch")
-        size = data.compress_size + phrases.compress_size
-        if full or any(name.startswith("assets/") and name not in {data.filename, phrases.filename} for name in apk.namelist()):
+        size = 0
+        assets = [i[7:] for i in apk.namelist() if i.startswith("assets/")]
+        if full or "manifest.json" in assets:
             manifest = json.loads(apk.read("assets/manifest.json"))
             if not manifest["stats"]["wiktionary"].get("reverse_postings"):
                 raise ValueError("Missing bilingual reverse index")
             locked = json.loads((ROOT / "data/sources.lock.json").read_text(encoding="utf-8"))
             if manifest["sources"] != locked:
                 raise ValueError("Dictionary sources differ from the lock file")
-            names = {"cedict.syd", "jmdict.syd", "wordnet.syd", "wiktionary.syd", "licenses/sources.txt",
+            names = {"trilingual.syd", "licenses/sources.txt",
                      "licenses/edrdg.html", "licenses/jmproject.html", "licenses/cc.txt",
                      "licenses/cow.txt", "licenses/pwn.txt", "licenses/wnja.txt"}
-            if names != set(manifest["sha256"]):
+            if manifest.get("local") != local_hashes() or not manifest["stats"]["trilingual"]["complete"]:
+                raise ValueError("Outdated lexicon or missing trilingual records")
+            if sorted(assets) != sorted([*names, "manifest.json"]) or names != set(manifest["sha256"]):
                 raise ValueError("Missing pack or license")
             for name in sorted(names):
                 item = apk.getinfo("assets/" + name)
@@ -53,7 +42,26 @@ def check(path, full=False):
                         checksum.update(block)
                     if checksum.hexdigest() != manifest["sha256"][name]:
                         raise ValueError(f"Bad digest for {name}")
-            print("All four external packs and seven license/document files verified.")
+            print("Single trilingual pack and seven license/document files verified.")
+        else:
+            if sorted(assets) != ["dictionary.syd", "phrases.syd"]:
+                raise ValueError("Unexpected sample assets")
+            data = apk.getinfo("assets/dictionary.syd")
+            if data.compress_type != ZIP_STORED:
+                raise ValueError("Dictionary needs ZIP_STORED for Android AssetManager.openFd")
+            if "assets/dictionary.db" in apk.namelist():
+                raise ValueError("Duplicate unpacked dictionary")
+            with apk.open(data) as packed, PACK.open("rb") as local:
+                while True:
+                    chunk = local.read(1024 * 1024)
+                    if packed.read(1024 * 1024) != chunk:
+                        raise ValueError("Packaged dictionary differs from the local build")
+                    if not chunk:
+                        break
+            phrases = apk.getinfo("assets/phrases.syd")
+            if phrases.compress_type != ZIP_STORED or apk.read(phrases) != (ASSETS / "phrases.syd").read_bytes():
+                raise ValueError("Phrase pack mismatch")
+            size = data.compress_size + phrases.compress_size
         if any(name.endswith(".kotlin_builtins") for name in apk.namelist()):
             raise ValueError("Unexpected Kotlin reflection metadata")
         dex = sum(i.compress_size for i in apk.infolist() if i.filename.endswith(".dex"))

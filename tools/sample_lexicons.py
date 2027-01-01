@@ -2,9 +2,8 @@
 import random
 import sqlite3
 
-from build_dictionary import entries, keys, normalize
+from build_dictionary import normalize
 from build_lexicons import OUTPUT
-from build_phrases import expressions
 
 SAMPLES = {
     "cedict": ("zh", "zh", "／"),
@@ -17,7 +16,6 @@ def main():
     rng = random.Random(2026)
     connections = {}
     queries = []
-    hand = [(item["id"], keys(item)) for item in entries()]
     try:
         for name, (language, column, sep) in SAMPLES.items():
             path = OUTPUT / (name + ".db")
@@ -39,16 +37,14 @@ def main():
                     break
             if len(seen) != 1000:
                 raise ValueError(f"Insufficient sample in {name}")
-        hand.extend((record[0], terms) for record, terms in expressions())
-        connections["wiktionary"] = sqlite3.connect((OUTPUT / "wiktionary.db").as_uri() + "?mode=ro", uri=True)
+        combined = connections["trilingual"] = sqlite3.connect(
+            (OUTPUT / "trilingual.db").as_uri() + "?mode=ro", uri=True)
         rng.shuffle(queries)
         with (OUTPUT / "queries.tsv").open("w", encoding="utf-8") as file:
             for language, word in queries:
                 term = normalize(word)
-                ids = [identifier for identifier, terms in hand if term in terms]
-                for db in connections.values():
-                    ids.extend(row[0] for row in db.execute(
-                        "SELECT id FROM lookup JOIN senses ON sense=ordinal WHERE term=?", (term,)))
+                ids = [row[0] for row in combined.execute(
+                    "SELECT id FROM lookup JOIN senses ON sense=ordinal WHERE term=?", (term,))]
                 file.write(f"{language}\t{word}\t{','.join(sorted(ids))}\n")
     finally:
         for db in connections.values():
