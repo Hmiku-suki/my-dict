@@ -7,12 +7,13 @@ from align import augment
 from build_dictionary import ROOT, FIELDS, create_tables, digest, entries, keys
 from build_phrases import expressions
 from fill_gaps import fill
+from direct_phrases import append_phrases
 from pack import pack
 from verify_pack import verify
 
 
 def local_hashes():
-    names = ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv", "jm-zh-v08.tsv", "wn-zh-v08.tsv")
+    names = ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv", "jm-zh-v08.tsv", "wn-zh-v08.tsv", "jm-zh-v09.tsv", "direct-phrases.tsv")
     return {name: digest(ROOT / "data" / name) for name in names}
 
 
@@ -49,6 +50,7 @@ def integrate(output, assets, folder, proposals, sources):
             linked = augment(db, output / "alignments.tsv")
         with db:
             coverage = fill(db, output, folder, proposals)
+            direct = append_phrases(db)
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("Combined database failed integrity check")
         total, complete = db.execute("SELECT count(*),sum(zh<>'' AND en<>'' AND ja<>'') FROM senses").fetchone()
@@ -56,4 +58,4 @@ def integrate(output, assets, folder, proposals, sources):
     dest = assets / "trilingual.syd"
     pack(path, dest)
     verify(path, dest)
-    return dict(records=total, complete=complete, keys=terms, postings=postings, filled=linked, coverage=coverage, bytes=dest.stat().st_size)
+    return dict(records=total, complete=complete, keys=terms, postings=postings, filled=linked, coverage=coverage, direct=direct, bytes=dest.stat().st_size)

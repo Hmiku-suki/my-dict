@@ -16,7 +16,12 @@ internal val Sense.complete get() = zh.isNotBlank() && ja.isNotBlank() && en.isN
 internal fun Sense.matchesJapanese(key: String): Boolean =
     ja.split('；', '【', '】', '、').any { it.isNotEmpty() && normalize(it) == key }
 
-data class Results(val exact: Boolean, val senses: List<Sense>, val baseForms: List<String> = emptyList())
+data class Results(val exact: Boolean, val senses: List<Sense>, val baseForms: List<String> = emptyList()) {
+    // Suggestions may represent different headwords. Group only resolved matches.
+    internal val meanings by lazy {
+        if (exact || baseForms.isNotEmpty()) senses.groupMeanings() else senses.map { Meaning(it) }
+    }
+}
 
 // Keep in sync with tools/build_dictionary.py. Preserve Han characters across languages.
 fun normalize(text: String): String = buildString {

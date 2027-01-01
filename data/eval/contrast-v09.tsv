@@ -1,0 +1,101 @@
+id	ja	en	expected	other
+jm:2873453:2	水切れ、水切【みずぎれ】	draining of water (from objects such as sponges)	沥|排水|滤水|滴干	干涸|缺水|用尽|枯竭
+jm:2873453:1	水切れ、水切【みずぎれ】	running out of water / drying up (of water sources such as wells)	干涸|缺水|用尽|枯竭	沥|排水|滤水|滴干
+jm:2873013:2	紙芝居アニメ【かみしばいアニメ】	anime with very limited animation or movement / anime with poor animation resembling a slideshow.	动作|静止|低帧|几乎不动	纸芝居|纸戏剧|纸片
+jm:2873013:1	紙芝居アニメ【かみしばいアニメ】	kamishibai-style animation / animation consisting largely of still images with little movement	纸芝居|纸戏剧|纸片	动作|静止|低帧|几乎不动
+jm:2872848:2	直進性【ちょくしんせい】	straight-line propagation (e.g. of light or sound) / straightness	传播|行进	稳定
+jm:2872848:1	直進性【ちょくしんせい】	straight-line stability (of a vehicle) / directional stability	稳定	传播|行进
+jm:2177150:4	利し、鋭し、疾し、敏し、捷し、聆し【とし】	keen / sharp / clever	锐|聪|灵	迅|快
+jm:2177150:3	利し、鋭し、疾し、敏し、捷し、聆し【とし】	quick / rapid / fast	迅|快	锐|聪|灵
+jm:2873657:2	落ち掛かる【おちかかる】	to fall onto (something)	落到|掉在|落在	快要|即将|眼看|将要
+jm:2873657:1	落ち掛かる【おちかかる】	to be about to fall	快要|即将|眼看|将要	落到|掉在|落在
+jm:2873305:4	お客【おきゃく】	party / banquet / reception / feast / dinner	宴|聚会	好骗|冤大头|上当|对付
+jm:2873305:3	お客【おきゃく】	easy mark / sucker	好骗|冤大头|上当|对付	宴|聚会
+jm:1829030:2	赤目、赤眼【あかめ】	red-eye	红眼	眼皮|鬼脸
+jm:1829030:4	赤目、赤眼【あかめ】	facial gesture of pulling one's eyelid down and sticking out one's tongue	眼皮|鬼脸	红眼
+jm:2249720:1	禰宜、祢宜【ねぎ】	senior priest (serving under the chief priest and associate chief priest)	高|副|神职	神职|神官|神社
+jm:2249720:2	禰宜、祢宜【ねぎ】	priest (below chief priest and above junior priest)	神职|神官|神社	高|副|神职
+jm:1645280:1	鞘当て、さや当て【さやあて】	rivalry in love / rivalry for the heart of a woman	情|爱	武士|刀鞘
+jm:1645280:3	鞘当て、さや当て【さやあて】	quarrel between two samurai due to an (accidental) clash of sheaths while crossing paths	武士|刀鞘	情|爱
+jm:2415350:2	ズドン、ずどん	with a thud / with a thump	咚|砰|重物	枪|炮|轰
+jm:2415350:1	ズドン、ずどん	with a bang (of a gun) / with a boom (of artillery)	枪|炮|轰	咚|砰|重物
+jm:2873668:1	おます	to be / to exist	是|在|有	礼貌|客气|敬
+jm:2873668:2	おます	expresses politeness towards the listener (or reader)	礼貌|客气|敬	是|在|有
+jm:1333560:3	集める【あつめる】	to garner (e.g. popularity) / to draw (attention) / to attract (e.g. an audience)	关注|注意|人气|吸引	钱|募|资金|筹
+jm:1333560:2	集める【あつめる】	to raise (money) / to gather (e.g. funds)	钱|募|资金|筹	关注|注意|人气|吸引
+jm:1495740:14	付く、附く【つく】	to become (a state, condition, etc.)	状态|变	名|价
+jm:1495740:11	付く、附く【つく】	to be given (of a name, price, etc.)	名|价	状态|变
+jm:1864800:2	核崩壊【かくほうかい】	karyorrhexis (destructive fragmentation of a dying cell's nucleus)	细胞|碎裂	衰变|核变
+jm:1864800:1	核崩壊【かくほうかい】	nuclear decay / nuclear disintegration	衰变|核变	细胞|碎裂
+jm:2873501:1	布石を打つ【ふせきをうつ】	to place one's stones strategically	棋|落子|布局	准备|铺垫|策略|预先
+jm:2873501:2	布石を打つ【ふせきをうつ】	to make preparations / to develop a strategy	准备|铺垫|策略|预先	棋|落子|布局
+jm:2849068:4	ぽんぽん、ポンポン	one after another / successively	连续|接连|接二连三|接着	直|顾忌|留情|客气
+jm:2849068:3	ぽんぽん、ポンポン	without reservation / unreservedly / snappishly / outspokenly	直|顾忌|留情|客气	连续|接连|接二连三|接着
+jm:2195830:1	ドン引き【どんびき】	being put off (by someone's words, behaviour, etc.) / being taken aback / recoiling (in shock, disgust, etc.) / cringing / being left speechless	反感|退避|扫兴|无语|退缩|受不了|敬而远之	镜|摄像|拍摄
+jm:2195830:2	ドン引き【どんびき】	zooming out or pulling the camera back to get a wider image	镜|摄像|拍摄	反感|退避|扫兴|无语|退缩|受不了|敬而远之
+jm:1315720:6	持つ【もつ】	to hold (a meeting, ceremony, etc.) / to have (e.g. an opportunity)	举行|举办|开会|召开	付|费|承担
+jm:1315720:7	持つ【もつ】	to bear (expenses) / to pay / to cover (costs)	付|费|承担	举行|举办|开会|召开
+jm:2873860:2	掻取【かいどり】	formal outer robe (worn by nobility)	袍|礼服	下摆|衣摆
+jm:2873860:1	掻取【かいどり】	lifting the hem of a kimono	下摆|衣摆	袍|礼服
+jm:2473990:3	スピンオフ	by-product / secondary benefit	副产|附带	衍生|影视
+jm:2473990:2	スピンオフ	spin-off (of a film, TV series, etc.)	衍生|影视	副产|附带
+jm:1487860:2	筆先【ふでさき】	brushwork / handling of a writing brush	笔|运锋	书写|字迹|文章|文字
+jm:1487860:3	筆先【ふでさき】	writing / written words	书写|字迹|文章|文字	笔|运锋
+jm:1256890:2	剣先【けんさき】	pointed tip	尖	和服|衣片
+jm:1256890:3	剣先【けんさき】	pointed upper end of a kimono panel	和服|衣片	尖
+jm:1597890:12	作る、創る、造る【つくる】	to form (a line, etc.)	排|列	借口|编造
+jm:1597890:10	作る、創る、造る【つくる】	to fabricate (an excuse, etc.)	借口|编造	排|列
+jm:1398990:1	双璧、双壁【そうへき】	(two) matchless things / (two) matchless people	杰出|无双|出众|不分上下|并称|并列|双绝	玉|珠|宝石
+jm:1398990:2	双璧、双壁【そうへき】	pair of bright jewels	玉|珠|宝石	杰出|无双|出众|不分上下|并称|并列|双绝
+jm:2873824:2	三途、三塗【さんず】	Sanzu River	川|河	恶道|恶趣|地狱
+jm:2873824:1	三途、三塗【さんず】	three evil realms of rebirth (hell, hungry ghosts and animals)	恶道|恶趣|地狱	川|河
+jm:1525220:1	抹茶【まっちゃ】	matcha (powder) / powdered green tea	粉	冲|饮|茶水
+jm:1525220:2	抹茶【まっちゃ】	matcha (drink) / tea made with matcha powder	冲|饮|茶水	粉
+jm:2872576:1	公宅【こうたく】	government-provided housing for civil servants (esp. in Hokkaidō)	政府|公务|官舍	公共|公营
+jm:2872576:2	公宅【こうたく】	public housing	公共|公营	政府|公务|官舍
+jm:1198200:2	会わせる、遭わせる、逢わせる【あわせる】	to subject (someone) to (e.g. something painful) / to expose (someone) to (e.g. danger) / to make (someone) go through	遭受|痛苦|处境|让人吃	见|会面|碰面
+jm:1198200:1	会わせる、遭わせる、逢わせる【あわせる】	to make (someone) meet / to let (someone) meet	见|会面|碰面	遭受|痛苦|处境|让人吃
+jm:1949300:2	絡める、搦める【からめる】	to coordinate (something) with / to link	配合|协调|结合	酱|裹
+jm:1949300:4	絡める、搦める【からめる】	to coat (with sauce, syrup, etc.)	酱|裹	配合|协调|结合
+jm:2873331:2	ロンドー	rondeau / rondo	曲|音乐	诗
+jm:2873331:1	ロンドー	rondeau (poetry form)	诗	曲|音乐
+jm:1375820:2	成る程【なるほど】	really / truly / quite / indeed	确实|的确|果然|诚然|真是	虽然|不过|但是|可是|虽说
+jm:1375820:3	成る程【なるほど】	certainly ... (although) / sure ... (but) / admittedly ... (however) / it is true that ... (but)	虽然|不过|但是|可是|虽说	确实|的确|果然|诚然|真是
+jm:1288340:4	腰【こし】；コシ	lower part (of a wall, screen, etc.)	墙|屏风	衣|服装|裤
+jm:1288340:3	腰【こし】；コシ	waist (of a garment)	衣|服装|裤	墙|屏风
+jm:2873642:1	無感【むかん】	being too weak to be felt (of an earthquake) / going unfelt	震|觉不到	麻
+jm:2873642:2	無感【むかん】	numbness	麻	震|觉不到
+jm:2862450:1	それなりに	in itself / as it is / in its own way / as suits the occasion	本身|自身|自有|各自	适度|尚可|还算
+jm:2862450:2	それなりに	reasonably / adequately / within its limitations / within its capacity / respectably	适度|尚可|还算	本身|自身|自有|各自
+jm:2708600:2	単型、単形【たんけい】	monomorphic	单型|单形	模|型腔
+jm:2708600:3	単型、単形【たんけい】	single impression die	模|型腔	单型|单形
+jm:2873654:2	ふわりふわり、フワリフワリ	shifting restlessly from place to place	移动|不安|不定|变来变去	漂|飘
+jm:2873654:1	ふわりふわり、フワリフワリ	floating gently / drifting gently	漂|飘	移动|不安|不定|变来变去
+jm:2873521:2	凛と、凜と【りんと】	clearly / resonantly (of a voice or sound)	响|清|音	威|庄严|凛然
+jm:2873521:1	凛と、凜と【りんと】	with dignity / with a composed, resolute air	威|庄严|凛然	响|清|音
+jm:1693370:1	逆手【さかて、ぎゃくて】	underhand grip (e.g. in gymnastics, etc.)	握|反手	反过来|扭转|利用|反将
+jm:1693370:4	逆手【さかて、ぎゃくて】	turning the tables (on an opponent)	反过来|扭转|利用|反将	握|反手
+jm:2873618:2	ありゃりゃ	refrain syllables in folk songs	衬词|民歌	哎|呀|糟
+jm:2873618:1	ありゃりゃ	oh dear! / well, well	哎|呀|糟	衬词|民歌
+jm:1354250:2	上部【じょうぶ】	higher level (in an organizational hierarchy) / upper echelon	上层|上级|高层	表面|外表
+jm:1354250:3	上部【じょうぶ】	surface / face	表面|外表	上层|上级|高层
+jm:1338180:6	出す【だす】	to produce (a sound, result, etc.) / to start (e.g. a fire)	发|产|作出|声音	提交|上交|交出|递交
+jm:1338180:3	出す【だす】	to submit (e.g. a thesis) / to turn in	提交|上交|交出|递交	发|产|作出|声音
+jm:1526130:1	万丈【ばんじょう】	immense height / immense depth	高|深	气势|气概|热情|旺盛|强烈|激昂
+jm:1526130:2	万丈【ばんじょう】	immense vigour / tremendous fervour / great enthusiasm	气势|气概|热情|旺盛|强烈|激昂	高|深
+jm:1057630:2	サポート	customer support / after-sales service	客服|售后|客户	支持|兼容
+jm:1057630:3	サポート	support (for a feature, format, etc.)	支持|兼容	客服|售后|客户
+jm:2643970:6	だって	you said ...? / ... did you say?	你说|说什么|反问	听说|据说
+jm:2643970:5	だって	they say ... / I hear that ...	听说|据说	你说|说什么|反问
+jm:2873574:2	温柔【おんじゅう】	warm and soft	暖|温热	柔|和|善
+jm:2873574:1	温柔【おんじゅう】	mild / gentle / kind	柔|和|善	暖|温热
+jm:2873424:1	掴ます、摑ます【つかます】	to let someone hold / to make someone grasp	拿|握|抓	贿|塞钱
+jm:2873424:2	掴ます、摑ます【つかます】	to bribe / to slip money to	贿|塞钱	拿|握|抓
+jm:1123520:1	ボーナス	bonus payment (to an employee)	奖金|红利	额外|奖励|加分|赠
+jm:1123520:2	ボーナス	bonus (e.g. points) / extra	额外|奖励|加分|赠	奖金|红利
+jm:1598080:2	摘む、摘まむ、撮む、抓む【つまむ】	to pick up and eat / to snack on	吃|零食	捏|夹|拈
+jm:1598080:1	摘む、摘まむ、撮む、抓む【つまむ】	to pinch / to hold (between one's fingers) / to pick up (with chopsticks, tweezers, etc.)	捏|夹|拈	吃|零食
+jm:1362640:7	深い【ふかい】	late (e.g. hour, season)	晚|夜|时节|季节	颜色|色彩|浓
+jm:1362640:8	深い【ふかい】	deep (color) / dark	颜色|色彩|浓	晚|夜|时节|季节
+jm:1494360:2	不得手【ふえて】	disliked / not to one's liking / distasteful	不喜欢|讨厌|不合|不爱	不擅|不熟|不拿手
+jm:1494360:1	不得手【ふえて】	unskillful / unskilled / inexpert / poor / weak / bad (at)	不擅|不熟|不拿手	不喜欢|讨厌|不合|不爱

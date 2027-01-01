@@ -1,20 +1,20 @@
-# 三语词典 · Android v0.8.0
+# 三语词典 · Android v0.9.0
 
 打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。右上角的月亮或太阳按钮可选择「跟随系统」「日间模式」「夜间模式」。默认跟随系统，手动选择会保存在本机。切换外观时保留当前搜索词。
 
-[v0.8 的补译明细、授权和验证](docs/v0.8.md) · [上一版公开测试包](https://github.com/Hmiku-suki/my-dict/releases/tag/v0.6.0)
+[v0.9 补译明细和授权](docs/v0.9.md) · [独立抽样评审](docs/sense-review.md) · [上一版公开测试包](https://github.com/Hmiku-suki/my-dict/releases/tag/v0.6.0)
 
 **完整词库版**只需一个离线索引。输入「焼き芋」「やきいも」「烤红薯」或「roasted sweet potato」，都能看到同一条中日英释义。查词页按含义展示，数据来源、改动说明与许可在右上角「关于」里。
 
-**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v0.8 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
+**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v0.9 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
 
-**v0.8 补齐 58,244 条双语记录的第三种语言。** 保留 898,304 条原记录，三语字段齐全的记录从 276,342 条增至 334,586 条（37.25%）。 其中原有 19,066 个待补中文的日英义项已补 9,259 个，剩余 9,807 个。试试「猫に小判」「モード」「milk tea」「辞書」。统计按来源义项计数，包含标注为名称直译的专名。字段齐全不代表已经逐条审校。
+**v0.9 已为剩余的 9,807 个 JM 日英义项补写中文，另增 160 组中日直接对译。** 全库三语齐全的来源记录从 334,586 条增至 344,553 / 898,464（38.35%）。新增中文含模型译文，其中 242 条标注暂译、18 条标注存疑。独立抽样的 540 条待双人评审。试试「一日三秋」「一波未平，一波又起」「国士無双」。
 
 ## 速览和全部
 
 - 一般查询在「速览」里先看前三条义项，折叠已包含在三语释义里的重复翻译。相同词头和读音只写一次，自编释义附简短用法。中日文字形相同时保留两种语言的标签。带方向的短行只用于词头与输入明确匹配的来源。查不到精确词头和可验证的原形时，前缀建议单独展示。
 - 12 组容易混淆的词另有自编中日对照。试试「手紙」「丈夫」「先生」「勉強」。每种用法都有读音、中文说明、英语对译和中日短例句。对照内容维护在 [contrasts.xml](app/src/main/res/values/contrasts.xml)，只在命中对应写法时出现。
-- 点「全部」查看各义项的完整写法、读音、用法和原词条链接。页面下方可继续加载。点「速览」返回，换词时自动回到速览。两种视图使用同一次离线检索结果。
+- 点「全部」按合并后的义项浏览。点「展开同义记录」查看同组的完整写法、读音、用法和原词条链接。页面下方可继续加载。点「速览」返回，换词时自动回到速览。两种视图使用同一次离线检索结果。
 
 ## 先试几次查询
 
@@ -44,7 +44,7 @@ Android 应用没有申请 INTERNET 权限。首次启动就能离线查词。�
 | 外观与辨义 | `Appearance.kt`、`QuickView.kt` | 深浅色选择、同形词的两种读法和语言方向 |
 | 词形分析 | `Inflection.kt` | 无精确结果时尝试少量原形，再用原词条的词性验证 |
 | 查询调度 | `SearchController.kt` | 输入后立即在单个后台线程处理，取消排队中的旧请求，在主线程仅展示最新结果 |
-| 检索规则 | `Lookup.kt` | 统一全半角、大小写及部分假名，优先精确匹配，按义项去重 |
+| 检索规则 | `Lookup.kt`、`SenseGroups.kt` | 统一全半角、大小写及部分假名，优先精确匹配，按义项去重 |
 | 本地数据 | `LocalDictionary.kt`、`PackedLexicon.kt` | 二分定位索引块，完整保留精确命中。总库无精确结果时在前 64 个匹配编号中优先展示自编词头，至多 5 条 |
 | 打开词库 | `DictionaryAsset.kt` | 用系统文件描述符读取 APK 中的指定区间。打开新目录后清理旧版生成的数据库副本 |
 | 词库制作 | `data/senses.tsv`、`tools/build_dictionary.py` | 从三语义项和别名构建临时索引，再由 `tools/pack.py` 编译成只读词库 |
@@ -69,7 +69,9 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 
 ## 第三方来源
 
-新增的日中释义来自 [Jitendex](https://jitendex.org/) 对应的[社区中文译本](https://github.com/greyindex/jitendex-yomitan-zh)，按 CC BY-SA 4.0 分发，含模型翻译和模型复核。部分专名取自 [Wikidata](https://www.wikidata.org/) 的 CC0 结构化标签，快照保留实体编号。语言字段齐全并不保证译文正确。参见[取舍规则](docs/v0.8.md)。
+v0.9 结合 JMdict 日英义项编写中文，参考中文维基百科贡献者提供的标题与语言链接，另从中日维基词典翻译表选取直接对译。见[证据及授权](docs/v0.9.md)。
+
+已有部分日中释义来自 [Jitendex](https://jitendex.org/) 对应的[社区中文译本](https://github.com/greyindex/jitendex-yomitan-zh)，按 CC BY-SA 4.0 分发，含模型翻译和模型复核。部分专名取自 [Wikidata](https://www.wikidata.org/) 的 CC0 结构化标签，快照保留实体编号。语言字段齐全并不保证译文正确。参见[取舍规则](docs/v0.8.md)。
 
 真实词库版使用 [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) 社区维护、MDBG 发布的中英数据，以及 James William BREEN 与 Electronic Dictionary Research and Development Group 享有版权的 [JMdict](https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html) 日英数据。两份词典经筛选、索引和压缩，分别按照 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分发。另请参阅 [EDRDG 许可及更新要求](https://www.edrdg.org/edrdg/licence.html)。
 

@@ -35,7 +35,8 @@ internal class SearchController(
         request?.cancel(false)
         if (text.isBlank()) return
         request = worker.submit {
-            val result = runCatching { dictionary.find(text) }
+            // Prepare visible groups on the search worker, once per result.
+            val result = runCatching { dictionary.find(text).also { it.meanings } }
             main.post { if (ticket == revision) display(result) }
         }
     }

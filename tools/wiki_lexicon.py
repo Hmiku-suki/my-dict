@@ -1,6 +1,7 @@
 """Use only the two original Wiktextract editions. Never join through an English gloss."""
 from collections import defaultdict
 from build_dictionary import normalize
+from direct_phrases import check_pairs
 import gzip
 import json
 import re
@@ -151,7 +152,10 @@ def wiktionary(folder, stats, heads):
     dictionary_heads = {lang: frozenset(heads[lang]) for lang in ("zh", "ja")}
     reverse = {"zh": set(), "ja": set()}
     for edition in ("zh", "ja"):
-        for line, item in articles(folder, edition):
+        stream = articles(folder, edition)
+        if folder is not None:
+            stream = check_pairs(edition, stream)
+        for line, item in stream:
             for record, terms in translation_groups(edition, line, item):
                 stats["trilingual_" + edition] += 1
                 yield record, terms

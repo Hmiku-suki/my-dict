@@ -16,8 +16,8 @@ android {
         applicationId 'cn.sanyu.dictionary'
         minSdk 26
         targetSdk 35
-        versionCode 9
-        versionName '0.8.0'
+        versionCode 10
+        versionName '0.9.0'
         testInstrumentationRunner 'cn.sanyu.dictionary.OfflineProbe'
         buildConfigField 'boolean', 'FULL_LEXICON', full.toString()
     }
@@ -51,7 +51,7 @@ dependencies {
 
 if (full) {
     def verifyLexicon = tasks.register('verifyLexicon') {
-        def local = ['senses.tsv', 'phrases.tsv', 'concepts.tsv', 'jm-zh.tsv', 'wikidata-names.tsv', 'jm-zh-v08.tsv', 'wn-zh-v08.tsv']
+        def local = ['senses.tsv', 'phrases.tsv', 'concepts.tsv', 'jm-zh.tsv', 'wikidata-names.tsv', 'jm-zh-v08.tsv', 'wn-zh-v08.tsv', 'jm-zh-v09.tsv', 'direct-phrases.tsv']
         inputs.files(local.collect { rootProject.file("data/$it") })
         inputs.dir(lexiconDir)
         inputs.file(rootProject.file('data/sources.lock.json'))
@@ -61,7 +61,7 @@ if (full) {
             def locked = parser.parse(rootProject.file('data/sources.lock.json'))
             if (manifest.sources != locked) throw new GradleException('Lexicon source lock mismatch')
             if (!manifest.stats.wiktionary.reverse_postings || !manifest.stats.trilingual?.complete ||
-                !manifest.stats.trilingual?.coverage?.added || !manifest.stats.jmdict?.translated) throw new GradleException('Rebuild the v0.8 trilingual lexicon')
+                !manifest.stats.trilingual?.coverage?.jm_supplement || !manifest.stats.jmdict?.translated) throw new GradleException('Rebuild the v0.9 trilingual lexicon')
             local.each { name ->
                 def hash = java.security.MessageDigest.getInstance('SHA-256')
                 def actual = hash.digest(rootProject.file("data/$name").bytes).encodeHex().toString()

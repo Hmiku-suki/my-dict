@@ -8,6 +8,7 @@ from build_dictionary import normalize
 from institutions import institution
 from jitendex import corrections, BAD
 from parallel_titles import japanese_names
+from supplement import supplement
 from web_terms import entities, translation_tables
 
 
@@ -80,10 +81,10 @@ def alternatives(field, value):
     return value.split(" / " if field == "en" else "、")
 
 
-def apply(db, changes, out):
+def apply(db, changes, out, supplemental=()):
     fields, methods = Counter(), Counter()
     out.writerow(["id", "field", "translation", "method", "evidence"])
-    postings = set()
+    postings, additions = set(), set()
     for wid, (field, value, method, source) in sorted(changes.items()):
         if field not in FIELDS or not value.strip() or BAD.search(value):
             raise ValueError("Invalid completion: " + wid)
@@ -96,10 +97,17 @@ def apply(db, changes, out):
         fields[field] += 1
         methods[method] += 1
         out.writerow([wid, field, value, method, source])
+        # Never promote uncertain labels into reverse lookup keys.
+        if method in {"disputed", "tentative"}:
+            continue
         pattern = {"zh": ZH, "ja": JA, "en": EN}[field]
         for term in alternatives(field, value.removesuffix("（名称直译）")):
             if 2 <= len(term) <= 32 and pattern.fullmatch(term):
-                postings.add((normalize(term), row[0]))
+                target = additions if wid in supplemental else postings
+                target.add((normalize(term), row[0]))
+    # Preserve earlier reverse keys even if a new supplement could create the same key.
+    previous = {term for term, _ in postings}
+    postings.update(p for p in additions if p[0] not in previous)
     # Keep existing exact-match lists stable. Add reverse keys only where absent.
     new = {term for term, _ in postings}
     new.difference_update(t for t, in db.execute("SELECT DISTINCT term FROM lookup"))
@@ -132,8 +140,12 @@ def fill(db, output, folder, proposals):
     before = gaps(db)
     titles = list(entities(folder))
     changes, conflicts = propose(db, records, proposals, titles, translation_tables(folder))
+    # Freeze previous alignments first. New translations are never inputs to matching.
+    extra = supplement(db, {r[0] for r in records} - changes.keys())
+    changes.update(extra)
+    conflicts.difference_update(extra)
     with (output / "coverage.tsv").open("w", encoding="utf-8", newline="") as stream:
-        stats = apply(db, changes, writer(stream))
+        stats = apply(db, changes, writer(stream), extra)
     with (output / "gaps.tsv").open("w", encoding="utf-8", newline="") as stream:
         gap_file = writer(stream)
         gap_file.writerow(["id", "field", "reason", "zh", "en", "ja"])
@@ -146,6 +158,6 @@ def fill(db, output, folder, proposals):
         table.writerow(header)
         table.writerows(remaining)
     stats.update(before=dict(before), after=dict(after), conflicts=len(conflicts),
-                 jm_before=len(records), jm_after=len(remaining))
+                 jm_before=len(records), jm_supplement=len(extra), jm_after=len(remaining))
     print("coverage", stats, flush=True)
     return stats

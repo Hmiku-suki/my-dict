@@ -1,4 +1,4 @@
-"""Check every original field and posting against v0.7, then export the evidence and backlog."""
+"""Check every original field and posting against v0.7 or v0.8, then export the evidence and backlog."""
 import argparse
 from collections import Counter
 from contextlib import closing
@@ -11,11 +11,12 @@ from urllib.parse import quote
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from build_lexicons import OUTPUT, ROOT, SOURCE
+from direct_phrases import PATH as DIRECT, phrases
 from review_kit import clean
 from web_terms import translation_tables
 
 
-def audit(db, changes, stats):
+def audit(db, changes, stats, since_v08=False):
     db.execute("CREATE TEMP TABLE edits(id TEXT PRIMARY KEY,field TEXT,value TEXT)")
     db.executemany("INSERT INTO edits VALUES(?,?,?)", (r[:3] for r in changes))
     old = db.execute("SELECT count(*) FROM old.senses").fetchone()[0]
@@ -28,19 +29,30 @@ def audit(db, changes, stats):
         AND CASE WHEN e.field='ja' THEN a.ja='' AND e.value=b.ja AND b.ja<>'' ELSE a.ja=b.ja END
         AND CASE WHEN e.field='en' THEN a.en='' AND e.value=b.en AND b.en<>'' ELSE a.en=b.en END
         AND (e.id IS NULL OR (b.zh<>'' AND b.ja<>'' AND b.en<>''))""").fetchone()[0]
-    if old != current or old != same:
+    expressions = list(phrases())
+    if current != old + len(expressions) or old != same:
         raise ValueError("Missing or changed original records")
-    # Each pre-existing exact list must have the same ordinals. A new key may have multiple senses.
+    last = db.execute("SELECT max(ordinal) FROM old.senses").fetchone()[0]
+    actual = db.execute("SELECT * FROM main.senses WHERE ordinal>? ORDER BY ordinal", (last,)).fetchall()
+    expected = [(i, *r) for i, (_, _, r, _) in enumerate(expressions, last + 1)]
+    if actual != expected or Counter(src.split(":")[0] for src, *_ in expressions) != stats["direct"]:
+        raise ValueError("Unexpected direct expression")
+    expected_keys = {(t, i) for i, (*_, terms) in enumerate(expressions, last + 1) for t in terms}
+    if set(db.execute("SELECT * FROM main.lookup WHERE sense>?", (last,))) != expected_keys:
+        raise ValueError("Unexpected direct expression posting")
+    # Only the verified direct phrases may add entries to old lists.
     for query in ("""SELECT * FROM old.lookup EXCEPT SELECT * FROM main.lookup LIMIT 1""",
-                  """SELECT term FROM (SELECT * FROM main.lookup EXCEPT SELECT * FROM old.lookup)
+                  """SELECT term FROM (SELECT * FROM main.lookup WHERE sense<=(SELECT max(ordinal) FROM old.senses)
+                                       EXCEPT SELECT * FROM old.lookup)
                      INTERSECT SELECT term FROM old.lookup LIMIT 1"""):
         if db.execute(query).fetchone():
             raise ValueError("Changed a pre-existing posting list")
     count = db.execute("SELECT count(*) FROM edits JOIN main.senses USING(id)").fetchone()[0]
     completed = db.execute("SELECT count(*) FROM old.senses WHERE zh<>'' AND en<>'' AND ja<>''").fetchone()[0]
-    if count != stats["coverage"]["added"] or completed + count != stats["complete"]:
+    target = stats["coverage"]["jm_supplement" if since_v08 else "added"]
+    if count != target or completed + count + len(expressions) != stats["complete"]:
         raise ValueError("Coverage does not match manifest")
-    print(f"Verified {same} original records, all old posting lists and {count} changed fields.")
+    print(f"Verified {same} original records, all old postings, {count} changed fields and {len(expressions)} direct phrases.")
 
 
 def export(baseline, folder=OUTPUT, sources=SOURCE):
@@ -54,18 +66,39 @@ def export(baseline, folder=OUTPUT, sources=SOURCE):
     header, *changes = read("coverage.tsv")
     with closing(sqlite3.connect((folder / "trilingual.db").as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("ATTACH DATABASE ? AS old", ((baseline.resolve() / "trilingual.db").as_uri() + "?mode=ro",))
-        audit(db, changes, stats)
+        since_v08 = db.execute("SELECT 1 FROM old.metadata WHERE name='jm-zh-v08.tsv'").fetchone() is not None
+        if since_v08:
+            with (ROOT / "data/jm-zh-v09.tsv").open(encoding="utf-8") as stream:
+                ids = {r["id"] for r in csv.DictReader(stream, delimiter="\t")}
+            changes = [r for r in changes if r[0] in ids]
+        audit(db, changes, stats, since_v08)
         jm = Counter(r[3] for r in changes if r[0].startswith("jm:"))
         print("JM additions", dict(jm))
-        if sum(jm.values()) != stats["coverage"]["jm_before"] - stats["coverage"]["jm_after"]:
+        coverage = stats["coverage"]
+        expected = coverage["jm_supplement"] if since_v08 else coverage["jm_before"] - coverage["jm_after"]
+        if sum(jm.values()) != expected:
             raise ValueError("JM backlog mismatch")
+        titles = ROOT / "data/evidence/zhwiki-v09.tsv"
+        with titles.open(encoding="utf-8") as stream:
+            links = [(r["id"], r["entity"]) for r in csv.DictReader(stream, delimiter="\t")]
+        if sorted(links) != sorted((r[0], r[4]) for r in changes if r[3] == "zh_title"):
+            raise ValueError("Chinese title evidence does not match")
         urls = {f"we:{line}:{group}": "https://en.wiktionary.org/wiki/" + quote(en.replace(" ", "_"))
-                for line, group, en, _, _ in translation_tables(sources)}
+                for line, group, en, _, _ in translation_tables(sources)} if any(r[4].startswith("we:") for r in changes) else {}
         with ZipFile(folder / "coverage.zip", "w", compression=ZIP_DEFLATED) as bundle:
             for path in sorted((assets / "licenses").iterdir()):
                 bundle.write(path, "licenses/" + path.name)
             bundle.write(assets / "manifest.json", "manifest.json")
-            bundle.write(ROOT / "docs/v0.8.md", "README.md")
+            bundle.write(ROOT / "docs/v0.9.md", "README.md")
+            bundle.write(DIRECT, DIRECT.name)
+            bundle.write(titles, titles.name)
+            with bundle.open("uncertain.tsv", "w") as raw, TextIOWrapper(raw, encoding="utf-8-sig", newline="") as text:
+                table = csv.writer(text, delimiter="\t")
+                table.writerow(["id", "method", "ja", "en", "zh"])
+                for wid, _, zh, method, _ in changes:
+                    if method in {"tentative", "disputed"}:
+                        ja, en = db.execute("SELECT ja,en FROM senses WHERE id=?", (wid,)).fetchone()
+                        table.writerow(map(clean, [wid, method, ja, en, zh]))
             with bundle.open("coverage.tsv", "w") as raw, TextIOWrapper(raw, encoding="utf-8-sig", newline="") as text:
                 table = csv.writer(text, delimiter="\t")
                 table.writerow([*header, "zh", "en", "ja", "url"])
@@ -87,7 +120,7 @@ def export(baseline, folder=OUTPUT, sources=SOURCE):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("baseline", type=Path, help="directory containing the v0.7 trilingual.db")
+    cli.add_argument("baseline", type=Path, help="directory containing the v0.7 or v0.8 trilingual.db")
     cli.add_argument("--source", type=Path, default=SOURCE)
     args = cli.parse_args()
     export(args.baseline, sources=args.source)
