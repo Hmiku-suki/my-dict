@@ -1,0 +1,108 @@
+<resources>
+    <string name="title">三语词典</string>
+    <string name="about">关于</string>
+    <string name="sources">来源与许可</string>
+    <string name="search_hint">输入中文、英语或日语</string>
+    <string name="search_hint_zh">输入中文或拼音</string>
+    <string name="search_hint_ja">输入日语、假名或罗马音</string>
+    <string name="search_hint_en">输入英语单词或词组</string>
+    <string name="clear">清空搜索</string>
+    <string name="online">在线查词 ↗</string>
+    <string name="online_desc">通过外部浏览器查询当前输入</string>
+    <string name="lookup_missing">补查%1$s ↗</string>
+    <string name="lookup_missing_desc">在外部浏览器补查%1$s</string>
+    <string name="appearance">外观</string>
+    <string name="appearance_desc">切换日间或夜间模式</string>
+    <string-array name="appearance_choices">
+        <item>跟随系统</item>
+        <item>日间模式</item>
+        <item>夜间模式</item>
+    </string-array>
+
+    <string name="input_lang_title">输入语言</string>
+    <string name="input_lang_desc">选择输入语言</string>
+    <string name="input_lang_auto_short">自动 ▾</string>
+    <string name="input_lang_zh_short">中文 ▾</string>
+    <string name="input_lang_ja_short">日语 ▾</string>
+    <string name="input_lang_en_short">英语 ▾</string>
+    <string-array name="input_lang_choices">
+        <item>自动识别</item>
+        <item>中文</item>
+        <item>日语</item>
+        <item>英语</item>
+    </string-array>
+
+    <string name="lang_zh">中文</string>
+    <string name="lang_ja">日语</string>
+    <string name="lang_en">英语</string>
+
+    <string name="process_text_label">三语查词</string>
+    <string name="share_label">用三语词典查词</string>
+
+    <string name="recent_searches">最近查询</string>
+    <string name="clear_history">清空</string>
+    <string name="clear_history_confirm">清空全部本地查询记录？</string>
+    <string name="clear_history_action">清空</string>
+    <string name="remove_history_item">删除记录 %1$s</string>
+
+    <string name="try_these">试试这些词</string>
+    <string name="example_tegami_hint">中日同形词</string>
+    <string name="example_bank_hint">一词多义</string>
+    <string name="example_cat_hint">日语惯用语</string>
+    <string name="example_saiweng_hint">中文成语</string>
+    <string name="example_ice_hint">英语习语</string>
+    <string name="footer_full">已内置离线词库，支持拼音、假名和日语罗马音。</string>
+    <string name="footer_sample">示例版含基础词条和专题词卡。</string>
+
+    <string name="lookup_failed">词库读取失败</string>
+    <string name="lookup_failed_hint">请确认设备有可用空间，再重新输入。</string>
+    <string name="did_you_mean">你想查的是</string>
+    <string name="not_found">未找到匹配词</string>
+    <string name="not_found_hint">本地词库暂未收录。可以试试原形或其他写法，也可以点上方链接在线查询。</string>
+    <string name="prefix_matches">前缀匹配 · 相关词</string>
+    <string name="try_word">试试</string>
+    <string name="try_japanese_reading">按日语读音查</string>
+    <string name="query_term_desc">查询 %1$s</string>
+    <string name="tab_quick">速览</string>
+    <string name="tab_all">全部 %1$d</string>
+    <string name="alt_spelling">另一种写法</string>
+    <string name="romaji_form">罗马音</string>
+    <string name="possible_base_forms">可能的原形 · %1$s</string>
+    <string name="list_separator">、</string>
+    <string name="native_definition">%1$s释义</string>
+    <string name="default_sense_title">释义</string>
+    <string name="expand_variants">展开同义记录（%1$d）</string>
+    <string name="collapse_variants">收起同义记录</string>
+    <string name="variant_prefix">同义</string>
+    <string name="show_more_senses">显示更多义项</string>
+    <string name="wiktionary_source_link">原词条与贡献者 ↗</string>
+    <string name="no_browser">未找到可打开链接的浏览器</string>
+
+    <string name="speak_desc">朗读%1$s</string>
+    <string name="tts_unavailable">设备未启用离线语音合成服务</string>
+    <string name="tts_missing_voice">未安装该语种离线语音包，请在系统文字转语音设置中下载</string>
+
+    <string name="close">关闭</string>
+    <string name="back_to_list">返回目录</string>
+    <string name="sample_about_header">开发示例版 · 内置基础义项和自编专题词卡。未载入第三方数据。</string>
+    <string name="source_item_credits">数据来源、署名和改动说明</string>
+    <string name="source_item_cc">CC BY-SA 4.0 许可全文</string>
+    <string name="source_item_edrdg">EDRDG 许可与更新要求</string>
+    <string name="source_item_jmdict">JMdict 项目文档</string>
+    <string name="source_item_pwn">Princeton WordNet 3.0</string>
+    <string name="source_item_cow">Chinese Open Wordnet 1.1</string>
+    <string name="source_item_wnja">Japanese WordNet 2.1</string>
+    <string name="source_item_privacy">隐私说明</string>
+    <string name="privacy_notice">本应用不申请网络权限，不需要账号，也不收集或向任何第三方传输个人数据。\n\n• 全部查词检索与离线朗读均在设备本地完成，不上传任何查询内容。\n• 外观模式、输入语言偏好与最近查询记录仅保存在本机应用私有目录，且可随时一键清空。\n• 仅当你主动点击「在线查词」「补查」或「原词条与贡献者」时，才会调用系统外部浏览器打开对应网页。\n\n在线隐私政策：\nhttps://github.com/Hmiku-suki/my-dict/blob/main/docs/privacy-policy.md</string>
+
+    <string name="offline_update_title">离线更新词库</string>
+    <string name="offline_update_pick">选择离线增量包（.sydp）</string>
+    <string name="offline_update_restore">还原内置词库</string>
+    <string name="offline_update_no_picker">没有可用的文件选择器</string>
+    <string name="offline_update_restore_confirm">删除导入的增量更新，恢复本版本内置词库？</string>
+    <string name="offline_update_restore_action">还原</string>
+    <string name="offline_update_in_progress">正在更新词库…</string>
+    <string name="offline_update_failed">更新失败，原词库仍可用。请检查文件、版本和可用空间。</string>
+    <string name="offline_update_restored">已还原内置词库</string>
+    <string name="offline_update_done">词库已更新</string>
+</resources>

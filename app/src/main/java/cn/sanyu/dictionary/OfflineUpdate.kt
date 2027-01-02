@@ -36,9 +36,9 @@ internal object OfflineUpdate {
     }
 
     fun options(activity: Activity) {
-        val choices = mutableListOf("选择离线增量包（.sydp）")
-        if (file(activity).isFile) choices.add("还原内置词库")
-        AlertDialog.Builder(activity).setTitle("离线更新词库")
+        val choices = mutableListOf(activity.getString(R.string.offline_update_pick))
+        if (file(activity).isFile) choices.add(activity.getString(R.string.offline_update_restore))
+        AlertDialog.Builder(activity).setTitle(R.string.offline_update_title)
             .setItems(choices.toTypedArray()) { _, which ->
                 if (which == 0) {
                     val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -48,14 +48,14 @@ internal object OfflineUpdate {
                     try {
                         activity.startActivityForResult(pick, REQUEST)
                     } catch (_: android.content.ActivityNotFoundException) {
-                        Toast.makeText(activity, "没有可用的文件选择器", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity, R.string.offline_update_no_picker, Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    AlertDialog.Builder(activity).setMessage("删除导入的增量更新，恢复本版本内置词库？")
-                        .setPositiveButton("还原") { _, _ -> update(activity, null) }
-                        .setNegativeButton("取消", null).show()
+                    AlertDialog.Builder(activity).setMessage(R.string.offline_update_restore_confirm)
+                        .setPositiveButton(R.string.offline_update_restore_action) { _, _ -> update(activity, null) }
+                        .setNegativeButton(android.R.string.cancel, null).show()
                 }
-            }.setNegativeButton("取消", null).show()
+            }.setNegativeButton(android.R.string.cancel, null).show()
     }
 
     @Suppress("DEPRECATION")
@@ -86,7 +86,7 @@ internal object OfflineUpdate {
 
     fun update(activity: Activity, uri: Uri?) {
         if (!BuildConfig.FULL_LEXICON) return
-        Toast.makeText(activity, "正在更新词库…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(activity, R.string.offline_update_in_progress, Toast.LENGTH_SHORT).show()
         val context = activity.applicationContext
         queue.execute {
             val success = try {
@@ -97,12 +97,12 @@ internal object OfflineUpdate {
                 false
             }
             activity.runOnUiThread {
-                val message = when {
-                    !success -> "更新失败，原词库仍可用。请检查文件、版本和可用空间。"
-                    uri == null -> "已还原内置词库"
-                    else -> "词库已更新"
+                val messageRes = when {
+                    !success -> R.string.offline_update_failed
+                    uri == null -> R.string.offline_update_restored
+                    else -> R.string.offline_update_done
                 }
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, messageRes, Toast.LENGTH_LONG).show()
                 if (success && !activity.isFinishing && !activity.isDestroyed) activity.recreate()
             }
         }

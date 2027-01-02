@@ -136,11 +136,15 @@ private val separators = Regex("[、。，,！？!?；;…]+")
 private val latin = Regex("[a-z]+")
 private val japaneseText = Regex("[ぁ-ゖ一-鿿ー]*[ぁ-ゖ][ぁ-ゖ一-鿿ー]*")
 
-private fun lemmas(plain: String, lookup: (String) -> Results): Results? {
+private fun lemmas(
+    plain: String,
+    lookup: (String) -> Results,
+    language: InputLanguage = InputLanguage.AUTO
+): Results? {
     val isEnglish = latin.matches(plain)
     val forms = when {
-        isEnglish -> english(plain)
-        japaneseText.matches(plain) -> japanese(plain)
+        isEnglish && (language == InputLanguage.AUTO || language == InputLanguage.EN) -> english(plain)
+        japaneseText.matches(plain) && (language == InputLanguage.AUTO || language == InputLanguage.JA) -> japanese(plain)
         else -> return null
     }
     val matches = mutableListOf<Pair<String, List<Sense>>>()
@@ -192,11 +196,31 @@ private fun lemmas(plain: String, lookup: (String) -> Results): Results? {
 private val Results.onlyNames: Boolean
     get() = exact && senses.isNotEmpty() && senses.all { it.id.startsWith("wd:") }
 
-internal fun search(key: String, packs: List<PackedLexicon>): Results {
-    fun lookup(word: String) = combine(word, packs.map { it.exact(word) })
-    val direct = combine(key, packs.map { it.find(key) })
+internal fun search(
+    key: String,
+    packs: List<PackedLexicon>,
+    language: InputLanguage = InputLanguage.AUTO
+): Results {
+    fun lookup(word: String) = combine(word, packs.map { it.exact(word) }, language)
+    val direct = combine(key, packs.map { it.find(key) }, language)
     if (key.isEmpty()) return direct
     val plain = key.replace(separators, "")
+    // When Japanese mode is selected explicitly, prioritize romaji-to-kana resolution
+    // so short/colliding romaji like "pan", "ran", "ai", "suki" are not shadowed by English or pinyin.
+    if (language == InputLanguage.JA && plain.isNotEmpty()) {
+        val readings = romanizedReadings(plain, allowShort = true)
+        if (readings.isNotEmpty()) {
+            for (kana in readings) {
+                val hit = lookup(kana)
+                if (hit.exact && !hit.onlyNames) {
+                    return hit.copy(exact = false, matchedForm = kana)
+                }
+            }
+            for (kana in readings) {
+                lemmas(kana, ::lookup, language)?.let { return it.copy(matchedForm = kana) }
+            }
+        }
+    }
     // A film called "Flights" must not suppress the plural of "flight".
     // Preserve normal word and reading resolution, then append the exact name as a separate card.
     val initial = if (plain == key || plain.isEmpty() || direct.exact && !direct.onlyNames) direct else lookup(plain)
@@ -206,13 +230,15 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
         else -> null
     }
     fun withName(hit: Results) = if (name == null) hit else hit.copy(senses = hit.senses + name.senses)
+    val allowEnglishSuggestions = language == InputLanguage.AUTO || language == InputLanguage.EN
     if (initial.exact && !initial.onlyNames) {
         if (initial.senses.all { it.ja.endsWith("の誤記。") || "拼寫錯誤" in it.zh }) {
-            return withName(initial.copy(suggestions = spellingSuggestions(plain, packs)))
+            val suggestions = if (allowEnglishSuggestions) spellingSuggestions(plain, packs) else emptyList()
+            return withName(initial.copy(suggestions = suggestions))
         }
         // Some romanizations also have an English or pinyin entry, e.g. suki.
         // Offer a separate kana lookup; do not mix it with the literal results.
-        if (plain.length >= 4 && initial.senses.size <= 4) {
+        if (language == InputLanguage.AUTO && plain.length >= 4 && initial.senses.size <= 4) {
             for (kana in romanizedReadings(plain)) {
                 if (initial.senses.any { it.matchesJapanese(kana) || normalize(it.kana) == kana }) break
                 val hit = lookup(kana)
@@ -224,26 +250,29 @@ internal fun search(key: String, packs: List<PackedLexicon>): Results {
         return withName(initial)
     }
     if (plain.isEmpty()) return direct
-    lemmas(plain, ::lookup)?.let { return withName(it) }
-    val readings = romanizedReadings(plain)
-    val alternatives = if (readings.isNotEmpty()) readings else alternateSpellings(plain)
+    lemmas(plain, ::lookup, language)?.let { return withName(it) }
+    val readings = if (language == InputLanguage.AUTO || language == InputLanguage.JA) {
+        romanizedReadings(plain, allowShort = language == InputLanguage.JA)
+    } else emptyList()
+    val alternatives = if (readings.isNotEmpty()) readings else alternateSpellings(plain, language)
     for (word in alternatives) {
         val hit = lookup(word)
         if (hit.exact && !hit.onlyNames) return withName(hit.copy(exact = false, matchedForm = word))
     }
     for (word in alternatives) {
         if (word.any { it in 'ぁ'..'ゖ' }) {
-            lemmas(word, ::lookup)?.let { return withName(it.copy(matchedForm = word)) }
+            lemmas(word, ::lookup, language)?.let { return withName(it.copy(matchedForm = word)) }
         }
     }
     if (name != null) return name
     // Prefixes stay stable while typing. Never silently change an input to the
     // closest English spelling. A tap starts a separate exact lookup instead.
     if (direct.senses.isNotEmpty()) {
-        if (plain.length < 3 || direct.senses.any {
+        if (!allowEnglishSuggestions || plain.length < 3 || direct.senses.any {
                 (':' !in it.id || it.id.startsWith("expr:")) && normalize(it.en).startsWith(plain)
             }) return direct
         return direct.copy(suggestions = spellingSuggestions(plain, packs).filterNot { it.startsWith(plain) }.take(1))
     }
-    return direct.copy(suggestions = spellingSuggestions(plain, packs))
+    val suggestions = if (allowEnglishSuggestions) spellingSuggestions(plain, packs) else emptyList()
+    return direct.copy(suggestions = suggestions)
 }

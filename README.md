@@ -1,8 +1,8 @@
-# 三语词典 · Android v1.2.0
+# 三语词典 · Android v1.3.0
 
-打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。右上角的月亮或太阳按钮可选择「跟随系统」「日间模式」「夜间模式」。默认跟随系统，手动选择会保存在本机。切换外观时保留当前搜索词。
+打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号，界面提供中/英/日三语本地化。搜索栏左侧可选择输入语言（默认自动，支持中文 / 日语 / 英语）；每条译文支持调用系统离线语音朗读（TTS）；支持在其他应用中划词「三语查词」或分享纯文本查词；首页提供可随时清空的本地最近查询。右上角的月亮或太阳按钮可选择「跟随系统」「日间模式」「夜间模式」，切换外观时保留当前搜索词。
 
-[下载 Android 安装包](https://github.com/Hmiku-suki/my-dict/releases/download/v1.2.0/SanYu-v1.2.0.apk) · [v1.2 更新与校验](docs/v1.2.md) · [查询示例](docs/search-v1.md) · [补译与抽样](docs/p3.md)
+[下载 Android 安装包](https://github.com/Hmiku-suki/my-dict/releases/download/v1.3.0/SanYu-v1.3.0.apk) · [v1.3 更新说明](docs/v1.3.md) · [v1.2 更新与校验](docs/v1.2.md) · [查询示例](docs/search-v1.md) · [补译与抽样](docs/p3.md)
 
 **完整词库版**只需一个离线索引。输入「焼き芋」「やきいも」「烤红薯」或「roasted sweet potato」，都能看到同一条中日英释义。查词页按含义展示，数据来源、改动说明与许可在右上角「关于」里。
 
@@ -95,7 +95,7 @@ WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许�
 
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 36 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。上架 Google Play（签名 `.aab`、隐私政策与封闭测试）见 [Google Play 上架指南](docs/google-play.md)和[隐私政策](docs/privacy-policy.md)。
 
-检出 v1.2.0 标签后，可下载同版的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.2.0/SanYu-v1.2.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。其他版本请执行下面的完整构建命令。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
+检出 v1.3.0 标签后，可下载同版的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.3.0/SanYu-v1.3.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。其他版本请执行下面的完整构建命令。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
 
 ```sh
 python3 tools/build_lexicons.py --fetch

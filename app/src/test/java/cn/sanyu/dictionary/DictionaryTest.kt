@@ -21,7 +21,7 @@ import java.io.File
 import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "zh")
 class DictionaryTest {
     @Test fun worksFromBundledPack() {
         LocalDictionary(RuntimeEnvironment.getApplication()).use { dictionary ->
