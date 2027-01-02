@@ -156,6 +156,10 @@ https://huggingface.co/datasets/permutans/wikidata-labels · 20260928
 义项与维基修订号见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/fixed-core.md
 参考补译经机器辅助匹配，仍可能有误。
 
+原有词条的鸟类名称 · IOC World Bird List v15.2 · Gill F, D Donsker & P Rasmussen (Eds)
+https://www.worldbirdnames.org/new/ioc-lists/master-list-2/ · Multilingual list
+https://creativecommons.org/licenses/by/3.0/ · 按学名和常用名匹配，节选日文名，原名录另列各语言贡献者。
+
 三语增补 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
 英文维基词典贡献者 {sources['enwiktionary-en.gz']['version']} · Kaikki.org / Wiktextract
 https://en.wiktionary.org/wiki/ · https://kaikki.org/dictionary/English/

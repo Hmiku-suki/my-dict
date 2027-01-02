@@ -54,7 +54,7 @@ if (full) {
         def local = ['senses.tsv', 'phrases.tsv', 'concepts.tsv', 'jm-zh.tsv', 'wikidata-names.tsv', 'jm-zh-v08.tsv', 'wn-zh-v08.tsv', 'jm-zh-v09.tsv', 'direct-phrases.tsv', 'sense-fixes-v1.tsv', 'expressions-v1.tsv', 'links-v1.tsv.gz', 'errata-v1.tsv',
                      'search-links.tsv.gz', 'search-entries.tsv', 'evidence/search-sources.tsv.gz',
                      'whole-links.tsv.gz', 'entity-labels.tsv.gz', 'evidence/whole-sources.tsv.gz', 'word-before-name.tsv',
-                     'core-completions.tsv.gz', 'evidence/core-sources.tsv.gz']
+                     'core-completions.tsv.gz', 'evidence/core-sources.tsv.gz', 'evidence/core-conflicts.tsv']
         inputs.files(local.collect { rootProject.file("data/$it") })
         inputs.dir(lexiconDir)
         inputs.file(rootProject.file('data/sources.lock.json'))
@@ -70,7 +70,9 @@ if (full) {
             if (core?.records != 913879 || core.before != 562660 ||
                 core.ids != '0958c47cb886ecb269d059f1d5b740989147b71be60a5138b2bea3337fce7430' ||
                 core.complete != core.before + core.added || core.complete > core.records ||
-                core.remaining != core.records - core.complete) {
+                core.remaining != core.records - core.complete ||
+                core.by_priority?.keySet() != (['0', '1', '2', '3'] as Set) ||
+                core.by_priority.values().any { it < 0 } || core.by_priority.values().sum() != core.remaining) {
                 throw new GradleException('Original dictionary membership or coverage changed')
             }
             def whole = tri.v1.whole

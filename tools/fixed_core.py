@@ -24,7 +24,8 @@ ORIGINAL = "10179ba16c0565851721d9e8cf48f61de1b26177557377cb23949680a6db77a1"
 HEADER = "id fingerprint zh en ja method"
 LINKS = DATA / "core-completions.tsv.gz"
 SOURCES = DATA / "evidence/core-sources.tsv.gz"
-METHODS = {"expression", "idiom", "parallel", "cross", "tail"}
+CONFLICTS = DATA / "evidence/core-conflicts.tsv"
+METHODS = {"expression", "idiom", "parallel", "cross", "tail", "ioc"}
 
 
 def completions():
@@ -66,6 +67,23 @@ def check_values(row, old):
     return values
 
 
+def check_bird(row, words, evidence):
+    """Match an existing species by its binomial and at least one common name."""
+    match = re.fullmatch(r"\(bird species of China\) (.+?) \(([A-Z][a-z]+ [a-z]+)\)", words[1])
+    if not match or not row["id"].startswith("cc:") or len(evidence) != 6:
+        raise ValueError("Expected CC-CEDICT species and IOC source row")
+    number, taxon, english, zh, traditional, ja = evidence
+
+    def letters(name):
+        return re.sub("[^a-z]", "", name.lower())
+
+    names_match = (bool(letters(english)) and letters(match[1]) == letters(english)
+                   or set(words[0].split("／")).intersection([zh, traditional]))
+    if (not isinstance(number, int) or number < 2 or taxon != match[2] or not names_match
+            or ja != row["ja"] or not re.fullmatch("[ァ-ヺー・]+", ja)):
+        raise ValueError("IOC species mismatch for " + row["id"])
+
+
 def check_source(db, simplify, row, old, proof):
     """Check the saved excerpts against the actual fields, without trusting a match score."""
     wid, method = row["id"], row["method"]
@@ -73,7 +91,7 @@ def check_source(db, simplify, row, old, proof):
     fields = [n for n, field in enumerate(FIELDS) if row[field]]
     hits = set()
     source_type = wid.partition(":")[0]
-    headword = words[{"wzj": 2, "wjj": 2, "wje": 1, "wze": 1}.get(source_type, 0)]
+    headword = words[{"wzj": 2, "wjj": 2, "wje": 1, "wze": 1, "wn": 1}.get(source_type, 0)]
     head = normalize(simplify(headword))
     for ref in proof.get("senses", []):
         source = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?", (ref, SIZE)).fetchone()
@@ -83,6 +101,13 @@ def check_source(db, simplify, row, old, proof):
         for n in fields:
             if row[FIELDS[n]] in (simplify(source[n]) if n == 0 else source[n]):
                 hits.add(n)
+    # A page consulted for context can cover many meanings. It cannot supply a hit.
+    if "context" in proof:
+        ref, title, lang, digest = proof["context"]
+        if (method != "expression" or proof.get("wiki") or title not in headword.split("／")
+                or not title or not re.fullmatch(r"(zh|ja|en)@[1-9]\d*", ref)
+                or lang not in FIELDS or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ValueError("Invalid reference page for " + wid)
     for ref, head, lang, digest, gloss in proof.get("wiki", []):
         if (not re.fullmatch(r"(zh|ja|en)@[1-9]\d*", ref) or lang not in FIELDS
                 or not re.fullmatch("[a-f0-9]{64}", digest) or not head or not gloss
@@ -95,6 +120,8 @@ def check_source(db, simplify, row, old, proof):
         raise ValueError("No external revision for " + wid)
     if method in ("idiom", "parallel") and hits != set(fields):
         raise ValueError("Translation missing from source excerpts for " + wid)
+    if method == "ioc":
+        check_bird(row, words, proof.get("ioc15.2", []))
     if method == "tail":
         tail = old[2].partition("——")[2].strip()
         if (not wid.startswith("wzz:") or not tail or proof.get("tail") != tail
@@ -102,7 +129,7 @@ def check_source(db, simplify, row, old, proof):
                            and gloss.partition("——")[2].strip() == tail
                            for ref, head, lang, digest, gloss in proof.get("wiki", []))):
             raise ValueError("Incomplete riddle ending for " + wid)
-    original_gloss = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1, "wze": 1}
+    original_gloss = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1, "wze": 1, "wn": 4}
     column = original_gloss.get(wid.partition(":")[0])
     if method == "expression" and (not column or not old[column] or proof.get("gloss") != old[column]):
         raise ValueError("Missing original expression for " + wid)
@@ -140,6 +167,22 @@ def fill(db, changes, evidence, simplify):
     return dict(added=len(updates), fields=dict(fields), methods=dict(methods))
 
 
+def verify_conflicts(db, conflicts, incoming=()):
+    """Keep known disagreements out of coverage until reviewed and removed from the list."""
+    seen = set()
+    for item in conflicts:
+        wid = item["id"]
+        old = db.execute("""SELECT label,zh,pinyin,en,ipa,ja,kana FROM senses
+                            WHERE id=? AND ordinal<=?""", (wid, SIZE)).fetchone()
+        refs = item["revisions"].split()
+        if (not old or wid in incoming or wid in seen or all(old[1::2]) or fingerprint(*old) != item["fingerprint"]
+                or not refs or not item["reason"].strip()
+                or any(not re.fullmatch(r"(zh|ja|en)@[1-9]\d*", ref) for ref in refs)):
+            raise ValueError("Stale, completed or invalid conflict " + wid)
+        seen.add(wid)
+    return len(seen)
+
+
 def apply(db):
     before = inventory(db, baseline=True)
     evidence = {}
@@ -147,11 +190,15 @@ def apply(db):
         if row["id"] in evidence:
             raise ValueError("Duplicate evidence")
         evidence[row["id"]] = json.loads(row["evidence"])
+    verify_conflicts(db, records(CONFLICTS, "id fingerprint revisions reason"), evidence)
     changes = fill(db, completions(), evidence, Simplify(db))
     after = inventory(db)
     if after["complete"] != before["complete"] + changes["added"]:
         raise ValueError("Unexpected number of completed senses")
-    return dict(**after, before=before["complete"], **changes)
+    groups = by_priority(db)
+    if sum(groups.values()) != after["remaining"]:
+        raise ValueError("Priority groups differ from the fixed inventory")
+    return dict(**after, before=before["complete"], by_priority=groups, **changes)
 
 
 def validate_totals(total, complete, v1):
@@ -165,31 +212,66 @@ def validate_totals(total, complete, v1):
             or core.get("complete") != BEFORE + added or not 0 < added <= SIZE - BEFORE
             or core.get("remaining") != SIZE - BEFORE - added
             or sum(core.get("missing", {}).values()) != core["remaining"]
+            or set(core.get("by_priority", {})) != {"0", "1", "2", "3"}
+            or sum(core["by_priority"].values()) != core["remaining"]
+            or any(n < 0 for n in core["by_priority"].values())
             or sum(core.get("methods", {}).values()) != added
             or not added <= sum(core.get("fields", {}).values()) <= 2 * added):
         raise ValueError("Inconsistent original dictionary totals")
 
 
-def export_queries(db, path):
-    """Generate paired before/after queries from the original headword, not its translation."""
-    seen = set()
+def query_targets(db, previous=None):
+    """Keep every target ID, including multiple senses that share one lookup."""
+    targets = {}
+    already = {row["id"] for row in records(previous, HEADER)} if previous else set()
+    for change in completions():
+        wid = change["id"]
+        if wid in already:
+            continue
+        zh, en, ja = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?",
+                                (wid, SIZE)).fetchone()
+        if wid.startswith(("wjj:", "wzj:")):
+            key = ("ja", ja)
+        elif wid.startswith("wn:"):
+            # WordNet displays multiple synonyms but indexes each lemma separately.
+            key = ("en", en.partition(", ")[0])
+        elif wid.startswith(("wje:", "wze:")):
+            key = ("en", en)
+        else:
+            key = ("zh", zh.split("／")[0])
+        if not key[1] or re.search(r"[\r\n\t]", key[1]):
+            raise ValueError("No unambiguous headword for " + wid)
+        targets.setdefault(key, set()).add(wid)
+    return targets
+
+
+def export_queries(db, path, previous=None):
+    """Generate paired before/after queries from the original headword."""
+    targets = query_targets(db, previous)
     with path.open("x", encoding="utf-8") as stream:
-        for change in completions():
-            wid = change["id"]
-            zh, en, ja = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?",
-                                    (wid, SIZE)).fetchone()
-            if wid.startswith(("wjj:", "wzj:")):
-                key = ("ja", ja)
-            elif wid.startswith(("wje:", "wze:")):
-                key = ("en", en)
-            else:
-                key = ("zh", zh.split("／")[0])
-            if not key[1] or re.search(r"[\r\n\t]", key[1]):
-                raise ValueError("No unambiguous headword for " + wid)
-            if key not in seen:
-                print(*key, sep="\t", file=stream)
-                seen.add(key)
-    return len(seen)
+        for key in targets:
+            print(*key, sep="\t", file=stream)
+    return len(targets)
+
+
+def search_hits(targets, report):
+    """Count actual target IDs in the preview separately from any complete card."""
+    remaining = targets.copy()
+    hits = Counter()
+    for row in report:
+        key = row["set"], row["query"]
+        wanted = remaining.pop(key, None)
+        if not wanted:
+            raise ValueError("Duplicate or unexpected search query")
+        visible = wanted.intersection(row["ids"].split(","))
+        hits["queries"] += 1
+        hits["complete"] += row["complete"] == "true"
+        hits["target_queries"] += bool(visible)
+        hits["target_senses"] += len(visible)
+        hits["senses"] += len(wanted)
+    if remaining:
+        raise ValueError("Incomplete search report")
+    return dict(hits)
 
 
 def priority(wid, label, english):
@@ -201,6 +283,18 @@ def priority(wid, label, english):
     if "短语" in label or (wid.startswith(("wje:", "wze:")) and " " in english):
         return 2
     return 3
+
+
+def by_priority(db):
+    """Report the same disjoint priority groups used to order the review queue."""
+    groups = {str(i): 0 for i in range(4)}
+    db.create_function("priority", 3, priority)
+    for rank, count in db.execute("""
+        SELECT priority(id,label,en),count(*) FROM senses
+        WHERE ordinal<=? AND (trim(zh)='' OR trim(en)='' OR trim(ja)='')
+        GROUP BY 1""", (SIZE,)):
+        groups[str(rank)] = count
+    return groups
 
 
 def export_queue(db, path):
@@ -226,11 +320,19 @@ if __name__ == "__main__":
     parser.add_argument("--require-complete", action="store_true")
     parser.add_argument("--queue", type=Path, help="New TSV for the next review batch")
     parser.add_argument("--queries", type=Path, help="New headword TSV for SearchCoverage")
+    parser.add_argument("--report", type=Path, help="Check SearchCoverage results against the target IDs")
+    parser.add_argument("--since", type=Path, help="Prior completion TSV or TSV.gz to exclude from the batch")
     args = parser.parse_args()
+    if args.since and not (args.queries or args.report):
+        parser.error("--since requires --queries or --report")
     with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as database:
         result = inventory(database)
+        result["by_priority"] = by_priority(database)
         if args.queries:
-            result["queries"] = export_queries(database, args.queries)
+            result["queries"] = export_queries(database, args.queries, args.since)
+        if args.report:
+            report = records(args.report, "set query match ids complete missing")
+            result["search"] = search_hits(query_targets(database, args.since), report)
         if args.queue:
             result["queue"] = export_queue(database, args.queue)
             if sum(result["queue"].values()) != result["remaining"]:

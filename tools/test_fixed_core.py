@@ -75,6 +75,28 @@ class FixedCoreTest(unittest.TestCase):
         self.assertEqual(core.priority("cc:1", "", "(coll.) a tiny bit"), 0)
         self.assertEqual(core.priority("wje:1", "", "make ends meet"), 2)
 
+    def test_complete_card_does_not_imply_target_sense_visible(self):
+        targets = {("ja", "引けを取る"): {"wjj:1", "wjj:2"}}
+        other = dict(set="ja", query="引けを取る", ids="jm:1", complete="true")
+        result = core.search_hits(targets, [other])
+        self.assertEqual((1, 0), (result["complete"], result["target_queries"]))
+        result = core.search_hits(targets, [dict(other, ids="wjj:2,jm:1")])
+        self.assertEqual((1, 1, 2), (result["target_queries"], result["target_senses"], result["senses"]))
+        for report in ([], [other, other]):
+            with self.assertRaises(ValueError):
+                core.search_hits(targets, report)
+
+    def test_batch_queries_use_one_wordnet_lemma_and_exclude_old_ids(self):
+        self.db.execute("INSERT INTO senses VALUES(2,'wn:1-n','','','','new, fresh','','','')")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "heads.tsv"
+            prev = Path(folder) / "previous.tsv"
+            prev.write_text("id\tfingerprint\tzh\ten\tja\tmethod\nwjj:1\tabc\t旧\told\t\texpression\n",
+                            encoding="utf-8")
+            with patch.object(core, "completions", return_value=[self.row, {"id": "wn:1-n"}]):
+                self.assertEqual(1, core.export_queries(self.db, path, prev))
+            self.assertEqual(path.read_text(encoding="utf-8"), "en\tnew\n")
+
     def test_different_meanings_of_the_same_phrase_are_not_collapsed(self):
         changes = list(core.completions())
         indexed = {r["id"]: r for r in changes}
@@ -96,12 +118,65 @@ class FixedCoreTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 core.check_source(self.db, str, row, old, {"paths": [left, invalid]})
 
+    def test_bird_requires_taxon_and_corroborating_name(self):
+        words = ("北方鸵鸟", "(bird species of China) common ostrich (Struthio camelus)", "")
+        row = dict(id="cc:123", ja="ダチョウ")
+        hit = [2, "Struthio camelus", "Common Ostrich", "非洲鸵鸟", "鴕鳥", "ダチョウ"]
+        core.check_bird(row, words, hit)
+        for column, value in ((1, "Struthio molybdophanes"), (2, "Somali Ostrich"), (5, "キウイ")):
+            wrong = hit.copy()
+            wrong[column] = value
+            with self.assertRaises(ValueError):
+                core.check_bird(row, words, wrong)
+
+    def test_disputed_senses_stay_in_queue_until_resolved(self):
+        note = dict(id="wjj:1", fingerprint=self.row["fingerprint"],
+                    revisions="ja@11 zh@33", reason="原义不一致")
+        self.assertEqual(1, core.verify_conflicts(self.db, [note]))
+        for invalid in (dict(note, revisions=""), dict(note, fingerprint="stale"), dict(note, reason=" ")):
+            with self.assertRaises(ValueError):
+                core.verify_conflicts(self.db, [invalid])
+        self.fill(self.row)
+        with self.assertRaises(ValueError):
+            core.verify_conflicts(self.db, [note])
+
+    def test_context_page_cannot_replace_sense_evidence(self):
+        context = ["ja@100", "引けを取る", "ja", "a" * 64]
+        proof = self.proof[self.row["id"]]
+        proof["context"] = context
+        invalid = [dict(self.row, method="parallel"), dict(self.row, method="idiom")]
+        for row in invalid:
+            with self.assertRaises(ValueError):
+                self.fill(row)
+        context[1] = "取り引き"
+        with self.assertRaises(ValueError):
+            self.fill(self.row)
+        context[1] = "引けを取る"
+        self.assertEqual(self.fill(self.row)["added"], 1)
+
+    def test_figurative_and_spoken_senses_use_the_original_definition(self):
+        expected = {
+            "wzz:1032124:1": ("find joy in everything", "どんなことにも楽しみがある"),
+            "wzz:985420:1": ("no way (emphatic rejection)", "何がそうだ、まさか（強い否定）"),
+            "wzz:412927:1": ("no, thank you", "いいえ、結構です"),
+        }
+        found = {r["id"]: (r["en"], r["ja"]) for r in core.completions() if r["id"] in expected}
+        self.assertEqual(expected, found)
+
+    def test_priority_groups_ignore_new_names(self):
+        self.db.execute("INSERT INTO senses VALUES(?, 'wd:Q1',?,?,?,?,?,?,?)",
+                        (core.SIZE + 1, *self.original))
+        self.assertEqual({"0": 0, "1": 1, "2": 0, "3": 0}, core.by_priority(self.db))
+        self.fill(self.row)
+        self.assertEqual(0, sum(core.by_priority(self.db).values()))
+
     def test_original_coverage_cannot_be_replaced_with_names(self):
         whole = dict(original=dict(records=core.SIZE, complete=core.BEFORE - 1),
                      names=dict(added=core.EXISTING_NAMES), expressions=core.EXISTING_EXPRESSIONS,
                      added=1, fields={"ja": 1}, methods={"triangle": 1})
         fixed = dict(records=core.SIZE, complete=core.BEFORE + 1, before=core.BEFORE,
                      ids=core.IDS, added=1, fields={"zh": 1, "en": 1}, methods={"expression": 1},
+                     by_priority={"0": 0, "1": 0, "2": 0, "3": core.SIZE - core.BEFORE - 1},
                      remaining=core.SIZE - core.BEFORE - 1, missing={"en": core.SIZE - core.BEFORE - 1})
         extras = whole["names"]["added"] + whole["expressions"]
         total = core.SIZE + extras
