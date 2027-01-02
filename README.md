@@ -6,7 +6,9 @@
 
 **完整词库版**只需一个离线索引。输入「焼き芋」「やきいも」「烤红薯」或「roasted sweet potato」，都能看到同一条中日英释义。查词页按含义展示，数据来源、改动说明与许可在右上角「关于」里。
 
-**从 Git 克隆的工程**默认运行自编词库。完整构建需导入同版本的 v1.0 词库 ZIP 或从[锁定快照](data/sources.lock.json)重建。v0.6 的四个外部词包无法替代本版总库。
+**开发版三语覆盖**已复核 13,691 条旧候选，补全 17,840 个原义项，新增 889 张表达和人名卡。三语各一万次高频查询中，速览含完整三语结果的比例由 85.86% 提高到 94.46%。统计包含未命中，详情见[复核记录与局限](docs/search-coverage.md)。
+
+**从 Git 克隆的工程**默认运行自编词库。当前开发版完整构建需从[锁定快照](data/sources.lock.json)和仓库内的补译表重建。上方 v1.0.0 发布包只包含当时的词库。
 
 **v1.0** 增加 300 张三语用法卡，复核了此前的 260 条暂译和存疑记录，另校订 611 条多义记录。仍有 19 条存疑、36 条片名意译。补译包含模型辅助结果，个别词义和用法可能不准。试试「お互い様」「適当」「yomimashita」和「applle」。
 
@@ -89,7 +91,7 @@ WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许�
 
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
 
-推荐下载同版本的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.0.0/SanYu-v1.0.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
+当前开发版请执行下面的完整构建命令。仅在检出 v1.0.0 标签时，可以下载该版本的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.0.0/SanYu-v1.0.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
 
 ```sh
 python3 tools/build_lexicons.py --fetch

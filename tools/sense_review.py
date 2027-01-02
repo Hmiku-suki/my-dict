@@ -28,6 +28,8 @@ def stratum(wid, method, multiple):
         return "表达及用法卡"
     if wid.startswith(("term:", "we:")):
         return "术语对照"
+    if method == "search":
+        return "检索复核"
     if method in ("fixed", "editor"):
         return "校订"
     if method == "joint":
@@ -56,9 +58,11 @@ def draw(db):
 
     import lexical_v1
     import sense_fixes
+    import search_links
 
     methods = {r["id"]: r["method"] for r in lexical_v1.records()}
     methods.update(dict.fromkeys(sense_fixes.load(), "fixed"))
+    methods.update((r["id"], "search") for r in search_links.records())
     for wid, zh, en, ja in db.execute("""SELECT id,zh,en,ja FROM senses
             WHERE label LIKE '% · 补译' AND (id GLOB 'w*:*' OR id GLOB 'cc:*')"""):
         if wid not in methods and (

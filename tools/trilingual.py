@@ -14,7 +14,8 @@ from verify_pack import verify
 
 def local_hashes():
     names = ("senses.tsv", "phrases.tsv", "concepts.tsv", "jm-zh.tsv", "wikidata-names.tsv", "jm-zh-v08.tsv", "wn-zh-v08.tsv", "jm-zh-v09.tsv", "direct-phrases.tsv",
-             "sense-fixes-v1.tsv", "expressions-v1.tsv", "links-v1.tsv.gz", "errata-v1.tsv")
+             "sense-fixes-v1.tsv", "expressions-v1.tsv", "links-v1.tsv.gz", "errata-v1.tsv",
+             "search-links.tsv.gz", "search-entries.tsv", "evidence/search-sources.tsv.gz")
     return {name: digest(ROOT / "data" / name) for name in names}
 
 
@@ -31,6 +32,7 @@ def upgrade(db, entities, tables):
     import lexical_v1
     import sense_fixes
     import terms_v1
+    import search_links
 
     fixes = sense_fixes.apply(db)
     links = lexical_v1.apply(db)
@@ -38,7 +40,8 @@ def upgrade(db, entities, tables):
     parallel = parallel_terms.apply(db, tables)
     terms = terms_v1.apply(db, entities)
     errata = errata_v1.apply(db)
-    return dict(errata=errata, fixes=fixes, links=links, expressions=expressions_stats, parallel=parallel, terms=terms)
+    search = search_links.apply(db)
+    return dict(search=search, errata=errata, fixes=fixes, links=links, expressions=expressions_stats, parallel=parallel, terms=terms)
 
 
 def remaining(db, output):
