@@ -12,6 +12,10 @@ data class Sense(
 
 internal val Sense.complete get() = zh.isNotBlank() && ja.isNotBlank() && en.isNotBlank()
 
+// Keep machine-assisted completions visible without promoting them above
+// the original headword or changing which inflection wins.
+internal val Sense.rankedComplete get() = complete && !label.endsWith(" · 参考补译")
+
 // A Chinese gloss may be a lookup key too. It is not proof of a Japanese headword hit.
 internal fun Sense.matchesJapanese(key: String): Boolean =
     ja.split('；', '【', '】', '、').any { it.isNotEmpty() && normalize(it) == key }
@@ -147,7 +151,7 @@ internal fun combine(key: String, results: List<Results>): Results {
                     s.en.startsWith("old variant of ") || s.en.startsWith("used in ")) -> 3
                 source != "wn" -> 0
                 // Original three-way synset links outrank inferred translations.
-                s.complete && !s.label.endsWith(" · 补译") -> 0
+                s.rankedComplete && !s.label.endsWith(" · 补译") -> 0
                 s.zh.isNotEmpty() || s.ja.isNotEmpty() -> 1
                 else -> 2
             }
@@ -159,10 +163,10 @@ internal fun combine(key: String, results: List<Results>): Results {
     // headword for Latin queries. A translation match alone can be ambiguous.
     if (exact && curated < 3) {
         val kana = key.any { it in 'ぁ'..'ゖ' }
-        val lead = if (latin) ordered.take(3).firstOrNull { it.complete && it.id.startsWith("wn:") }
+        val lead = if (latin) ordered.take(3).firstOrNull { it.rankedComplete && it.id.startsWith("wn:") }
             else groups["jm"]?.firstOrNull { it.complete && it.matchesJapanese(key) }
                 ?: groups["wtz"]?.firstOrNull() ?: groups["wtj"]?.firstOrNull()
-                ?: groups["wn"]?.firstOrNull { it.complete }
+                ?: groups["wn"]?.firstOrNull { it.rankedComplete }
         if (lead != null && (kana || curated == 0 || lead in ordered.take(3))) {
             ordered.remove(lead)
             ordered.add(curated, lead)

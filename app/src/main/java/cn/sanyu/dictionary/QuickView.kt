@@ -120,7 +120,7 @@ internal val Sense.caption: String get() {
     return when {
         label.startsWith("整词反查候选") -> "整词反查候选"
         id.startsWith("jm:") -> detail.split(" · ").joinToString(" · ", transform = ::usageTag)
-        id.startsWith("cc:") -> ""
+        id.startsWith("cc:") -> if (label.endsWith(" · 参考补译")) "参考补译" else ""
         id.startsWith("wz") || id.startsWith("wj") || id.startsWith("wt") -> detail.substringAfter(" · ", "")
         else -> detail
     }

@@ -145,6 +145,10 @@ https://github.com/greyindex/jitendex-yomitan-zh
 
 Wikidata · https://www.wikidata.org/ · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
 Wikidata 贡献者提供部分专名。按同一实体的日文和英文名称核对中文标签，实体编号和快照见项目 data/wikidata-names.tsv。仅使用结构化标签。
+名称对照（wd）由 Wikidata 贡献者提供，按同一实体编号匹配三种语言的标签，CC0 1.0。
+https://huggingface.co/datasets/permutans/wikidata-labels · 20260928
+补译（whole-links）沿用下列词典及维基词典许可，改编以 CC BY-SA 4.0 分发。机器辅助核对，可能有误。
+来源快照及核对方法见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/whole-coverage.md
 部分中英、中日、日英双语记录的两个完整词项同时匹配同一条日英中记录时，补入唯一的第三语种候选。此类改编沿用 CC BY-SA 4.0。
 
 三语增补 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
