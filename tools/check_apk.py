@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZIP_STORED
 
 from build_dictionary import PACK, ROOT, ASSETS
 from trilingual import local_hashes
-from whole_coverage import validate_totals
+from fixed_core import validate_totals
 
 
 def check(path, full=False):
@@ -28,7 +28,7 @@ def check(path, full=False):
                      "licenses/edrdg.html", "licenses/jmproject.html", "licenses/cc.txt",
                      "licenses/cow.txt", "licenses/pwn.txt", "licenses/wnja.txt"}
             stats = manifest["stats"]["trilingual"]
-            validate_totals(stats["records"], stats["complete"], stats["v1"].get("whole", {}))
+            validate_totals(stats["records"], stats["complete"], stats["v1"])
             if (manifest.get("local") != local_hashes() or not stats["complete"] or
                     not all(stats.get("v1", {}).get(stage, {}).get("added") for stage in ("links", "search"))):
                 raise ValueError("Outdated lexicon or missing trilingual records")

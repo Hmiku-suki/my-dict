@@ -26,6 +26,8 @@ def key(wid, seed=SEED):
 def stratum(wid, method, multiple):
     if wid.startswith("wd:"):
         return "名称对照"
+    if method == "core":
+        return "固定原库补译"
     if method == "whole":
         return "全库补译"
     if wid.startswith("expr:"):
@@ -64,10 +66,12 @@ def draw(db):
     import sense_fixes
     import search_links
     import whole_coverage
+    import fixed_core
 
     methods = {r["id"]: r["method"] for r in lexical_v1.records()}
     methods.update(dict.fromkeys(sense_fixes.load(), "fixed"))
     methods.update((r["id"], "search") for r in search_links.records())
+    methods.update((r["id"], "core") for r in fixed_core.completions())
     methods.update((r["id"], "whole") for r in search_links.records(whole_coverage.LINKS, whole_coverage.LINK_HEADER))
     for wid, zh, en, ja in db.execute("""SELECT id,zh,en,ja FROM senses
             WHERE label LIKE '% · 补译' AND (id GLOB 'w*:*' OR id GLOB 'cc:*')"""):

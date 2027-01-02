@@ -53,7 +53,8 @@ if (full) {
     def verifyLexicon = tasks.register('verifyLexicon') {
         def local = ['senses.tsv', 'phrases.tsv', 'concepts.tsv', 'jm-zh.tsv', 'wikidata-names.tsv', 'jm-zh-v08.tsv', 'wn-zh-v08.tsv', 'jm-zh-v09.tsv', 'direct-phrases.tsv', 'sense-fixes-v1.tsv', 'expressions-v1.tsv', 'links-v1.tsv.gz', 'errata-v1.tsv',
                      'search-links.tsv.gz', 'search-entries.tsv', 'evidence/search-sources.tsv.gz',
-                     'whole-links.tsv.gz', 'entity-labels.tsv.gz', 'evidence/whole-sources.tsv.gz', 'word-before-name.tsv']
+                     'whole-links.tsv.gz', 'entity-labels.tsv.gz', 'evidence/whole-sources.tsv.gz', 'word-before-name.tsv',
+                     'core-completions.tsv.gz', 'evidence/core-sources.tsv.gz']
         inputs.files(local.collect { rootProject.file("data/$it") })
         inputs.dir(lexiconDir)
         inputs.file(rootProject.file('data/sources.lock.json'))
@@ -65,11 +66,19 @@ if (full) {
             if (!manifest.stats.wiktionary.reverse_postings || !manifest.stats.trilingual?.complete ||
                 !manifest.stats.trilingual?.v1?.links?.added || !manifest.stats.trilingual?.v1?.search?.added || !manifest.stats.jmdict?.translated) throw new GradleException('Rebuild the trilingual lexicon with reviewed search additions')
             def tri = manifest.stats.trilingual
+            def core = tri.v1.fixed
+            if (core?.records != 913879 || core.before != 562660 ||
+                core.ids != '0958c47cb886ecb269d059f1d5b740989147b71be60a5138b2bea3337fce7430' ||
+                core.complete != core.before + core.added || core.complete > core.records ||
+                core.remaining != core.records - core.complete) {
+                throw new GradleException('Original dictionary membership or coverage changed')
+            }
             def whole = tri.v1.whole
-            if (!whole?.added || !whole?.names?.added || tri.complete * 5L < tri.records * 4L ||
+            if (!whole?.added || whole?.names?.added != 842918 || whole.expressions != 16 ||
                 tri.records != whole.original.records + whole.names.added + whole.expressions ||
-                tri.complete != whole.original.complete + whole.added + whole.names.added + whole.expressions) {
-                throw new GradleException('Expected at least 80% trilingual senses and separate lexical and name counts')
+                whole.original.records != core.records || whole.original.complete + whole.added != core.before ||
+                tri.complete != core.complete + whole.names.added + whole.expressions) {
+                throw new GradleException('Original senses and existing extras must reconcile with pack totals')
             }
             local.each { name ->
                 def hash = java.security.MessageDigest.getInstance('SHA-256')

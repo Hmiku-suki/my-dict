@@ -151,6 +151,11 @@ https://huggingface.co/datasets/permutans/wikidata-labels · 20260928
 来源快照及核对方法见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/whole-coverage.md
 部分中英、中日、日英双语记录的两个完整词项同时匹配同一条日英中记录时，补入唯一的第三语种候选。此类改编沿用 CC BY-SA 4.0。
 
+固定原库补译（core-completions）· 项目编写及下列来源的改编 · CC BY-SA 4.0
+中、英、日文维基词典贡献者、原词典及 EJDict（kujirahand，https://github.com/kujirahand/EJDict）。
+义项与维基修订号见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/fixed-core.md
+参考补译经机器辅助匹配，仍可能有误。
+
 三语增补 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
 英文维基词典贡献者 {sources['enwiktionary-en.gz']['version']} · Kaikki.org / Wiktextract
 https://en.wiktionary.org/wiki/ · https://kaikki.org/dictionary/English/
