@@ -1,0 +1,299 @@
+id	concept	catalogue_matches	exact_directions	wiki_languages	wiki_reference
+cc:122276	HP:0001761	zh ja	-	-	-
+cc:21506	HP:0002105	zh	-	-	-
+cc:29402	HP:0100785	zh	-	-	-
+cc:29405	HP:0031064	zh	-	-	-
+cc:35354	HP:0000012	zh en	-	-	-
+cc:46176	HP:0001822	zh ja	-	-	-
+cc:65206	unit:light-lumen	zh ja	-	-	-
+cc:97700	HP:0012522	zh	-	-	-
+wje:165934:2	HP:0002039	en	-	-	-
+wje:397833:1	HP:0031796	en	-	-	-
+wje:88463:2	HP:0012387	en	-	-	-
+wjz:418989:1	HP:0012384	zh en	-	-	-
+wjz:439145:1	HP:0020084	zh en	-	-	-
+wjz:462923:1	HP:0000709	zh en	en_zh	-	-
+wn:00186251-n	HP:0011411	zh en ja	-	-	-
+wn:00231412-n	HP:0030449	en	-	-	-
+wn:00337605-n	HP:0000639	zh en ja	-	zh	https://en.wikipedia.org/w/index.php?oldid=1388506815
+wn:00833772-n	HP:0040213	en ja	-	-	-
+wn:00833870-n	HP:0002883	zh en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1383977262
+wn:00913585-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/seso/production.html	en ja	-	-	-
+wn:01018951-n	HP:0010529	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1357824297
+wn:01098968-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/ko/corporate-finance.html	en	-	-	-
+wn:02766229-a	HP:0025296	en	-	-	-
+wn:02856851-a	HP:0034779	en	-	-	-
+wn:04771738-n	HP:0001257	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1377734254
+wn:04976870-n	HP:0002290	en	-	-	-
+wn:05256562-n	HP:0000349	en	-	-	-
+wn:05282652-n	HP:0000699	zh en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1393431413
+wn:05315855-n	HP:0031830	en	-	-	-
+wn:05317603-n	HP:0001059	zh en ja	-	-	-
+wn:05418432-n	HP:0001643	zh en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1360858053
+wn:05458859-n	HP:0033808	zh en	-	-	-
+wn:05515545-n	HP:0012861	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1382074534
+wn:05522148-n	HP:0030011	zh en	-	-	-
+wn:05577866-n	HP:0001765	en ja	-	-	-
+wn:05641720-n	HP:0002311	en	-	-	-
+wn:05674319-n	HP:0010534	en	-	-	-
+wn:05723811-n	HP:0000989	zh en	-	-	-
+wn:05724121-n	HP:0032004	zh en ja	-	-	-
+wn:06118236-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/seso/stratigraphy.html	en	-	zh ja	https://en.wikipedia.org/w/index.php?oldid=1375921700
+wn:06121690-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/seso/petroleum-geology.html	en ja	-	zh	https://en.wikipedia.org/w/index.php?oldid=1391002949
+wn:06480723-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/sa/futures.html	en	-	-	-
+wn:06505154-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/tachi/timesheet.html	en	-	-	-
+wn:06515054-n	HP:0032316	en ja	en_ja	-	-
+wn:06524454-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/sa/service-contract.html	en ja	en_zh en_ja	-	-
+wn:06626860-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/rarirurero/loi.html	en	en_zh	-	-
+wn:11466337-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/tachi/geothermal.html	en ja	en_zh en_ja	zh	https://en.wikipedia.org/w/index.php?oldid=1394101756
+wn:13259630-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/ueo/windfall-profit.html	en	-	-	-
+wn:13302905-n	https://journal.jogmec.go.jp/oilgas/termsearch/list/rarirurero/replacement-cost.html	en	-	-	-
+wn:13604572-n	unit:consumption-mile-per-gallon	en	-	-	-
+wn:14024296-n	HP:0003040	zh en ja	-	-	-
+wn:14039828-n	HP:0100739	en	-	-	-
+wn:14040966-n	HP:0001959	zh en	-	-	-
+wn:14054262-n	HP:0032448	en	-	-	-
+wn:14055977-n	HP:0011856	zh en ja	-	-	-
+wn:14056588-n	HP:0046502	en	-	-	-
+wn:14057828-n	HP:0002608	zh en	en_ja	zh ja	https://en.wikipedia.org/w/index.php?oldid=1391777648
+wn:14067575-n	HP:0031274	en ja	-	zh ja	https://en.wikipedia.org/w/index.php?oldid=1346549718
+wn:14067681-n	HP:0031276	en ja	-	-	-
+wn:14067786-n	HP:0031275	zh en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1325357791
+wn:14071758-n	HP:0001927	en	-	-	-
+wn:14075358-n	HP:0000135	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1390923556
+wn:14077269-n	HP:0000829	zh en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1387387449
+wn:14079740-n	HP:0001806	en	-	-	-
+wn:14090530-n	HP:0002133	zh en	-	-	-
+wn:14091126-n	HP:0002186	en ja	-	-	-
+wn:14093464-n	HP:0100257	en	-	-	-
+wn:14100370-n	HP:0030222	zh en ja	-	-	-
+wn:14104830-n	HP:0001409	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1378398363
+wn:14111715-n	HP:0001634	zh en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1368885069
+wn:14115454-n	HP:0000121	en ja	-	-	-
+wn:14128331-n	HP:0004432	zh en ja	-	-	-
+wn:14146128-n	HP:0012653	zh en	-	-	-
+wn:14151884-n	HP:0008181	zh en	-	-	-
+wn:14160665-n	HP:0012165	en	-	-	-
+wn:14160786-n	HP:0000677	en	-	-	-
+wn:14162563-n	HP:0006785	zh en	-	-	-
+wn:14170623-n	HP:0034287	zh en	-	-	-
+wn:14174208-n	HP:0000162	en ja	-	-	-
+wn:14192790-n	HP:0100727	en ja	-	-	-
+wn:14196543-n	HP:0001875	zh en	-	-	-
+wn:14196722-n	HP:0040289	zh en ja	-	-	-
+wn:14201682-n	HP:0025247	zh en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1367053292
+wn:14229788-n	HP:0033832	zh en	-	-	-
+wn:14233155-n	HP:0001114	en	-	-	-
+wn:14251045-n	HP:0009792	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1385957747
+wn:14254768-n	HP:0040049	zh en ja	-	zh	https://en.wikipedia.org/w/index.php?oldid=1391198028
+wn:14254926-n	HP:0011505	en	-	-	-
+wn:14255064-n	HP:0011510	en	-	-	-
+wn:14256014-n	HP:0100019	zh en ja	-	-	-
+wn:14256117-n	HP:0100018	zh en ja	-	-	-
+wn:14256227-n	HP:0007787	zh en ja	-	-	-
+wn:14266677-n	HP:0200032	en	-	-	-
+wn:14268084-n	HP:0012311	zh en	-	-	-
+wn:14268221-n	HP:0001894	zh en	-	-	-
+wn:14270614-n	HP:0010981	zh en	-	-	-
+wn:14270846-n	HP:0003075	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1387344691
+wn:14271322-n	HP:0001971	zh en	-	-	-
+wn:14289079-n	HP:0031364	en	-	-	-
+wn:14293678-n	HP:4000043	en	-	-	-
+wn:14303743-n	HP:0000869	en	-	-	-
+wn:14315897-n	HP:0012050	zh en ja	-	-	-
+wn:14316164-n	HP:0001085	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1292062244
+wn:14328720-n	HP:0034265	zh en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1383981428
+wn:14329460-n	HP:0032043	en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1391241237
+wn:14331137-n	HP:0031814	zh en	-	-	-
+wn:14335641-n	HP:0030849	en	-	-	-
+wn:14335884-n	HP:0000076	en ja	-	-	-
+wn:14340091-n	HP:0030160	en ja	-	-	-
+wn:14345719-n	HP:0100534	en ja	-	-	-
+wn:14346731-n	HP:0005231	zh en ja	en_zh en_ja	-	-
+wn:14348070-n	HP:0033143	zh en	-	-	-
+wn:14351002-n	HP:0031259	zh en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1373293353
+wn:14355725-n	HP:0031281	en	-	-	-
+wn:14366633-n	HP:0010736	en	-	-	-
+wn:14370726-n	HP:0011886	en ja	-	-	-
+wn:14370825-n	HP:0100608	en	-	-	-
+wn:14387477-n	HP:0040183	zh en	-	-	-
+wn:14401512-n	HP:0000011	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1376081419
+wn:14402015-n	HP:0001260	en ja	-	-	-
+wn:14468508-n	HP:0030799	en	-	-	-
+wn:14471054-n	HP:0002044	en	en_ja	-	-
+wn:14508578-n	HP:0033415	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1391355329
+wn:14549070-n	HP:0012651	en	-	-	-
+wn:14550366-n	HP:0020037	en	-	-	-
+wn:14554695-n	HP:0012508	en	-	-	-
+wn:14556552-n	HP:0000603	en ja	-	-	-
+wn:14556765-n	HP:0030528	en	-	-	-
+wn:14559134-n	HP:0031623	zh en	-	-	-
+wn:14564519-n	HP:0000019	en	-	-	-
+wn:14565121-n	HP:0012344	en	-	-	-
+wn:14572637-n	HP:0000070	zh en ja	-	-	-
+wn:14572854-n	HP:0100821	zh en ja	-	-	-
+wze:1030921:1	HP:0032249	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393709411
+wze:1031971:1	HP:0003764	en	-	-	-
+wze:103200:1	HP:0033375	en	-	-	-
+wze:1032037:1	HP:0020071	en ja	-	-	-
+wze:1034918:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/ai/heterosexualization.html	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1388039463
+wze:1038317:1	HP:0025230	en ja	en_ja	-	-
+wze:1038584:1	HP:0001541	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1384280488
+wze:1048080:1	HP:0000028	en ja	-	-	-
+wze:1050244:1	HP:0003077	en ja	-	-	-
+wze:1050245:1	HP:0002155	en ja	-	-	-
+wze:1056932:1	HP:0010528	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393903860
+wze:1060530:1	HP:0012203	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393722826
+wze:1350396:1	HP:0001927	en	-	-	-
+wze:18468:1	HP:0031006	en	-	-	-
+wze:18507:1	HP:0002304	zh en	-	-	-
+wze:18588:3	HP:0000739	en	-	-	-
+wze:18619:1	HP:0012164	zh en ja	-	-	-
+wze:18717:1	HP:0002067	zh en	-	-	-
+wze:18915:1	HP:0001363	en	-	-	-
+wze:18920:1	HP:0030770	en	-	-	-
+wze:19072:1	HP:0001266	en ja	-	-	-
+wze:19280:1	HP:0010867	en	-	-	-
+wze:19289:1	HP:0001618	zh en	-	-	-
+wze:19298:1	HP:0012534	zh en	-	-	-
+wze:19308:1	HP:0002442	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393845034
+wze:19312:1	HP:0001260	en ja	-	-	-
+wze:20016:1	HP:0002171	en	-	-	-
+wze:20098:1	HP:0100758	en	-	-	-
+wze:20098:2	HP:0100758	en	-	-	-
+wze:20106:1	HP:0033664	zh en	-	-	-
+wze:20107:1	HP:0034952	zh en ja	-	-	-
+wze:20136:1	HP:0001252	zh en ja	-	-	-
+wze:20145:1	HP:0001265	en ja	-	-	-
+wze:20156:1	HP:0002375	zh en ja	-	-	-
+wze:20162:1	HP:0000224	zh en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1375841609
+wze:20164:1	HP:0033748	zh en	-	-	-
+wze:20172:1	HP:0001276	en ja	-	-	-
+wze:20176:1	HP:0001347	zh en ja	-	-	-
+wze:20177:1	HP:0033031	en	-	-	-
+wze:20200:1	HP:0100565	zh en	-	-	-
+wze:20208:1	HP:0002324	en ja	-	-	-
+wze:20228:1	HP:0002156	zh en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1370183247
+wze:20313:1	HP:0100248	en ja	-	-	-
+wze:20314:1	HP:0100556	zh en	-	-	-
+wze:20500:1	HP:0002751	zh en	-	-	-
+wze:26229:1	HP:0025615	en	-	-	-
+wze:26240:1	HP:0011516	zh en	-	-	-
+wze:26647:1	HP:0002583	en ja	ja_en	-	-
+wze:2728943:1	HP:0007455	en	-	-	-
+wze:2728943:2	HP:0007455	en	-	-	-
+wze:27906:1	HP:0025275	en	-	-	-
+wze:27917:2	HP:0001909	en ja	ja_en	ja	https://en.wikipedia.org/w/index.php?oldid=1383570383
+wze:28444:1	HP:0030646	en	-	-	-
+wze:29237:5	https://journal.jogmec.go.jp/oilgas/termsearch/list/ka/marine-regression.html	en ja	-	-	-
+wze:29368:3	https://journal.jogmec.go.jp/oilgas/termsearch/list/seso/segregation.html	en	-	-	-
+wze:36399:2	https://journal.jogmec.go.jp/oilgas/termsearch/list/ai/anisotropy.html	en	-	-	-
+wze:37294:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/fuheho/bentonite.html	en ja	en_ja	ja	https://en.wikipedia.org/w/index.php?oldid=1394252394
+wze:39679:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/ko/core.html	en	-	-	-
+wze:41053:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/kikuke/diatom.html	en ja	en_ja	ja	https://en.wikipedia.org/w/index.php?oldid=1394440888
+wze:41139:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/tsuteto/dip-meter.html	en	-	-	-
+wze:41314:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/tsuteto/drawdown.html	en	-	-	-
+wze:43556:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/yayuyo/foraminifera.html	en	-	-	-
+wze:43957:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/shi/geophone.html	en	-	zh	https://en.wikipedia.org/w/index.php?oldid=1383810291
+wze:43967:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/tachi/geostatistics.html	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1388815783
+wze:44535:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/kikuke/kelly.html	en	-	-	-
+wze:45250:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/hahi/hydrophone.html	en	-	-	-
+wze:46077:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/ai/isostasis.html	en	-	-	-
+wze:46878:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/rarirurero/lineament.html	en	-	-	-
+wze:46914:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/ka/facies.html	en ja	-	zh	https://en.wikipedia.org/w/index.php?oldid=831151741
+wze:47953:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/hahi/microfossil.html	en ja	en_zh	ja	https://en.wikipedia.org/w/index.php?oldid=1390745207
+wze:49891:1	https://journal.jogmec.go.jp/oilgas/termsearch/list/shi/photogeology.html	en	-	-	-
+wze:60305:1	HP:0100595	en	-	-	-
+wze:60306:1	HP:0012375	en ja	-	-	-
+wze:60306:2	HP:0012375	en ja	-	-	-
+wze:60309:1	HP:0012385	en	-	-	-
+wze:61030:1	HP:0001396	en ja	-	-	-
+wze:61030:2	HP:0001396	en	-	-	-
+wze:61557:1	HP:0010310	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1323182790
+wze:62005:1	HP:0032397	zh en ja	-	-	-
+wze:62426:1	HP:0030160	en ja	-	-	-
+wze:62667:1	HP:0012328	zh en	-	-	-
+wze:65180:1	HP:0031777	en	-	-	-
+wze:65180:2	HP:0031777	en	-	-	-
+wze:65260:1	HP:0031024	zh en ja	-	-	-
+wze:67907:1	HP:0011520	en	-	-	-
+wze:67910:1	HP:0011521	zh en	-	-	-
+wze:67958:1	HP:0000734	en ja	-	-	-
+wze:68314:1	HP:0009743	zh en	-	-	-
+wze:69587:1	HP:0001310	zh en ja	-	-	-
+wze:69587:2	HP:0001310	en ja	-	-	-
+wze:70665:2	HP:0000656	zh en	-	-	-
+wze:71202:1	HP:0000621	en	-	ja	https://en.wikipedia.org/w/index.php?oldid=1346814284
+wze:71378:1	HP:0011225	zh en	-	-	-
+wze:71390:1	HP:0000286	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393424297
+wze:71596:1	HP:0009926	en	-	-	-
+wze:71631:1	HP:0100534	en ja	-	-	-
+wze:71631:2	HP:0100534	zh en ja	-	-	-
+wze:72233:1	HP:0030249	zh en	-	-	-
+wze:72398:1	HP:0030756	en	-	-	-
+wze:72462:1	HP:0025312	en	-	-	-
+wze:75945:1	HP:0000070	zh en ja	-	-	-
+wze:75995:1	HP:0100821	zh en ja	-	-	-
+wze:75995:2	HP:0100821	en	-	-	-
+wze:76760:2	HP:0000554	en	-	-	-
+wze:81006:1	HP:0100829	en ja	-	-	-
+wze:81006:2	HP:0100829	en ja	-	-	-
+wze:81043:1	HP:0012023	en ja	-	-	-
+wze:82080:2	HP:0000099	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1319007236
+wze:82284:1	HP:0000162	en ja	-	-	-
+wze:82359:1	HP:0032310	en	-	-	-
+wze:82368:1	HP:0002955	zh en ja	-	-	-
+wze:83557:1	HP:0001528	zh en ja	-	-	-
+wze:83898:1	HP:0001765	en ja	-	-	-
+wze:84353:2	https://journal.jogmec.go.jp/oilgas/termsearch/list/su/hydrogenation-cracking.html	en	-	-	-
+wze:84353:3	https://journal.jogmec.go.jp/oilgas/termsearch/list/su/hydrogenation-cracking.html	en ja	-	-	-
+wze:84503:1	HP:0002927	en	-	-	-
+wze:84510:1	HP:0012315	zh en ja	-	-	-
+wze:84514:1	HP:0100727	en ja	-	-	-
+wze:84648:2	HP:0032256	en	-	-	-
+wze:85116:1	HP:0025295	zh en	-	-	-
+wze:85551:1	HP:0032011	zh en	-	-	-
+wze:85625:1	HP:0030853	en	-	-	-
+wze:85857:2	HP:0010606	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1388877973
+wze:86340:1	HP:0100693	zh en ja	-	-	-
+wze:89321:1	HP:0003260	zh en ja	-	-	-
+wze:89530:1	HP:0002154	en ja	-	-	-
+wze:89530:2	HP:0002154	zh en ja	-	-	-
+wze:89548:1	HP:0410175	zh en ja	-	-	-
+wze:89548:2	HP:0410175	en	-	-	-
+wze:89592:1	HP:0100774	en	-	-	-
+wze:89630:2	HP:0010514	en ja	-	-	-
+wze:89711:1	HP:0000998	en ja	-	-	-
+wze:89711:2	HP:0000998	en	-	-	-
+wze:89768:1	HP:0012417	en	-	-	-
+wze:89776:1	HP:0003113	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1366486189
+wze:89831:2	HP:0000668	en	-	-	-
+wze:89831:3	HP:0000668	en	-	-	-
+wze:89866:1	HP:0000135	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1390923556
+wze:89866:2	HP:0000135	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1390923556
+wze:89872:1	HP:0000966	en	-	-	-
+wze:89872:2	HP:0000966	en	-	-	-
+wze:89927:1	HP:0002148	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1378392927
+wze:89927:2	HP:0002148	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1378392927
+wze:89928:1	HP:0012365	zh en	-	-	-
+wze:992812:1	HP:0025268	en ja	-	-	-
+wze:993810:1	HP:0010280	en ja	-	-	-
+wzj:1050251:1	HP:0003074	en ja	-	-	-
+wzj:2511187:1	HP:0011369	ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1392491416
+wzj:455837:1	HP:0002586	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1384521386
+wzj:476167:1	HP:0100812	ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1382866053
+wzj:548245:1	unit:light-candela	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1377246614
+wzj:551837:1	HP:0010562	ja	en_ja ja_en	ja	https://en.wikipedia.org/w/index.php?oldid=1393172376
+wzj:574773:1	HP:0030050	en ja	en_ja	ja	https://en.wikipedia.org/w/index.php?oldid=1390702669
+wzj:579787:1	unit:speed-beaufort	ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393134177
+wzj:582791:1	unit:frequency-hertz	en ja	en_ja	ja	https://en.wikipedia.org/w/index.php?oldid=1392800057
+wzj:758780:1	HP:0000540	ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1366903820
+wzj:762259:1	HP:0007641	ja	-	-	-
+wzj:781812:1	HP:0200018	en ja	-	-	-
+wzj:781942:1	HP:0011520	en ja	-	-	-
+wzj:786654:1	HP:0000509	en ja	en_ja	ja	https://en.wikipedia.org/w/index.php?oldid=1384598133
+wzj:798605:1	HP:0002248	ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1362387297
+wzj:812916:1	HP:0002381	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1393248550
+wzj:814472:1	HP:0000486	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1387866135
+wzj:818200:1	HP:0100806	en ja	-	ja	https://en.wikipedia.org/w/index.php?oldid=1394459951
+wzj:886288:1	HP:0001025	en ja	ja_en	-	-

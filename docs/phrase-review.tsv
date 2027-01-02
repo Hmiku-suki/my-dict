@@ -1,0 +1,161 @@
+id	fingerprint	headword	references	reason
+wze:18753:1	c7f5f242426e2945237bfb99	Billroth's disease		英文病名与中文体征不一致
+wze:18762:1	5f55a7e9791b910e4a3e62ac	Bichat's canal		管与大脑大静脉的对应关系需核实
+wze:18944:1	35bb15a8d8af5493e840b356	Corti's arch		柯蒂弓与螺旋神经节不等同
+wze:19043:1	db401afc347236605169b1b2	chromphil substance		嗜染物质与核染色质需区分
+wze:19107:1	0734b29f028c642eb7c4567c	Cestan-Chenais syndrome	https://en.wikipedia.org/w/index.php?oldid=1386381544	延髓综合征与副舌下神经麻痹所指需复核
+wze:19453:1	aa8bdc8c3e94577f4850bd9d	extra-cortical axial aplasia		发育不全与再生障碍存疑
+wze:19531:1	aeb49e4a745ecbdc27f38de6	Ener's plexus		Ener 与 Exner 人名不一致
+wze:19574:1	56ab491ebf1878d82a49bbe4	Encephalitozoon rabiei		旧称与胞质包涵体的对应需核实
+wze:19595:1	fe3bf93584fa8e6e04546cea	Elanolz's bodies		疑为 Elzholz 小体，原拼写差异大
+wze:19700:1	2d5a234d136254a797b28201	fibril acid		无法确定是哪一种酸
+wze:19752:1	3775e5ac000a32dd868caa39	Gubler's tumor		肿瘤与交叉性偏瘫不等同
+wze:19987:1	3ff52602f6e9d33c7f366315	Gower's myopathy		肌病与跳跃性痉挛不等同
+wze:19990:1	f9362b676b419e9c75fdcd45	Gower's contraction		叩击反应与人名术语关系不明
+wze:20332:1	98a78016d968a94645d37e8d	Heller disease		人名病名有歧义，需确认是否指主动脉炎
+wze:20337:1	a82a91baf0f87bf81d931427	heel-knee test		跟膝胫试验不是反射
+wze:20430:1	d9e2955ddc027f70253215dd	intention neuralgia		肋间应为 intercostal
+wze:20503:1	ff8fed4d03ef19426032da46	Kussmaul's aphasia		有意识的失语无法由人名义直接确定
+wze:20513:1	aef0ffeeddccf30ced556c05	Kolliker's nucleis		核团与全部脊髓中央灰质范围不同
+wze:20531:1	61e313eeb80c8141fd1d0d79	Kae's line		人名拼写存疑
+wze:20532:1	163bf2f8c2f31defdc9d3733	Kae's feltwork		人名拼写存疑
+wze:20534:1	e1fc7c5963442d6deabb862c	Kae's Bekhterev layer		人名拼写存疑
+wze:21013:1	2591c7dd032119a6a02a669c	mass browser		主浏览器对译未证实
+wze:22416:1	a00e1450bd4ffe0a126e435b	punching foul		击球和击人犯规待区分
+wze:35623:1	18ab7cdacf82dffafb17c0a2	accelerated development		英文发育加速，中文“上升发育”未明示生物演化还是地质发育
+wze:35686:1	5a8921e477cf3c5825211f75	acline twin		翻底双晶的晶轴关系需矿物学资料核对
+wze:35846:1	6bfb7ef980d6bc293057bf23	after deep	https://zh.wiktionary.org/w/index.php?oldid=5583495 https://en.wiktionary.org/w/index.php?oldid=82569456 https://zh.wiktionary.org/w/index.php?oldid=6621398	after deep 中文仅有“后渊”，缺乏领域说明。地质近词 foredeep 为前渊，不能反推出 after deep 的规范日语术语。
+wze:35908:1	ec3e951c1e6ffe93b2214c10	ala twin		ala twin 罕见写法，与轴双晶的对应需核对
+wze:36355:1	e4733473a6ce708182eef673	angara shield	https://en.wikipedia.org/w/index.php?oldid=1373976846	英文地盾与中文古陆范围不同，需核对是否指西伯利亚地台或古陆
+wze:36576:1	d47906df2f7752e44c4c979b	arc of compression		英文为压缩弧而中文为褶皱弧，与下条疑似互换
+wze:36577:1	4003043e775b4461777a6af6	arc of folding		英文为褶皱弧而中文为压缩弧，与上条疑似互换
+wze:37012:1	802cabfcc4cc50f0511540d1	bank erosion	https://en.wikipedia.org/w/index.php?oldid=1292609235	bank erosion 通常指河岸侵蚀，中文为沙滩侵蚀，另有 beach erosion
+wze:37114:1	6207cc36fcbcb72bda3dc1e3	basinal lake		英文盆地湖，中文“内窿”残缺或与之不符
+wze:37480:1	75aac6d7883a9b6acd1999ea	black manganese	https://en.wiktionary.org/w/index.php?oldid=81931037	英文常指二氧化锰，中文黑锰矿一般指四氧化三锰，需核实
+wze:37557:1	e1be9188eb2c6f14861f1aa5	bog peat		bog peat 常指高位泥炭，中文低位泥炭通常指 fen peat
+wze:37562:1	bdcf6d78a3d58037f5d3da9c	boiling line		boiling line 与钢丝绳明显不符，疑为 bailing line
+wze:37833:1	4ee7cad1f444a3790432b299	calcio ancylite	https://en.wiktionary.org/w/index.php?oldid=73550731	calcioancylite 为稀土碳酸盐矿，中文“钙菱锶铬矿”疑将铈误为铬
+wze:37896:1	145da4177093fb987af994ba	captured river	https://zh.wikipedia.org/w/index.php?oldid=96212102	中文袭夺河为抢夺方，英文 captured river 为被夺方，见 zh 维基百科河川袭夺 96212102
+wze:37985:1	66b527fb78a40665a5040f6d	caustic metamorphism		caustic metamorphism 通常与高温烘烤有关，中文“腐蚀变质酌”疑错译
+wze:38019:1	ca7f117a2e1dc32be1a48c07	cement water factor	https://en.wikipedia.org/w/index.php?oldid=1215269435	水灰比是水与水泥之比，英文 cement water factor 的分子分母需核实
+wze:38020:1	a07a994db398cec9fd8bccf8	cement water ratio	https://zh.wikipedia.org/w/index.php?oldid=71526404	cement water ratio 通常指灰水比，与中文“水灰比”互为倒数
+wze:38108:1	c1f2c9469c61a48f6af8c40f	channel precipitation		水文学中 channel precipitation 常指直接落在水道上的降水，中文为河道沉淀
+wze:38112:1	8eabddaee367a59ee119610e	character species	https://en.wikipedia.org/w/index.php?oldid=1388795521	中文“特罩”疑 OCR 损坏，英文通常为特征种
+wze:38116:1	e38bc6892de53391dd23d93d	characteristic species		中文“特罩”疑 OCR 损坏，英文通常为特征种
+wze:38119:1	97b69a70f59a317256fecdb6	chatham emerald	https://zh.wikipedia.org/w/index.php?oldid=92658745	Chatham emerald 是合成祖母绿，中文人造翡翠将绿柱石与硬玉混淆
+wze:38666:1	11ada601afdf4264f8d45dea	clue method		clue method 与中文重点区法缺乏明确对应，需查明所指勘探方法
+wze:38697:1	ed4c7b85770713c8d6c9688a	coal oil mixture		coal oil mixture 通常指煤油混合燃料，中文“煤焦油混合物”易混为煤焦油
+wze:38755:1	cab29692fb0a90e7202be500	cockade structure		cockade structure 通常为同心环带包裹角砾构造，中文鸡冠构造疑为 cockscomb
+wze:39236:1	3bbca545595d5d41105af8a4	complex element		complex element 与“混合元素”领域和具体含义不明
+wze:39287:1	4654f5c48c735be04fc3fa0f	composition variation		英文为成分变化，中文“演化瞧”疑为截断或 OCR 损坏
+wze:39380:1	3dd69150021aa7fdffafc976	configurational energy		configurational energy 多指构型能或组态能，中文配位能含义不同
+wze:39463:1	43914f4df8493e37eda7f2a0	constructive metamorphism		constructive metamorphism 与中文“接力变质”含义难以对应
+wze:39464:1	7c8eb588875896bcf1cb9885	constructive phase		constructive phase 与构造相无可靠对应，疑应为 tectonic facies
+wze:39694:1	7070b7f3a8cd0eba125e41c9	core texture		英文 core texture 一般为核部结构，中文“环礁结构”对应 atoll texture
+wze:39872:1	26d9c20bcd7d7153c74e365e	creosoted timber		creosoted timber 特指杂酚油防腐木，中文“坑木”无防腐限制
+wze:40643:1	382554c1095035c5f553576b	cumulus crystal	https://en.wikipedia.org/w/index.php?oldid=1391975224	火成岩学 cumulus crystal 指堆晶，中文“积云晶体”疑误入气象义
+wze:40866:1	a0a29eedac6a1632dd5ed5e7	degree of seismicity	https://en.wikipedia.org/w/index.php?oldid=1393903607	英文指区域地震活动性，中文震度通常指某次地震局部震动强度
+wze:40871:1	e12a34115a5c930df64b85b0	deleted species		deleted species 被剔除的种，与中文残遗种 relict species 不符
+wze:40878:1	98db0c32fa95090455aae433	delta geosyncline		旧地槽分类中 delta geosyncline 与“外枝准地槽”对应关系待核
+wze:40934:1	2545c46ec40cdd747085b27f	depth of precipitation		水文中通常为降水深度，中文沉淀深度也可能是化学沉积义，需辨明
+wze:40979:1	6deffbf423391d9aae456abc	development well		development well 为开发井，专用于确定边界的井通常是 delineation well
+wze:41021:1	0b64869c214eee3e4fce86fb	diamond anvile	https://zh.wikipedia.org/w/index.php?oldid=75218915	anvile 疑 anvil，即金刚石砧，中文“金刚石测钻”不相符
+wze:41062:1	789c75ef779ec239f00a34a8	didodecahedral class		didodecahedral 与偏方二十四面体晶类是否同一对称群需晶体学依据
+wze:41156:1	ff1a11d5e9e37a31299fb9ef	disconformable intrusion		disconformable intrusion 用词特殊，假整合侵入与不整合侵入关系需核实
+wze:41309:1	ab49de256441b203fa3822f7	drainage ratio		中文“迳潦”残缺，drainage ratio 所指具体比率不明
+wze:41364:1	dbca158298d099a94008171c	drive hammer		drive hammer 为打入锤，中文仅“桓”无可靠对应
+wze:41390:1	07068193d7c6a0a5502c0b7c	dry residue		dry residue 通常指蒸干残渣，中文“燥风化壳”无明显对应
+wze:41433:1	846d57015ffb01609b582ae7	dynamic encrustation		dynamic encrustation 与中文动力薄膜所指成因和物质不清
+wze:41600:1	8ce036475df42852a80d1981	electron absorption		electron absorption 为电子吸收，中文电子吸附对应 adsorption
+wze:41639:1	938f5ad99b91e3d025c7a837	elementary fossil		elementary fossil 不能确定对应分子化石，后者通常为 molecular fossil
+wze:41792:1	f635821b084cc6d853118ad8	energy alternation		alternation 指交替或变化，交换通常为 energy exchange，需确认是否异文
+wze:41878:1	b94b05239c9aa41864f89d4f	ephemeral stream	https://en.wikipedia.org/w/index.php?oldid=1392114110	降雨后短时间有水的 ephemeral stream 不一定是中文季节性河流
+wze:41879:1	24c4a89b8286fc19d47e64d5	epibiotic species	https://en.wiktionary.org/w/index.php?oldid=90648084	epibiotic 通常意为附生，中文残遗种是否为旧生物地理义待确认
+wze:41929:1	90858f1ae8f2bc09fdb3846f	epirogenetic regenerated deposit		epirogenetic 指造陆运动，后成应为 epigenetic，疑英文拼写有误
+wze:41962:1	20321153c0d7a7f5b6d33c31	equivalent bond		equivalent bond 为等价键，共价键是 covalent bond
+wze:42073:1	30fb5a1f88a139d0ca531b67	eutectic plates		eutectic plates 可指板状共晶而非相图共晶面，需判别语境
+wze:42225:1	4729285edc6a45e741c839fb	extension fracture		extension fracture 多指张性断裂，中文“延长断裂”可能仅为误译
+wze:42226:1	9e1d22b661a54325a899fb50	extension joint		extension joint 一般是张节理，中文“延长节理”是否同义待核
+wze:42249:1	246abc7f79c8ec8ce3346a56	ordinary light		中文“家常光线”疑将光学术语 ordinary light 误作日常用光
+wze:42253:1	815678a1df26ad275855b5d7	eye test	https://en.wiktionary.org/w/index.php?oldid=76022284	英辞典 eye test 为视力检查，原中文目测需明确有无地质领域用义
+wze:42275:1	2a94a406cf68c867f34c967f	facetted peneplation		facetted peneplation 拼写异常，中文交切准平原缺少成因描述
+wze:43263:1	523c09f660b958eb51b69efc	fault warp		fault warp 可指断层挠曲，中文“坳块”可能指下陷块体
+wze:43313:1	183cfb1f069dedffd29c2a7f	ferrite zone		ferrite zone 指铁素体或铁氧体时不能译为自然铁带，需确认领域
+wze:43444:1	c7e26cc008a31a0af18bc5ba	flat wall		flat wall 是否为 footwall 下盘旧称或误拼需核实
+wze:43684:1	320c45f3f6fb51bcee68047b	functional fabric		“函数组构”缺少学科背景，不能确定是函数表示还是功能性组织
+wze:43784:1	2a420d7a4b0e14c59804c0fc	gate opener		英文为开门装置或门控信号，中文“开路”可能另属电路术语
+wze:43969:1	022e75736bd2c74894749c41	geosynclinal bicouple		旧地槽学说术语，双对偶的构成关系缺少资料
+wze:44383:1	7f1e0c586068ea4a10b99d51	groundwater cement		英文指地下水形成的胶结物，中文“潜水泥”无法确定所指
+wze:44550:1	c91db2ad30d73c248b592eaf	kern stone		kern stone 是否是粗粒砂岩的地区旧称尚待核实
+wze:44664:1	50bf743418385047cf505e90	jet drilling rig		英文泛指喷射式钻机，中文限定为熔化式，需确认钻进介质
+wze:44744:1	98a1842d6fcbc1a186028d92	hard metal bit tipping		tipping 多指装焊硬质刀头，与中文“翻转”可能冲突
+wze:44871:1	efc79cd597d36f9f3f574176	heteromesic facies		异媒相为罕见旧术语，缺少成因或介质说明
+wze:44998:1	65ceff1a78f2c1dd355a39b9	homologous pair	https://en.wikipedia.org/w/index.php?oldid=1375478709 https://en.wiktionary.org/w/index.php?oldid=87730641	英文为对应的一对，中文限定为线，疑为特定光谱或几何语境
+wze:45110:1	d6911bf0cb4c530dbab2b859	hydatogenic rock		英文为岩石名，原中文仅有“蒸发的”，范围不明
+wze:45460:1	1166607d664aec82bda3f962	idle current	https://en.wikipedia.org/w/index.php?oldid=1390594513	常指空载电流或静态电流，中文“无效电流”恐与无功电流混同
+wze:45573:1	e73e2481bb473f73d49cd9e2	implication diagram		原中文“牵涉图解”不明，或指逻辑蕴涵图
+wze:45714:1	adeb5792cc1d114994d09dbd	inflow lake		英文为入流湖，中文“内窿”疑讹，湖泊类型不明
+wze:45739:1	541892d5471765c91f9073ff	initial losses		英文指初期损失，中文“原始退流”与通常水文定义不符
+wze:45798:1	40db313fb05161081717b1f7	intercratonic basin		intercratonic 按字面为克拉通之间，中文“克拉通内”通常写 intracratonic
+wze:46073:1	0f6d36232556e76ceb9c9d97	isopotal line		isopotal 无法确认规范拼写或所指物理量
+wze:46333:1	850a909fea0ea04766d34751	lean halving		lean halving 未能证实为贫矿，可能与 lean ore 混淆
+wze:46419:1	eff93e09c3e64ba7ff302af3	liebenerite porphyry		英文指含 liebenerite 的斑岩，中文仅释矿物“白假霞石”
+wze:47675:1	6fe5549fbff4c31eb22bf7e1	median skeleton		正中骨骼和隔壁褶皱是否同义无法确定
+wze:48176:1	754c2474e82a948e872fa640	mixing of soils		混土与撒布肥土不是同一种操作
+wze:48290:1	58ab5d76839967c70186abfa	monometallic ore		单金属矿石与单矿物矿石概念不完全相同
+wze:48850:2	82b603a0568a886fdfe5a962	oil measure		oil measure可能指含油地层或油量计，与油贮无法确认
+wze:48995:1	5e803051c0a0566aee60c817	ore stock		stock可指库存或矿株，原文释义为储量有歧义
+wze:49449:1	6a9b9e92b1f8b54a897bc518	paraendokinetic crystallization		副内动结晶属旧译语，未查明具体结晶过程
+wze:49477:1	77aaf0a907bfbab604980451	paramorphic hemihedry		副象半面象旧译语，对应具体晶类未明
+wze:49485:1	7010f28734bfb0c3c56208c4	parasedimentary breccia		副沉积角砾岩与沉积角砾岩的区分未明确
+wze:49746:1	0271e49ea5745a08b69b800b	permissible tolerance		允许公差与容许剂量不等价，缺少语境
+wze:49906:1	c5dbf169d4e59594e5e18cf1	phreatic gas		phreatic可指地下水，准火山瓦斯需查地质专义
+wze:50844:1	b5d66fab394fa6c31f81644b	primary mountains		primary mountains 指山体或山系，原释“原始岩”指岩石，类别不符
+wze:50856:1	aca52769ba658b8a7a87a56a	principal cycle		原释“铸回”不是可识别的主旋回含义，需确认具体旋回类型
+wze:50862:1	9083c0ee2518f8ee76bc95f2	principal velocity		principal velocity 可能指光学主速度，原释“仲度”无法核实领域
+wze:52119:1	6418af1c43b449047f104359	rate of decay		rate of decay 通常是衰减或分解速率，原释“风化程度”既非速率也未指明对象
+wze:52359:1	2629d6730abe3b33eef35837	relief ratio	https://en.wikipedia.org/w/index.php?oldid=1287663959	relief ratio 通常用流域高差除以流域长度，原释“硫高宽比”有错字且分母疑不一致
+wze:52546:1	867fe4d1ac227c60cfbfafd0	rhombohedral tetrahedry		rhombohedral 与“斜方”不等同，tetrahedry 和“正多面像”也不对应，需核对旧晶体分类
+wze:52748:1	0024b4b229971da9768f711b	rotten spot		rotten spot 通常是腐烂或风化斑点，原释“锅穴”对应 pothole，需要确认是否有特殊地貌义
+wze:52781:1	d48c45532cdaf0cb9cd08170	running water level		原释“廉位”无法辨识，running water level 可能指流动水位或抽水时动水位
+wze:52787:1	b3ef869a572469b45e50eb07	rust coloured forest soil		英文指锈色森林土，原释潜育灰化土强调另一类土壤形成过程，需核对分类体系
+wze:52788:1	44adfa63f053c9792a78e25a	rust colored forest soil		英文指锈色森林土，原释潜育灰化土强调另一类土壤形成过程，需核对分类体系
+wze:53806:1	f3e10cb49fb1d8d572f300b4	tectonic gap		tectonic gap 的缺口义与“滞后断层”不是同一构造，缺少互证
+wze:53863:1	07b10ec20937413c42eeb788	telescoped ore		telescoped ore 指不同成矿阶段或深度矿化叠加的矿石，原释“远生矿石”疑和 telethermal 混淆
+wze:54354:1	c9b9b3e16d1d666b8b6b6496	selective body		selective body 与“选择体”均缺具体学科限定，无法判断选择性吸收体或其他物体
+wze:54763:1	b2e2593cca988a4c879772fd	tetrahedral pentagonal		英文 tetrahedral pentagonal 不完整，五角十二面体常译 pentagonal dodecahedron，需核对晶形
+wze:55218:1	8ae7289e46d43da8d3f413c3	space groupoid		space groupoid 与空间群的子群（subgroup）所指不同，需核实旧结晶学译法
+wze:55291:1	cb43c7722554ca559b85ed5c	sphere ore		sphere ore 字面为球状矿石，原释“环状矿石”对应 ring ore，缺乏同义依据
+wze:55523:1	f2886ec7cda7f1bdc225b169	stiff soil		stiff soil 指硬度或刚度大的土，原释“粘结性土壤”表示黏聚性质，不能直接等同
+wze:55667:1	6c970742f8e56b6dff27a828	structure polar		structure polar 语序异常，原释“构造极地”未明确指构造极点、极区或其他概念
+wze:55699:1	2cad5aefe02836fbce78773a	subdued mountain	https://en.wiktionary.org/w/index.php?oldid=90012815	subdued mountain 为起伏和缓的山地，原释“贤的山”异常
+wze:55875:1	f583d773f12867b5f55cf1b6	surface thrust		surface thrust 与原释“侵蚀冲断层”的侵蚀成因缺乏互证
+wze:55975:1	bac4d57f79d1364a56e4c76b	synthetic magma		原释“同熔岩浆”常对应 syntectic magma，synthetic magma 可指人工合成岩浆，拼写或概念待核
+wze:56294:1	263cd714fa8d41be3ce181ff	tools truck		tools truck 指工具车，原释“埋鑽”可能来自 tools stuck 的误分词或误拼
+wze:56304:1	ddc783ffccae992fb6b0bdb8	topping well		topping well 和“含水層未著錐穴”都不是明确可核的井型描述，需核对是否指非完整井
+wze:56389:1	9efe00c870e6cbe6592dfc01	transversal fault	https://en.wikipedia.org/w/index.php?oldid=1376269009	transversal fault 通常按断层与构造走向的关系分类，“横冲断层”可能按位移方向分类，需核对
+wze:56619:1	440d809f401b0b77f3df1149	vegetable mould		vegetable mould 指植物腐殖土，并非特指“沼泽泥”，组成与沉积环境不足以互证
+wze:56639:1	c4198fc6bec6a75aab2f749b	venner rock		venner rock 疑拼写为 veneer rock，原释“表层”未说明岩石覆盖层或饰面石，需核对
+wze:56709:1	d6c20e366fe5bbb91884191d	virtual components		virtual components 的“虚拟成分”和原释有效成分在化学或矿物学中不一定相同，缺语境
+wze:56710:1	b2885c79be59c1154ee72e40	virtual component		virtual component 的“虚拟成分”和原释有效成分在化学或矿物学中不一定相同，缺语境
+wze:58986:1	267376e35b0f6e0b48a8d55c	Al Hoceima	https://en.wikipedia.org/w/index.php?oldid=1393832776 https://en.wikipedia.org/w/index.php?oldid=1374964253	Al Hoceima 通常指摩洛哥港市，原释胡塞马群岛可能指西班牙所属的 Islas Alhucemas，地点类型与主权均不同
+wze:59424:1	13b3c71215c69309f55226b0	Avu Avu		Avu Avu 的原释“阿姆阿姆”音节不合，需确认是否指所罗门群岛的 Avuavu 或另一地点
+wze:62947:1	5c989eadad1f0e13ed1e55fd	ceramic glass		ceramic glass 通常指玻璃陶瓷，原释“釉”对应 glaze，基材与表面涂层不同
+wze:99875:1	8390872e8aa334aafb88c46a	micrometer space		micrometer space 的英文缺少指称隔套的用词，需确认是否漏写 spacer
+wze:99883:1	cb9f2571bfba0e3ccd5e3dad	fine space		fine space 若是排版用语为窄空格，原释“细空间”无法确认是排版还是数学含义
+wze:99947:1	6e92311b9f3985b23f73223d	independent space		independent space 在不同领域有独立空间、线性无关部分等含义，原释“无关空间”未给具体定义
+wze:109462:1	5827cbc7aee4010e1012efec	inorganic vegetable		无机蔬菜一词所指不明
+wze:109540:3	7995e1c37d663179c0eb9717	angle of attack	https://en.wikipedia.org/w/index.php?oldid=1392523262 https://en.wiktionary.org/w/index.php?oldid=89215938	中文仅字面组合，可能与帆船、航空义重复
+wze:111269:1	8178684c2dad13aea12ee294	storage compacting		内存紧缩与硬件重定位机制不等同
+wze:114394:1	3872257e8f9ff8fdc823b0da	orange cherry		植物指称不明确
+wze:165929:1	71048c3da6b19cc18acd3fd9	mater file		疑为 master file
+wze:165929:2	09127e3dd1c5c178b2e63de4	mater file		疑为 master file
+wze:174186:1	b95a2dd63e4d5f0a99a82ca4	an abundance of		一坨不能概括丰富或大量
+wze:1033348:2	c3df5917a1dd7ea61a726aac	white smoker	https://en.wikipedia.org/w/index.php?oldid=1393480209 https://en.wiktionary.org/w/index.php?oldid=90671945	字面组合义不明确
+wze:1035018:1	144bc7bbbc74f67094059c88	U.S. National Institute of Science at Technology		机构正式名称与原文不一致
+wze:1060526:1	b8a70d82e3489226ab5af44c	cocky prick		喧闹不能说明自负
+wze:1060892:1	c3c7ba91bfc3929923f76a59	pilot twist		词头疑误
+wze:1060899:1	056819f8c8681b876d5a696c	swag off		俚语未证实
+wze:1061789:1	675a0d27bd966fca5491b737	one in pink one in stick		词头疑误
+wze:2261734:2	8338300e1f2e0baa569fa864	butter face	https://en.wiktionary.org/w/index.php?oldid=85312191	字面义不明
+wje:242048:1	d0bd287a646409d87fc2318f	homopolar lead	https://ja.wiktionary.org/w/index.php?oldid=949878 https://ja.wiktionary.org/w/index.php?oldid=949871 https://ja.wiktionary.org/w/index.php?oldid=2190277	日文把 homopolar lead 与 homopolar induction 释为同一电磁现象，尚缺 lead 可替代 induction 的独立例证。
