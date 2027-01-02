@@ -52,6 +52,7 @@ class MainActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         setContentView(R.layout.activity_main)
+        applySystemInsets(findViewById(R.id.root))
         setupAppearance()
         query = findViewById(R.id.query)
         clear = findViewById(R.id.clear)

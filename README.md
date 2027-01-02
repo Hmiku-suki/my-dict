@@ -93,14 +93,15 @@ WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许�
 
 ## 运行与修改
 
-使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
+使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 36 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。上架 Google Play（签名 `.aab`、隐私政策与封闭测试）见 [Google Play 上架指南](docs/google-play.md)和[隐私政策](docs/privacy-policy.md)。
 
 检出 v1.2.0 标签后，可下载同版的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.2.0/SanYu-v1.2.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。其他版本请执行下面的完整构建命令。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
 
 ```sh
 python3 tools/build_lexicons.py --fetch
-./gradlew -PfullLexicon=true :app:assembleRelease :app:testDebugUnitTest :app:testReleaseUnitTest
+./gradlew -PfullLexicon=true :app:assembleRelease :app:bundleRelease :app:testDebugUnitTest :app:testReleaseUnitTest
 python3 tools/check_apk.py --full
+python3 tools/check_apk.py --full app/build/outputs/bundle/release/app-release.aab
 ```
 
 只运行自编示例和基础回归测试时可用以下命令。
@@ -110,7 +111,7 @@ python3 tools/check_apk.py --full
 python3 tools/check_apk.py
 ```
 
-调试包生成在 `app/build/outputs/apk/debug/app-debug.apk`。精简后的未签名安装包位于 `app/build/outputs/apk/release/app-release-unsigned.apk`。Windows 使用 `gradlew.bat`。调试包仅用于试用。正式发布前请更换应用 ID、使用自己的发布签名并按目标商店要求重新检查 SDK 版本。
+调试包生成在 `app/build/outputs/apk/debug/app-debug.apk`。精简后的未签名安装包位于 `app/build/outputs/apk/release/app-release-unsigned.apk`（配置 `keystore.properties` 或 `SANYU_KEYSTORE_*` 环境变量后自动输出已签名的 `app-release.apk` 与 Google Play 所需的 `app-release.aab`）。Windows 使用 `gradlew.bat`。调试包仅用于试用。正式发布前请确认应用 ID 与正式发布签名，详见 [Google Play 上架指南](docs/google-play.md)。
 
 修改词表时，使用 UTF-8 和制表符分隔，各行按表头填写。最后的 aliases 可省略，多个别名用竖线分隔。确保一种含义只占一行，保留已有义项的 ID。以下命令使用 Python 3.9 或更高版本，无第三方依赖。
 
