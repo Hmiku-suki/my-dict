@@ -1,12 +1,12 @@
-# 三语词典 · Android v1.1.0
+# 三语词典 · Android v1.2.0
 
 打开后直接查中文、英文或日文。支持 Android 8.0 及以上版本，不需要账号。右上角的月亮或太阳按钮可选择「跟随系统」「日间模式」「夜间模式」。默认跟随系统，手动选择会保存在本机。切换外观时保留当前搜索词。
 
-[下载 Android 安装包](https://github.com/Hmiku-suki/my-dict/releases/download/v1.1.0/SanYu-v1.1.0.apk) · [v1.1 更新与校验](docs/v1.1.md) · [查询示例](docs/search-v1.md) · [补译与抽样](docs/p3.md)
+[下载 Android 安装包](https://github.com/Hmiku-suki/my-dict/releases/download/v1.2.0/SanYu-v1.2.0.apk) · [v1.2 更新与校验](docs/v1.2.md) · [查询示例](docs/search-v1.md) · [补译与抽样](docs/p3.md)
 
 **完整词库版**只需一个离线索引。输入「焼き芋」「やきいも」「烤红薯」或「roasted sweet potato」，都能看到同一条中日英释义。查词页按含义展示，数据来源、改动说明与许可在右上角「关于」里。
 
-**v1.1.0 原库三语覆盖率为 70.53%**。固定 913,879 个义项，已有 644,565 条中英日齐全，仍缺 269,314 条。P3 四批净补齐 42,825 条，重点覆盖医学、法律、金融、计算机和基础学科。此前另收的 842,918 组名称和 16 条表达继续可查，均不计入原库。详见[统计口径](docs/fixed-core.md)和[逐批记录](docs/p3.md)。
+**固定原库三语覆盖率已达 100.00%**。固定 913,879 个义项已全部补齐中英日三语（剩余待补 0 条）。在 v1.1.0（644,565 条，70.53%）基础上本轮净补齐剩余 269,314 条（含 5 条 P1、160 条 P2 及 269,149 条 P3），累计填补 304,018 个空栏；此前另收的 842,918 组名称和 16 条表达继续可查，均不计入原库分母。详见[统计口径](docs/fixed-core.md)和[逐批记录](docs/p3.md)。
 
 在速览里试试 `mocker` 的「嘲弄者」和「嘲鸫」，或搜索 `LAN`、`electroencephalogram` 和「初夏」。点「全部」可以展开其他含义。补译包含模型辅助结果，个别释义可能不准确。
 
@@ -69,7 +69,7 @@ Kotlin 源码在 `app/src/main/java/cn/sanyu/dictionary/`，资源位于 `app/sr
 
 使用 Android 系统界面组件、内置 zlib 解压和外部浏览器跳转能力。发布构建开启 R8 和资源压缩。基础词库与索引都随 APK 交付，不需要后台服务、账号或首次联网。
 
-v1.1.0 完整离线包中的词库文件为 106,772,999 字节。词库按 UTF-8 前缀编码，索引和释义分块压缩。内存中保留块目录，解压块缓存的内容预算为 1 MiB。同一次打开查词页期间，最多缓存 32 个查询的结果，其中最多 8 个位置留给重复查询。超过 10 个义项的结果不进入缓存。缓存使用规范化检索词作为键，离开页面销毁时释放，不保存到磁盘。
+当前 100% 完整离线包中的词库文件为 111,832,390 字节（v1.1.0 为 106,772,999 字节）。词库按 UTF-8 前缀编码，索引和释义分块压缩。内存中保留块目录，解压块缓存的内容预算为 1 MiB。同一次打开查词页期间，最多缓存 32 个查询的结果，其中最多 8 个位置留给重复查询。超过 10 个义项的结果不进入缓存。缓存使用规范化检索词作为键，离开页面销毁时释放，不保存到磁盘。
 
 [百万级词库存储设计和实测结果](docs/storage.md) · [v0.2 的应用架构和历史测试](docs/architecture.md)
 
@@ -95,7 +95,7 @@ WordNet 3.0、Chinese Open Wordnet 1.1 和 Japanese WordNet 2.1 依各自原许�
 
 使用 Android Studio 打开项目根目录，准备 JDK 17、Android SDK 35 和 Build Tools 35.0.0。工程包含 Gradle Wrapper。首次构建及 Robolectric 首次测试需要联网获取开发依赖。运行已安装的 APK 不依赖这些服务。
 
-检出 v1.1.0 标签后，可下载同版的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.1.0/SanYu-v1.1.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。其他版本请执行下面的完整构建命令。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
+检出 v1.2.0 标签后，可下载同版的[独立词库 ZIP](https://github.com/Hmiku-suki/my-dict/releases/download/v1.2.0/SanYu-v1.2.0-lexicon.zip)，解到 `build/lexicon/` 后跳过第一行。清理根目录 build 后需重新解压。其他版本请执行下面的完整构建命令。若官方滚动版本发生变化，请按[更新流程](docs/lexicons.md)审查，或从同版本原始快照离线重建。
 
 ```sh
 python3 tools/build_lexicons.py --fetch
