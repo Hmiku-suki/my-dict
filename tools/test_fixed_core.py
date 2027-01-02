@@ -66,6 +66,18 @@ class FixedCoreTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.check_taxonomy(row, "genus Panthera", dict(proof, references=[]))
 
+    def test_cedict_gloss_must_not_change_english_search_terms(self):
+        old = ("中英", "和田县", "", "Hotan, a county in Hotan City", "", "", "")
+        fp = fingerprint(*old)
+        row = dict(id="cc:1", fingerprint=fp, zh="", en="", ja="ホータン県", method="expression")
+        note = dict(id=row["id"], fingerprint=fp, field="en", before=old[3],
+                    after="Hotan, a county in Hotan Prefecture", reason="核对区划",
+                    references="https://en.wikipedia.org/wiki/Hotan_County")
+        self.assertEqual(core.check_correction(row, old, note), ("en", note["after"]))
+        for text in ("Hotan County", "Hotan County / " + note["after"]):
+            with self.assertRaisesRegex(ValueError, "lookup keys"):
+                core.check_correction(row, old, dict(note, after=text))
+
     def test_bad_updates_rejected_before_writing(self):
         for changes in [dict(en=""), dict(ja="別の言葉"), dict(zh="待译"), dict(zh="English"),
                         dict(fingerprint="stale"), dict(id="wd:Q1"), dict(method="guess")]:

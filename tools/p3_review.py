@@ -8,12 +8,12 @@ import sqlite3
 
 import fixed_core as core
 from review_kit import clean
-from sense_review import PER_GROUP, choose, export, ratings, score
+from sense_review import PER_GROUP, RATINGS, choose, export, ratings, score
 
 SEED = "sanyu-p3-01"
 SUBJECTS = {
     "med": "医学", "law": "法律与金融", "sci": "计算机及基础学科",
-    "taxa": "生物分类", "geo": "地理", "local": "中日独立词网",
+    "general": "其他领域", "taxa": "生物分类", "geo": "地理", "local": "中日独立词网",
 }
 
 
@@ -29,12 +29,26 @@ def admitted(sources, changes):
         yield SUBJECTS[proof["subject"]], wid
 
 
-def draw(db, sources, changes, limit=PER_GROUP):
+def exclusions(paths):
+    seen = set()
+    for path in paths:
+        for row in core.records(path, "id subject a b action"):
+            wid = row["id"]
+            if (not wid or wid in seen or row["subject"] not in SUBJECTS.values()
+                    or any(row[col] not in RATINGS for col in ("a", "b"))):
+                raise ValueError(f"Invalid or repeated audit ID {wid} in {path}")
+            seen.add(wid)
+    return seen
+
+
+def draw(db, sources, changes, limit=PER_GROUP, corrections=(), *, exclude=frozenset()):
     if limit <= 0:
         raise ValueError("Invalid sample size")
-    population, selected = choose(admitted(sources, changes), limit, seed=SEED)
+    eligible = ((group, wid) for group, wid in admitted(sources, changes) if wid not in exclude)
+    population, selected = choose(eligible, limit, seed=SEED)
     if not selected or len(selected) != sum(min(n, limit) for n in population.values()):
         raise ValueError("Empty sample or duplicate blind ID")
+    notes = {entry["id"]: entry for entry in corrections}
     cards = {}
     for code, (_, wid) in selected.items():
         row = db.execute("""SELECT label,zh,pinyin,en,ipa,ja,kana
@@ -52,8 +66,15 @@ def draw(db, sources, changes, limit=PER_GROUP):
             if change[lang]:
                 original[1 + 2 * index] = ""
         original[0] = label.removesuffix(" · 参考补译")
-        core.check_values(change, tuple(original))
         source = wid.partition(":")[0]
+        if wid in notes:
+            note = notes[wid]
+            index = core.GLOSSES[source][1]
+            if original[index] != note["after"]:
+                raise ValueError("Stale corrected gloss " + wid)
+            original[index] = note["before"]
+            core.check_correction(change, tuple(original), note)
+        core.check_values(change, tuple(original))
         context = {"wn": definition, "cow": pinyin, "wnja": kana, "cc": pinyin}.get(source, "")
         reading = "" if source == "wnja" else kana
         cards[code] = (code, *map(clean, (ja, reading, en, zh, context)))
@@ -75,12 +96,16 @@ def main():
     parser.add_argument("--db", type=Path, default=Path("build/lexicon/trilingual.db"))
     parser.add_argument("--out", type=Path, default=Path("build/p3-review"))
     parser.add_argument("--limit", type=int, default=PER_GROUP)
+    parser.add_argument("--exclude", type=Path, action="append", default=[],
+                        help="Prior P3 audit TSV to exclude from the sampling frame. Repeatable.")
     parser.add_argument("--score", nargs=2, type=Path, metavar=("A", "B"))
     args = parser.parse_args()
     changes = {row["id"]: row for row in core.completions()}
     with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         core.inventory(db)
-        pop, sample, cards = draw(db, core.records(core.SOURCES, "id evidence"), changes, args.limit)
+        corrections = core.records(core.CORRECTIONS, core.CORRECTION_HEADER)
+        pop, sample, cards = draw(db, core.records(core.SOURCES, "id evidence"), changes, args.limit,
+                                  corrections, exclude=exclusions(args.exclude))
     if args.score:
         if args.score[0].samefile(args.score[1]):
             parser.error("Separate reviewers required")

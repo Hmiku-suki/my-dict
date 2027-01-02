@@ -1,10 +1,110 @@
 id	fingerprint	field	before	after	references	reason
+cc:124082	d8f5a1bd6b8d0101e08b5870	en	Makit, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Makit, a county in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=93095525	原英文误将上级地区写成了同名的县级市。
+cc:21349	19b8e1676633a4404462aec6	en	Hotan, a county-level city in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Hotan, a county-level city in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=95733891	原英文误将上级地区写成了同名的县级市。
+cc:21352	233d13c3d208fc99d3a2dc1e	en	Hotan, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Hotan, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=94738676	原英文误将上级地区写成了同名的县级市。
+cc:22491	8ae9a326268a136c5194c613	en	Kashgar, a county-level city in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Kashgar, a county-level city in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=96044984	原英文误将上级地区写成了同名的县级市。
+cc:26377	c1ccc747071d3a489c9e32bf	en	Tashkurgan Tajik Autonomous County, in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Tashkurgan Tajik Autonomous County, in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=96231180	原英文误将上级地区写成了同名的县级市。
+cc:26754	9f186c10af44b19389881c73	en	Karakax, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Karakax, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=94774788	原英文误将上级地区写成了同名的县级市。
+cc:36039	87baae277c6fdc9265cb253e	en	Yopurga, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Yopurga, a county in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=95335800	原英文误将上级地区写成了同名的县级市。
+cc:4930	80369dd1cedcc783d0b7bf5f	en	Yutian, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Yutian, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=94761389	原英文误将上级地区写成了同名的县级市。
+cc:62151	a674f61e9673196a2c9f717e	en	Niya, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Niya, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=96129770	原英文误将上级地区写成了同名的县级市。
+cc:64865	e5f2fcc661905aeef8c3b697	en	Lop, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Lop, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=96291606	原英文误将上级地区写成了同名的县级市。
+cc:68694	8457f04bcbaa8b0d9e68c997	en	Poskam, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Poskam, a county in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=96288746	原英文误将上级地区写成了同名的县级市。
+cc:7086	1009bd34083e414550f55f85	en	Payzawat, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Payzawat, a county in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=94002496	原英文误将上级地区写成了同名的县级市。
+cc:75886	2f4d4bc18b3f7b1b5dde791c	en	Shule, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Shule, a county in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=92025321	原英文误将上级地区写成了同名的县级市。
+cc:77564	d7d3c0159c062821c611a151	en	Pishan, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Pishan, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=94902930	原英文误将上级地区写成了同名的县级市。
+cc:83557	49cbc94d2b7904a9818b7dbd	en	Qira, a county in Hotan City 和田市[He2 tian2 Shi4], Xinjiang	Qira, a county in Hotan Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1377790805 https://zh.wikipedia.org/w/index.php?oldid=92031694	原英文误将上级地区写成了同名的县级市。
+cc:94669	d2d9e36ccec38c40025f3526	en	Yarkant, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang	Yarkant, a county in Kashgar Prefecture, Xinjiang	https://en.wikipedia.org/w/index.php?oldid=1392485048 https://zh.wikipedia.org/w/index.php?oldid=95730651	原英文误将上级地区写成了同名的县级市。
 wje:242043:1	8bc4d1c2e5d94dca9be3e4c4	ja	単極誘導。ファラデーパラドックス。	心電図の単極誘導。	https://en.wikipedia.org/w/index.php?oldid=1393448405 https://ja.wikipedia.org/w/index.php?oldid=110032535 https://ja.wiktionary.org/w/index.php?oldid=1157583 https://ja.wiktionary.org/w/index.php?oldid=1157584 https://ja.wiktionary.org/w/index.php?oldid=2190277	英语 lead 和日语单极肢导联、胸导联对应心电图术语。电磁感应义另有 induction。
+wje:46762:1	6e851dc6e339a1161d3638d8	ja	経済的な	経済の面から、経済的に	https://en.wiktionary.org/w/index.php?oldid=94553845 https://zh.wiktionary.org/w/index.php?oldid=6608170	英文词头为副词，修正日语词形。
 wje:580752:1	526dc97926b2eb0aef870ead	ja	インターネットテレビ、ストリーミングテレビ。	系列局を通じて番組を放送するテレビ放送網	https://en.wikipedia.org/w/index.php?oldid=1390613942 https://en.wiktionary.org/w/index.php?oldid=89547061 https://ja.wiktionary.org/w/index.php?oldid=2072989 https://zh.wiktionary.org/w/index.php?oldid=5513961	电视台之间的联播，区分互联网流媒体。
 wje:675140:3	4ecaf9ac03d2f6b24c0f021b	ja	絞りを絞る。	レンズの絞りを開く	https://en.wiktionary.org/w/index.php?oldid=93725019 https://ja.wiktionary.org/w/index.php?oldid=2368783 https://zh.wiktionary.org/w/index.php?oldid=10302051	光圈变大，光圈值变小。区别 stop down。
 wjj:642848:1	2217e66a1eb7b5ca20b13638	kana	見識や視野の狭いさま。	重く用いられれば世に出て働き、用いられなければ身を引くこと。	https://ja.wiktionary.org/w/index.php?oldid=2454884 https://ja.wiktionary.org/w/index.php?oldid=2494358 https://zh.wikisource.org/w/index.php?oldid=12969980 https://zh.wiktionary.org/w/index.php?oldid=6954053	据《论语·述而》“用之则行，舍之则藏”及“用行舍藏”校正。原释与“用管窺天”串义。
+wze:1003370:1	d12e42ea9abf45865cdd903f	zh	ascomycete ====翻译==== 翻譯 * 漢語：子囊菌	子囊菌	https://zh.wiktionary.org/w/index.php?oldid=10451621	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1004256:1	cf2b5e29512b7d52d95010d5	zh	foster-mother ====翻译==== 翻譯 * 漢語：寄母	养母	https://zh.wiktionary.org/w/index.php?oldid=6670200	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1005625:1	125207b153011b8a34f9ad09	zh	palytoxin ====翻译==== 翻譯 * 漢語：岩沙海葵毒素	岩沙海葵毒素	https://www.wikidata.org/wiki/Q425134 https://zh.wiktionary.org/w/index.php?oldid=10451748	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1006028:1	f839708a14c9381ab71d7bc4	zh	Bunyavirus ====翻译==== 翻譯 * 简体中文：布尼亚病毒 * 正體中文：布尼亞病毒	布尼亚病毒	https://zh.wiktionary.org/w/index.php?oldid=10451794	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1006730:1	cfd1929fc8647d6e309b3fa7	zh	Brucella ====翻译==== 翻譯 * 简体中文：布鲁氏菌病 * 正體中文：布魯氏菌病	布鲁氏菌属	https://en.wikipedia.org/w/index.php?oldid=1372171576 https://ja.wikipedia.org/w/index.php?oldid=106374515 https://zh.wikipedia.org/w/index.php?oldid=94777906	核对原英文术语和中日词条，纠正不同疾病、症状或分类之间的错配。
+wze:1007233:1	8e82462790a121b8967b44b4	zh	antithetical ====翻译==== 翻譯 * 简体中文：对立 * 正體中文：對立	对立的	https://zh.wiktionary.org/w/index.php?oldid=6670320	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1007860:1	dffed01719fdd9d472bbfb01	zh	teacher-training ====翻译==== 翻譯 * 简体中文：师范 * 正體中文：師範	师资培训	https://zh.wiktionary.org/w/index.php?oldid=6670333	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1008093:1	4b5cca5de2f3b1ca615736fb	zh	salesclerk ====翻译==== 翻譯 * 简体中文：店员 * 正體中文：店員	店员	https://zh.wiktionary.org/w/index.php?oldid=10451917	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1009469:1	a862b2e740c50836f635a75d	zh	anabiosis ====翻译==== 翻譯 * 简体中文：复苏 * 正體中文：復蘇	生命活动复苏	https://zh.wiktionary.org/w/index.php?oldid=6670400	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1009501:1	9f646bd0352da861560442cc	zh	microalbumin ====翻译==== 翻譯 * 漢語：微量白蛋白	微量白蛋白	https://zh.wiktionary.org/w/index.php?oldid=6670406	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1010293:1	dad213e77407ca5c4c069f38	zh	Koreaphobia ====翻译==== 翻譯 * 简体中文：恐韩症 * 正體中文：恐韓症	恐韩症	https://zh.wiktionary.org/w/index.php?oldid=10452099	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1010575:1	a5da1f2a489f69394c4d3950	zh	babesiosis ====翻译==== 翻譯 * 简体中文：巴贝西亚原虫病 * 正體中文：巴貝西亞原蟲病	巴贝西亚原虫病	https://www.wikidata.org/wiki/Q797668 https://zh.wiktionary.org/w/index.php?oldid=10452119	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1010713:1	6267276e2d98a3a2258a8894	zh	tubulin ====翻译==== 翻譯 * 漢語：微管蛋白	微管蛋白	https://www.wikidata.org/wiki/Q422492 https://zh.wiktionary.org/w/index.php?oldid=10452140	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1012601:1	cb0377eb55818b4a04f74d41	zh	antitoxins ====翻译==== 翻譯 * 漢語：抗毒素	抗毒素	https://zh.wiktionary.org/w/index.php?oldid=10452239	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1012605:1	749c088327c6714a4b125fb8	zh	antivirals ====翻译==== 翻譯 * 简体中文：抗病毒药 * 正體中文：抗病毒藥	抗病毒药	https://zh.wiktionary.org/w/index.php?oldid=10452244	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1013257:1	eb5c7508831cc033b4990270	zh	antiserum ====翻译==== 翻譯 * 漢語：抗血清	抗血清	https://www.wikidata.org/wiki/Q420496 https://zh.wiktionary.org/w/index.php?oldid=10452295	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1013503:1	8ef8ba1b078f3be67811bfaa	zh	anti-cancer ====翻译==== 翻譯 * 漢語：抗癌	抗癌	https://zh.wiktionary.org/w/index.php?oldid=10452316	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1014244:1	9f50301fb6a454421414029c	zh	Zygomycetes ====翻译==== 翻譯 * 简体中文：接合菌纲 * 正體中文：接合菌綱	接合菌纲	https://zh.wiktionary.org/w/index.php?oldid=10452345	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1014381:1	5b0208c2a6296ddf410e74b2	zh	agrypnotic ====翻译==== 翻譯 * 漢語：提神	提神的	https://zh.wiktionary.org/w/index.php?oldid=6670669	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1024606:1	df615d8c3562e58ec1bd4e37	zh	bullet-headed ====翻译==== 翻譯 * 简体中文：榆木脑壳 * 正體中文：榆木腦殼	死脑筋的	https://zh.wiktionary.org/w/index.php?oldid=6670988	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1025454:1	5fb40fd0bf9dc5aa8f090165	zh	mothicide ====翻译==== 翻譯 * 简体中文：杀蠹药 * 正體中文：殺蠹藥	杀蛀虫剂	https://zh.wiktionary.org/w/index.php?oldid=6671048	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1025502:1	a8eef5c9ff12a9cef0be8ec2	zh	toxology ====翻译==== 翻譯 * 简体中文：毒理学 * 正體中文：毒理學	毒理学	https://zh.wiktionary.org/w/index.php?oldid=6671052	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1025639:1	6e0d379b9f6877077f6f5363	zh	stillbirth ====翻译==== 翻譯 * 简体中文：死产 * 正體中文：死產	死产	https://www.wikidata.org/wiki/Q745832 https://zh.wiktionary.org/w/index.php?oldid=10452984	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1026007:1	970becd319f5d5ec064e1258	zh	shortcomings ====翻译==== 翻譯 * 漢語：毛病	毛病	https://zh.wiktionary.org/w/index.php?oldid=10453009	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1026062:1	656eb572cebe901721cf4c7e	zh	pockmarks ====翻译==== 翻譯 * 简体中文：氯痤疮 * 正體中文：氯痤瘡	痘疤，麻点	https://en.wikipedia.org/w/index.php?oldid=1209840563	核对原英文术语和中日词条，纠正不同疾病、症状或分类之间的错配。
+wze:1026073:1	192b6789d3cd200d8e90c204	zh	aquatherapy ====翻译==== 翻譯 * 简体中文：水疗 * 正體中文：水療	水疗	https://zh.wiktionary.org/w/index.php?oldid=6671104	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1026682:1	4622d00100628887b842de84	zh	nitwitted ====翻译==== 翻譯 * 简体中文：没心没肺 * 正體中文：沒心沒肺	愚蠢的	https://zh.wiktionary.org/w/index.php?oldid=6671142	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1026697:1	d4d82f5b721f37238ce98545	zh	Salmonella ====翻译==== 翻譯 * 简体中文：沙门氏菌 * 正體中文：沙門氏菌	沙门氏菌	https://www.wikidata.org/wiki/Q150839 https://zh.wiktionary.org/w/index.php?oldid=10453111	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1027217:1	f0c1f89d45eccd99f6694324	zh	blood-soaked ====翻译==== 翻譯 * 漢語：浴血	浑身是血的	https://zh.wiktionary.org/w/index.php?oldid=6671181	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1027260:1	8ecf5e4e4630b6a2532f0217	zh	thalassemia ====翻译==== 翻譯 * 简体中文：海洋性贫血 * 正體中文：海洋性貧血	海洋性贫血	https://www.wikidata.org/wiki/Q185137 https://zh.wiktionary.org/w/index.php?oldid=10453177	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1028379:1	e57b57a1b9dcf20c9e56abac	zh	mysophobia ====翻译==== 翻譯 * 简体中文：洁癖 * 正體中文：潔癖	不洁恐惧症（洁癖）	https://www.wikidata.org/wiki/Q1423683 https://zh.wiktionary.org/w/index.php?oldid=10453286	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1028406:1	4e29549b9df63ba084ffdbdc	zh	moisturizer ====翻译==== 翻譯 * 简体中文：润肤霜 * 正體中文：潤膚霜	润肤霜	https://www.wikidata.org/wiki/Q3006091 https://zh.wiktionary.org/w/index.php?oldid=10453296	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1029642:1	ef1904e9504e0c7aaa06924b	zh	amitosis ====翻译==== 翻譯 * 简体中文：无丝分裂 * 正體中文：無絲分裂	无丝分裂	https://www.wikidata.org/wiki/Q598382 https://zh.wiktionary.org/w/index.php?oldid=6671353	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1031315:1	c8b4441334755a635c69bb59	zh	exotic ====翻译==== 翻譯 * 简体中文：异国 * 正體中文：異國	异国的	https://zh.wiktionary.org/w/index.php?oldid=10453650	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1031454:1	1b9a4ea4d68d2e14c7d7a636	zh	biopharmaceutical ====翻译==== 翻譯 * 简体中文：生技医药 * 正體中文：生技醫藥	生物制药产品	https://www.wikidata.org/wiki/Q679692 https://zh.wiktionary.org/w/index.php?oldid=10453678	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1031554:1	4532005aac0e16a2fe1d540d	zh	dizygotic ====翻译==== 翻譯 * 简体中文：异卵 * 正體中文：異卵	异卵的	https://zh.wiktionary.org/w/index.php?oldid=10453677	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1031808:1	88b11a7dbbc501089e5fba13	zh	sickly-looking ====翻译==== 翻譯 * 简体中文：病厌厌 * 正體中文：病厭厭	病恹恹的	https://zh.wiktionary.org/w/index.php?oldid=6671555	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1031813:1	524076f380b05e2c4f859749	zh	sickroom ====翻译==== 翻譯 * 漢語：病房	病房	https://zh.wiktionary.org/w/index.php?oldid=10453724	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1031974:1	4b59c9a69821b7a31d3902f5	zh	sanitorium ====翻译==== 翻譯 * 简体中文：疗养所 * 正體中文：療養所	疗养所	https://zh.wiktionary.org/w/index.php?oldid=10453746	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1032000:1	792298ada6bb9f69957a89ef	zh	unhinged ====翻译==== 翻譯 * 简体中文：发神经 * 正體中文：發神經	精神失常的	https://zh.wiktionary.org/w/index.php?oldid=10453741	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1032040:1	3c1ea1261f98586cf457b364	zh	symptomatic ====翻译==== 翻譯 * 简体中文：症状性 * 正體中文：症狀性	症状性的	https://zh.wiktionary.org/w/index.php?oldid=10453745	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1032550:1	cf656fe25a7e458579fb63af	zh	lovesickness ====翻译==== 翻譯 * 漢語：相思病	相思病	https://zh.wiktionary.org/w/index.php?oldid=10453794	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1033383:1	35f2054acc559c65d44e614a	zh	eukaryotic ====翻译==== 翻譯 * 漢語：真核	真核的	https://zh.wiktionary.org/w/index.php?oldid=10453901	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1034201:1	198f8485eafc60d644685b20	zh	arbovirus ====翻译==== 翻譯 * 简体中文：节肢介体病毒 * 正體中文：節肢介體病毒	虫媒病毒	https://zh.wiktionary.org/w/index.php?oldid=10454002	按对应修订版核查中文，清理混入释义的翻译模板。
 wze:1034527:1	2269fc0eee0e98f2d46730b2	zh	親和取代	親核取代反應	https://en.wikipedia.org/w/index.php?oldid=1383803193 https://en.wiktionary.org/w/index.php?oldid=87807781	中文“和”应为“核”，以三语同一反应核对。
 wze:1035040:1	e8117182dbda2e9252b55ae4	zh	X射线荧光光谱仪	X射线荧光	https://en.wikipedia.org/w/index.php?oldid=1361269241	指荧光现象，区别于测量用光谱仪。
+wze:1035135:1	bec7570c91b31e56a8eda81d	zh	nervousness ====翻译==== 翻譯 * 简体中文：神经质 * 正體中文：神經質	神经质	https://zh.wiktionary.org/w/index.php?oldid=10454187	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037160:1	edf57004b41d3300ba1d92c4	zh	fibromyalgia ====翻译==== 翻譯 * 简体中文：纤维肌痛 * 正體中文：纖維肌痛	纤维肌痛	https://www.wikidata.org/wiki/Q540571 https://zh.wiktionary.org/w/index.php?oldid=10454404	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037357:1	2f42aca66bbff02d93db6f78	zh	foster-father ====翻译==== 翻譯 * 简体中文：义父 * 正體中文：義父	养父	https://zh.wiktionary.org/w/index.php?oldid=6672130	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037570:1	0693d898fee65a5d9d7670da	zh	ear-ache ====翻译==== 翻譯 * 漢語：耳痛	耳痛	https://zh.wiktionary.org/w/index.php?oldid=6672150	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037772:1	973409ed4c68a96aa407a857	zh	TB ====翻译==== 翻譯 * 简体中文：肺结核 * 正體中文：肺結核	肺结核	https://zh.wiktionary.org/w/index.php?oldid=10507030	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037774:1	aab02ad2d57209a06732ca05	zh	stomach-ache ====翻译==== 翻譯 * 漢語：胃疼	胃疼	https://zh.wiktionary.org/w/index.php?oldid=6672168	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037984:1	ea785e0566fea715d2907835	zh	belly-ache ====翻译==== 翻譯 * 漢語：肚子痛	肚子痛	https://zh.wiktionary.org/w/index.php?oldid=10454501	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1037997:1	786462e36dd9e48013c3b1db	zh	scapula ====翻译==== 翻譯 * 漢語：肩胛骨	肩胛骨	https://www.wikidata.org/wiki/Q16336 https://zh.wiktionary.org/w/index.php?oldid=10454508	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1038159:1	a70a1766b12daeaaa27d7c37	zh	carbocysteine ====翻译==== 翻譯 * 漢語：羧甲司坦	羧甲司坦	https://zh.wiktionary.org/w/index.php?oldid=10454516	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1038298:1	97aea1d4e4edaf5e24daf93a	zh	spasticity ====翻译==== 翻譯 * 简体中文：脑性麻痹 * 正體中文：腦性麻痺	痉挛状态（肌张力异常增高）	https://en.wikipedia.org/w/index.php?oldid=1377734254 https://en.wikipedia.org/w/index.php?oldid=1393794269 https://hpo.jax.org/browse/term/HP:0001257 https://ja.wikipedia.org/w/index.php?oldid=102903198 https://zh.wikipedia.org/w/index.php?oldid=93895151 https://zh.wiktionary.org/w/index.php?oldid=10454556	原释混淆痉挛状态和脑性麻痹，清理翻译模板。
+wze:1038305:1	261437998eece212b1c5cd95	zh	lumpectomy ====翻译==== 翻譯 * 简体中文：肿瘤切除术 * 正體中文：腫瘤切除術	肿块切除术	https://zh.wiktionary.org/w/index.php?oldid=10454560	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1038332:1	8c07bdbdac26fe3c0409782e	zh	enterotoxins ====翻译==== 翻譯 * 简体中文：肠毒素 * 正體中文：腸毒素	肠毒素	https://zh.wiktionary.org/w/index.php?oldid=10454553	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1038462:1	aa391642656f400fe5ac27d6	zh	myocilin ====翻译==== 翻譯 * 简体中文：肌纤蛋白 * 正體中文：肌纖蛋白	肌纤蛋白（MYOC基因编码的蛋白质）	https://zh.wiktionary.org/w/index.php?oldid=10454575	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1038591:1	d35852f3f7d7958fe09305dd	zh	membranitis ====翻译==== 翻譯 * 漢語：膜炎	膜炎	https://zh.wiktionary.org/w/index.php?oldid=6672243	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1038613:1	e2a03ae08f75df1503efa877	zh	bed-ridden ====翻译==== 翻譯 * 简体中文：卧病 * 正體中文：臥病	卧病在床的	https://zh.wiktionary.org/w/index.php?oldid=6672246	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1039038:1	3986e8633f1852404106b6ae	zh	Adenocarcinoma ====翻译==== 翻譯 * 漢語：腺癌	腺癌	https://www.wikidata.org/wiki/Q356033 https://zh.wiktionary.org/w/index.php?oldid=10454636	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1039071:1	70f97b1025ea8d9990d3a96d	zh	SRO ====翻译==== 翻譯 * 简体中文：自律性组织 * 正體中文：自律性組織	自律组织	https://zh.wiktionary.org/w/index.php?oldid=10454647	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1039275:1	30a7e9a4b55e5928e53d34e9	zh	conotoxin ====翻译==== 翻譯 * 漢語：芋螺毒素	芋螺毒素	https://zh.wiktionary.org/w/index.php?oldid=10454659	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1039807:1	d9e78fb7ae726ad101e61cd7	zh	mycota ====翻译==== 翻譯 * 漢語：菌界	菌界	https://zh.wiktionary.org/w/index.php?oldid=6672348	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1040330:1	9394219d99ea862b2318826d	zh	Staphylococcus ====翻译==== 翻譯 * 漢語：葡萄球菌	葡萄球菌	https://www.wikidata.org/wiki/Q199695 https://zh.wiktionary.org/w/index.php?oldid=10454786	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1040681:1	33352e8207ea4d58c99e41e7	zh	schistosoma ====翻译==== 翻譯 * 简体中文：血吸虫 * 正體中文：血吸蟲	血吸虫	https://zh.wiktionary.org/w/index.php?oldid=10454819	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1040687:1	871f9afcd7b36157d07673f8	zh	oxyglobin ====翻译==== 翻譯 * 简体中文：血液增强剂 * 正體中文：血液增強劑	血液携氧能力增强剂	https://zh.wiktionary.org/w/index.php?oldid=10454836	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1041636:1	0d4e8fc2c43912ede5c1cace	zh	neurolemmocyte ====翻译==== 翻譯 * 简体中文：许旺细胞 * 正體中文：許旺細胞	许旺细胞	https://zh.wiktionary.org/w/index.php?oldid=10454932	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1041890:1	7ec2548b6e64d296b7abe4e7	zh	skincare ====翻译==== 翻譯 * 简体中文：护肤 * 正體中文：護膚	护肤	https://zh.wiktionary.org/w/index.php?oldid=10454945	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1042424:1	1073a4ed561a6295cf01fd44	zh	anti-acid ====翻译==== 翻譯 * 简体中文：解酸药 * 正體中文：解酸藥	抗酸药	https://zh.wiktionary.org/w/index.php?oldid=10454999	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1045244:1	983b2ec1338016d162c25330	zh	anadiplosis ====翻译==== 翻譯 * 简体中文：重复法 * 正體中文：重複法	顶真（修辞格）	https://www.wikidata.org/wiki/Q483690 https://zh.wiktionary.org/w/index.php?oldid=10455279	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1046357:1	0585e7714f0a7c8c08fb969d	zh	trypanosomiasis ====翻译==== 翻譯 * 简体中文：锥虫病 * 正體中文：錐蟲病	锥虫病	https://zh.wiktionary.org/w/index.php?oldid=10455403	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1046358:1	00c1fe9c3529320bc5d2d08e	zh	trypanosomosis ====翻译==== 翻譯 * 简体中文：锥虫病 * 正體中文：錐蟲病	锥虫病	https://zh.wiktionary.org/w/index.php?oldid=10455406	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1047159:1	475528729146931506452c90	zh	amebiosis ====翻译==== 翻譯 * 漢語：阿米巴病	阿米巴病	https://zh.wiktionary.org/w/index.php?oldid=6672830	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1047587:1	4b1b7c7de58055afd5925b9e	zh	helosis ====翻译==== 翻譯 * 简体中文：鸡眼 * 正體中文：雞眼	鸡眼	https://zh.wiktionary.org/w/index.php?oldid=6672872	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1048271:1	1ab610f18f9cac0815474475	zh	CTI ====翻译==== 翻譯 * 简体中文：电脑与电话系统整合 * 正體中文：電腦與電話系統整合	计算机与电话系统集成	https://zh.wiktionary.org/w/index.php?oldid=10509541	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1049419:1	312cc0e3485f8910cbcb7737	zh	dizzying ====翻译==== 翻譯 * 简体中文：头昏脑眩 * 正體中文：頭昏腦眩	令人头晕目眩的	https://zh.wiktionary.org/w/index.php?oldid=10455714	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1049484:1	2118cd3007b8cf43240c04dd	zh	foster-son ====翻译==== 翻譯 * 简体中文：养子 * 正體中文：養子	养子	https://zh.wiktionary.org/w/index.php?oldid=10455725	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1051120:1	6270037ed1762104d4ac2f30	zh	anaesthesiologist ====翻译==== 翻譯 * 简体中文：麻醉学者 * 正體中文：麻醉學者	麻醉科医师	https://zh.wiktionary.org/w/index.php?oldid=10455880	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1051122:1	2a00ee8570d77c934043b15c	zh	anesthesis ====翻译==== 翻譯 * 简体中文：麻醉状态 * 正體中文：麻醉狀態	麻醉状态	https://zh.wiktionary.org/w/index.php?oldid=6673085	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1051150:1	d9b4e899de0ed7b1f6fdfd6a	zh	aflatoxins ====翻译==== 翻譯 * 简体中文：黄曲霉毒素 * 正體中文：黃曲霉毒素	黄曲霉毒素	https://zh.wiktionary.org/w/index.php?oldid=10455888	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1051262:1	08f655bfbfeea8820b9a3ce4	zh	mycete ====翻译==== 翻譯 * 简体中文：霉菌 * 正體中文：黴菌	霉菌	https://zh.wiktionary.org/w/index.php?oldid=6673094	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1051523:1	68ee3664f02dd56f014136b4	zh	anesthetics ====翻译==== 翻譯 * 简体中文：麻醉学 * 正體中文：麻醉學	麻醉学	https://zh.wiktionary.org/w/index.php?oldid=10455922	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:1052136:1	2bde9d1ed75ad5c2ab0acf06	zh	turbinate ====翻译==== 翻譯 * 漢語：鼻甲骨	鼻甲骨	https://zh.wiktionary.org/w/index.php?oldid=10455985	按对应修订版核查中文，清理混入释义的翻译模板。
 wze:105727:1	7a11e7ade5f1a4171f6ebe47	zh	清潔回收工	垃圾收集服务	https://en.wikipedia.org/w/index.php?oldid=1358744717 https://en.wiktionary.org/w/index.php?oldid=96742144	区别提供的服务和从业人员。
 wze:1059226:1	678bdcfa72845ac0c1b3c95a	zh	回来的;在……的后边	向后退，退开	https://en.wiktionary.org/w/index.php?oldid=95803790 https://ja.wiktionary.org/w/index.php?oldid=2493983 https://zh.wiktionary.org/w/index.php?oldid=7221168	动词说明退开，原译为位置形容词。
 wze:1060646:1	ce908cf9b50d0be4c2749baa	zh	*字面解釋被東西卡住而嗆到，用法上指因為某些事情令人太過震驚而無法言語。	感到发冷，打寒战；因情绪激动而战栗	https://en.wiktionary.org/w/index.php?oldid=92130201 https://en.wiktionary.org/w/index.php?oldid=94588968 https://zh.wiktionary.org/w/index.php?oldid=6673444	依 chills 的寒战义及情绪反应义。原释呛住或语塞与 choke up 混淆。
@@ -19,10 +119,14 @@ wze:1132212:1	29123f09cbc65c21896161cb	zh	動機	（法律）犯罪所需的主�
 wze:1340974:2	91f0dbeb5c553d8dc4049b40	zh	在太空中	在两者之间的空隙中	https://en.wiktionary.org/w/index.php?oldid=95586773 https://zh.wiktionary.org/w/index.php?oldid=10384001	原文 space 指间隔，未指外太空。
 wze:1365294:2	856e3efe3aa0cff83f75d586	zh	奶油	奶粉，乳粉	https://en.wikipedia.org/w/index.php?oldid=1386461138 https://en.wiktionary.org/w/index.php?oldid=95505321 https://ja.wiktionary.org/w/index.php?oldid=1957836 https://zh.wiktionary.org/w/index.php?oldid=10440862	干燥乳制品，排除奶油。
 wze:18857:1	493d5085b64aab99cff72665	zh	胞二磷胆碱	二磷酸胞苷	https://en.wikipedia.org/w/index.php?oldid=1389631345 https://pubchem.ncbi.nlm.nih.gov/compound/6132	CDP 与含胆碱的 CDP-choline 不同。
+wze:18908:4	6f2fd6aef6aa3c2741429fcd	zh	醫師辦公室	（英）医生接诊的诊所或诊室	https://dictionary.cambridge.org/dictionary/english/surgery https://en.wiktionary.org/w/index.php?oldid=96381802	本义特指看诊处，补地域及限定语。
 wze:19005:1	c7ba3ae6b15d5ae69d25d8eb	zh	脑隐球菌病	脑球孢子菌病	https://en.wiktionary.org/w/index.php?oldid=87912034 https://www.merckmanuals.com/professional/infectious-diseases/fungi/coccidioidomycosis https://zh.wikipedia.org/w/index.php?oldid=93104690	核对英文病名和中枢神经系统受累的含义，明确区分隐球菌和球孢子菌。
 wze:19111:1	a5abc8d43b02dc0faf7ba5a3	zh	颈关节强直	颈椎病	https://en.wikipedia.org/w/index.php?oldid=1393368175	脊椎退行性病变，颈部强直只是可能的表现。
 wze:19214:1	1a4966d351c09ea520e30cf2	zh	中央轴突症	中央轴空病（肌中央轴空病）	https://en.wikipedia.org/w/index.php?oldid=1374388007 https://en.wiktionary.org/w/index.php?oldid=85875770	肌病名称，病变为肌纤维内的中央轴空区。
+wze:19223:1	0e65368c2697c4c220d17a50	zh	头孢拉定	头孢羟氨苄	https://en.wikipedia.org/w/index.php?oldid=1330777103 https://en.wikipedia.org/w/index.php?oldid=1340315095 https://rxnav.nlm.nih.gov/REST/rxcui.json?name=cefadroxil https://rxnav.nlm.nih.gov/REST/rxcui.json?name=cefradine https://www.kegg.jp/entry/dr_ja:D00257 https://zh.wikipedia.org/w/index.php?oldid=86101335 https://zh.wikipedia.org/w/index.php?oldid=94819716	RxCUI 2177 指头孢羟氨苄。原释头孢拉定的 RxCUI 为 2239。
 wze:19224:1	71f7f783e7f3dcb65553020f	zh	海绵窦综合症	海绵窦	https://en.wikipedia.org/w/index.php?oldid=1393427820 https://en.wiktionary.org/w/index.php?oldid=89582705	英文是解剖结构名，原文误加了综合征。
+wze:19246:1	8e59bbe372b7ab5de981e789	zh	卡馬西平（一種苯二氮䓬類合成化合物，用作抗驚厥藥和鎮痛藥）	卡马西平（抗惊厥药，也用于治疗某些神经痛）	https://en.wikipedia.org/w/index.php?oldid=1391449884 https://ja.wikipedia.org/w/index.php?oldid=111546084 https://medlineplus.gov/druginfo/meds/a682237.html https://rxnav.nlm.nih.gov/REST/rxcui.json?name=carbamazepine https://www.kegg.jp/entry/dr_ja:D00252 https://zh.wikipedia.org/w/index.php?oldid=93585890	原释误标苯二氮䓬类。按 RxCUI 2002 及药物说明核查。
+wze:19310:1	e7977203953829e443d018bb	zh	家族性自主神经机能异常	自主神经功能障碍（包括家族性类型）	https://en.wikipedia.org/w/index.php?oldid=1380140650 https://en.wikipedia.org/w/index.php?oldid=1388681340 https://en.wiktionary.org/w/index.php?oldid=84430520 https://www.wikidata.org/wiki/Q620639	原文以家族性亚型代替上位概念。
 wze:19647:1	52acab6c387605ca68ddaa42	zh	脑前叶肿瘤	福斯特－肯尼迪综合征	https://en.wikipedia.org/w/index.php?oldid=1386376749	颅内肿瘤可能引发该综合征，两者并非同义。
 wze:19654:1	482555217bbc2d2667312a1d	zh	糖原沉积病Ⅱ型	糖原贮积病Ⅲ型	https://en.wikipedia.org/w/index.php?oldid=1356644990 https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-iii/	MedlinePlus 的疾病别名表明确为Ⅲ型。
 wze:19681:1	90cd64aa7e14efd3172059da	zh	前固有束	脊髓小脑后束	https://en.wikipedia.org/w/index.php?oldid=1393424663	Flechsig 束指后脊髓小脑束，原文错配到前固有束。
@@ -303,8 +407,32 @@ wze:56691:1	3e43fccf0a6a934dbb40791d	zh	振动冲魂井	振动冲击钻井	https
 wze:56718:1	8f329843c0285992ec0cd56c	zh	视觉瀑	视觉器官	https://en.wikipedia.org/w/index.php?oldid=1393424809	按英文词头和专业术语或构词成分核对，修正原中文错漏。
 wze:56760:1	be8c84a12500ccf5f4959682	zh	火山轮间	火山活动周期	https://en.wikipedia.org/w/index.php?oldid=1392847465 https://ja.wikipedia.org/w/index.php?oldid=112319437 https://zh.wikipedia.org/w/index.php?oldid=93587096	按英文词头和专业术语或构词成分核对，修正原中文错漏。
 wze:56771:1	5c5c63c2bb9fdd7e0449dcb5	zh	火山酌烈度	火山活动强度	https://en.wikipedia.org/w/index.php?oldid=1380834975 https://ja.wikipedia.org/w/index.php?oldid=109505525	按英文词头和专业术语或构词成分核对，修正原中文错漏。
+wze:630235:1	70cf888811eaba32e6b171ab	zh	Gorbachev ==== 翻译 ==== 翻譯 * 简体中文：戈尔巴乔夫 * 正體中文：戈爾巴喬夫	戈尔巴乔夫	https://zh.wiktionary.org/w/index.php?oldid=10442958	按对应修订版核查中文，清理混入释义的翻译模板。
 wze:68886:2	89e52cc7974d4afb601d7e42	zh	高耸	专横地支配，欺压	https://en.wiktionary.org/w/index.php?oldid=89181432	按英文词头和专业术语或构词成分核对，修正原中文错漏。
+wze:89527:1	8c5516a00a89a16cfa9643a4	zh	多糖症	高血糖	https://en.wikipedia.org/w/index.php?oldid=1392564284 https://ja.wikipedia.org/w/index.php?oldid=111958381 https://zh.wikipedia.org/w/index.php?oldid=96191352	核对原英文术语和中日词条，纠正不同疾病、症状或分类之间的错配。
+wze:89541:2	a114a9df15225649f5c04bda	zh	欣快症	快感过盛，感受到异常强烈的愉悦	https://en.wiktionary.org/w/index.php?oldid=47376161 https://zh.wiktionary.org/w/index.php?oldid=6633594	区分感受异常增强与泛指欣快。
+wze:94655:6	548c8790d55b62d7ce52b1a9	zh	帳單或支票，尤指在旅館或酒館	账单，尤指旅馆或酒馆的账单	https://en.wiktionary.org/w/index.php?oldid=93538622 https://zh.wiktionary.org/w/index.php?oldid=8463187	此处 check 指消费账单。
+wze:980106:1	9fec4753452767bcdb05983e	zh	WMO ====翻译==== 翻譯 * 简体中文：世界气象组织 * 正體中文：世界氣象組織	世界气象组织	https://zh.wiktionary.org/w/index.php?oldid=10498688	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:980176:1	c6bdd4914f37daf5289c3f13	zh	thalamus ====翻译==== 翻譯 * 简体中文：丘脑 * 正體中文：丘腦	丘脑	https://www.wikidata.org/wiki/Q184215 https://zh.wiktionary.org/w/index.php?oldid=10449569	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:982247:1	54882a03faa36d239e9137cd	zh	Sino-British ====翻译==== 翻譯 * 漢語：中英	中英两国的	https://zh.wiktionary.org/w/index.php?oldid=6668882	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:982269:1	0535e3682c792b0dbdbc48a9	zh	interneuron ====翻译==== 翻譯 * 简体中文：中间神经元 * 正體中文：中間神經元	中间神经元	https://www.wikidata.org/wiki/Q1500732 https://zh.wiktionary.org/w/index.php?oldid=10449698	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:982330:1	45855cf2c4d5fa4bd7206659	zh	TCM ====翻译==== 翻譯 * 简体中文：中医学 * 正體中文：中醫學	中医学	https://zh.wiktionary.org/w/index.php?oldid=10449703	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:982920:1	59926d797df1750c92c783bb	zh	cross-tolerance ====翻译==== 翻譯 * 简体中文：交叉耐药性 * 正體中文：交叉耐藥性	交叉耐受性	https://zh.wiktionary.org/w/index.php?oldid=10449788	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:986391:1	fd6b904c69854fd6a4debce1	zh	Klebsiella ====翻译==== 翻譯 * 简体中文：克雷伯氏菌属 * 正體中文：克雷伯氏菌屬	克雷伯氏菌属	https://www.wikidata.org/wiki/Q131854 https://zh.wiktionary.org/w/index.php?oldid=10450133	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:986421:1	b914c4150399e42f6e7fcac5	zh	intoeing ====翻译==== 翻譯 * 简体中文：内八字脚 * 正體中文：內八字腳	内八字脚	https://zh.wiktionary.org/w/index.php?oldid=10450134	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:986995:1	11eb9f3b64027526ee854e35	zh	Coxsackievirus ====翻译==== 翻譯 * 漢語：克沙奇病毒	柯萨奇病毒	https://www.wikidata.org/wiki/Q1138287 https://zh.wiktionary.org/w/index.php?oldid=10450206	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:988135:1	f4b1128a50548af97ff7c1d7	zh	cold-blood ====翻译==== 翻譯 * 漢語：冷血	冷血	https://zh.wiktionary.org/w/index.php?oldid=10450340	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:988265:1	f4c5e7b66d8cda524d135006	zh	nematocyst ====翻译==== 翻譯 * 简体中文：刺丝囊 * 正體中文：刺絲囊	刺丝囊	https://zh.wiktionary.org/w/index.php?oldid=10450359	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:988303:1	43d53b66608a1ce3411cfa89	zh	hara-kiri ====翻译==== 翻譯 * 简体中文：剖腹自杀 * 正體中文：剖腹自殺	剖腹自杀	https://zh.wiktionary.org/w/index.php?oldid=10450355	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:988559:1	b9069e3db3106f60f366ab1a	zh	paramyxovirus ====翻译==== 翻譯 * 漢語：副黏液病毒	副黏病毒	https://zh.wiktionary.org/w/index.php?oldid=10450382	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:992069:1	b4dca9806ad004096e619c41	zh	paleo-organism ====翻译==== 翻譯 * 漢語：古生物	古生物	https://zh.wiktionary.org/w/index.php?oldid=6669694	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:994375:1	23bd691d0f3cdc08106ed14c	zh	wheezing ====翻译==== 翻譯 * 简体中文：呼噜噜 * 正體中文：呼嚕嚕	喘鸣	https://en.wikipedia.org/w/index.php?oldid=1390001760 https://hpo.jax.org/browse/term/HP:0030828 https://ja.wikipedia.org/w/index.php?oldid=107108348 https://zh.wikipedia.org/w/index.php?oldid=92828219 https://zh.wiktionary.org/w/index.php?oldid=10450985	按呼吸音义改正误译，清理翻译模板。
+wze:996422:1	5c183faa56a1521b8499de7b	zh	IMF ====翻译==== 翻譯 * 简体中文：国际货币基金组织 * 正體中文：國際貨幣基金組織	国际货币基金组织	https://zh.wiktionary.org/w/index.php?oldid=10500691	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:996615:1	d0672af8dd2fa06c69b45cad	zh	laryngopharynx ====翻译==== 翻譯 * 漢語：喉咽	喉咽	https://zh.wiktionary.org/w/index.php?oldid=10451231	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:996666:1	6f765e47a173447f6c1a9c54	zh	blood-thirsty ====翻译==== 翻譯 * 漢語：嗜血	嗜血的	https://zh.wiktionary.org/w/index.php?oldid=6669902	按对应修订版核查中文，清理混入释义的翻译模板。
+wze:996667:1	a6ab171f2000e085cfa86d14	zh	blood-sucking ====翻译==== 翻譯 * 漢語：嗜血	吸血的	https://zh.wiktionary.org/w/index.php?oldid=10451228	按对应修订版核查中文，清理混入释义的翻译模板。
 wze:99884:1	e1d4bc5a44c411542a99a3c8	zh	齿距	齿槽（相邻两齿之间的空隙）	https://en.wikipedia.org/w/index.php?oldid=1389132264 https://ja.wikipedia.org/w/index.php?oldid=110485322	按英文词头和专业术语或构词成分核对，修正原中文错漏。
+wzj:764567:1	8f1e2a8377c13bc1fc73d13f	zh	回転マトリックス【かいてん matrix】 转置矩阵，旋转矩阵。	旋转矩阵	https://en.wikipedia.org/w/index.php?oldid=1374772291 https://en.wikipedia.org/w/index.php?oldid=1386724116 https://zh.wiktionary.org/w/index.php?oldid=7663242	转置矩阵对应 transpose，和日文词头表示的旋转矩阵不同。
 wzz:770115:1	0f0c4d2c7fefb3514c9e74ff	pinyin	曹操用计 —— 又尖又滑	曹操用计 —— 又奸又滑	https://github.com/pwxcoo/chinese-xinhua/blob/fe6d6c2e8baa82187f4c96bbe042e43f96c05666/data/xiehouyu.json#L52311-L52312 https://zh.wiktionary.org/w/index.php?oldid=6860646	对照同一前句的歇后语异文，采用“又奸又滑”的引申义。
 wzz:772468:1	8e75fbc96aa22d2d75345f64	pinyin	灰堆烧山药 —— 混书蛋	灰堆烧山药 —— 都是些灰（混）蛋	https://github.com/gpsbird/maya/blob/495cdb582114534faf3416cdf58e4c0a6e890b65/data/manually/骂人歇后语.txt#L23 https://zh.wiktionary.org/w/index.php?oldid=6863043	据“灰堆里烧山药”异文采用灰、混双关的骂人义，保留原词头。不能据此推断原“书”字的读音或本字。
 wzz:773166:1	1b55a70f0f74098cb186151f	pinyin	老海瑞上金殿 —— 为民猜命	老海瑞上金殿 —— 为民请命	https://github.com/pwxcoo/chinese-xinhua/blob/fe6d6c2e8baa82187f4c96bbe042e43f96c05666/data/xiehouyu.json#L32479-L32480 https://zh.wiktionary.org/w/index.php?oldid=6863751	对照同一前句的歇后语异文，采用“为民请命”的引申义。

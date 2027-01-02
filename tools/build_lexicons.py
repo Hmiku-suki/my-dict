@@ -164,7 +164,7 @@ P3 义项核对 · https://github.com/Hmiku-suki/my-dict/blob/main/docs/p3.md
 日本法務省「法令用語日英標準対訳辞書」第19版を参照し、本プロジェクトで編集。法令の翻訳は参考資料です。
 https://www.japaneselawtranslation.go.jp/en/dicts/download
 https://www.japaneselawtranslation.go.jp/en/index/terms
-MDN Web Docs contributors、NIST、维基百科贡献者、Wikidata 贡献者、NCBI Taxonomy、NLM RxNorm。版本和链接见项目核对记录。
+日本天文学会、CIAAW、KEGG、MDN Web Docs contributors、NIST、维基百科贡献者、Wikidata 贡献者、NCBI Taxonomy、NLM RxNorm。版本和链接见项目核对记录。
 This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
 
 原有词条的鸟类名称 · IOC World Bird List v15.2 · Gill F, D Donsker & P Rasmussen (Eds)

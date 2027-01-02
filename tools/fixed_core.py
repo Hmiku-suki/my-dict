@@ -10,6 +10,7 @@ import re
 import sqlite3
 
 from bridge import Simplify
+from import_lexicons import english_keys
 from build_dictionary import normalize
 from search_links import DATA, records
 from supplement import fingerprint
@@ -28,8 +29,9 @@ CONFLICTS = DATA / "evidence/core-conflicts.tsv"
 CORRECTIONS = DATA / "evidence/core-corrections.tsv"
 CORRECTION_HEADER = "id fingerprint field before after references reason"
 # Only glosses. Never edit headwords, readings, lookup keys, IDs or ordinals.
-GLOSSES = {"wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
-           "wze": ("zh", 1, 0), "wje": ("ja", 5, 2)}
+GLOSSES = {"cc": ("en", 3, 1),
+           "wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
+           "wze": ("zh", 1, 0), "wje": ("ja", 5, 2), "wzj": ("zh", 1, 0)}
 SOURCE_GLOSS = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1,
                 "wze": 1, "wn": 4, "cow": 2, "wnja": 6}
 METHODS = {"expression", "idiom", "parallel", "cross", "tail", "ioc"}
@@ -194,6 +196,9 @@ def check_correction(row, old, note):
     field, index, script = GLOSSES.get(wid.partition(":")[0], ("", 0, 0))
     value = note["after"]
     refs = note["references"].split()
+    if field == "en" and (list(english_keys(old[index].split(" / "))) !=
+                          list(english_keys(value.split(" / ")))):
+        raise ValueError("Gloss correction would change lookup keys for " + wid)
     if (not field or note["field"] != field or row["method"] != "expression"
             or note["id"] != wid or note["fingerprint"] != row["fingerprint"]
             or note["before"] != old[index] or not old[index] or value == old[index]
@@ -237,7 +242,7 @@ def fill(db, changes, evidence, simplify, corrections=()):
     db.executemany("""UPDATE senses SET zh=?,en=?,ja=?,label=label || ' · 参考补译'
                       WHERE id=?""", updates.values())
     # Field names are constants. All rows were checked against the unmodified snapshot.
-    for field, _, _ in GLOSSES.values():
+    for field in sorted({name for name, _, _ in GLOSSES.values()}):
         db.executemany(f"UPDATE senses SET {field}=? WHERE id=?",
                        ((v["after"], k) for k, v in notes.items() if v["field"] == field))
     return dict(added=len(updates), corrected=len(notes), fields=dict(fields), methods=dict(methods))
