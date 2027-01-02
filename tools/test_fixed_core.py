@@ -187,3 +187,32 @@ class FixedCoreTest(unittest.TestCase):
                 fixed=fixed, whole=dict(whole, names=dict(added=core.EXISTING_NAMES + 1))))
         with self.assertRaises(ValueError):
             core.validate_totals(total, complete, dict(fixed=dict(fixed, complete=total), whole=whole))
+
+    def test_corrections_only_change_source_gloss_after_full_validation(self):
+        note = dict(id="wjj:1", fingerprint=self.row["fingerprint"], field="kana",
+                    before=self.original[-1], after="人より劣ること。",
+                    references="https://ja.wiktionary.org/w/index.php?oldid=123", reason="核对原释")
+        for values in (dict(field="ja"), dict(field="id"), dict(before="stale"), dict(after=""),
+                       dict(id="wjj:2"), dict(references=""), dict(reason=""), dict(fingerprint="bad")):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                core.fill(self.db, [self.row], self.proof, str, [dict(note, **values)])
+        with self.assertRaises(ValueError):
+            core.fill(self.db, [self.row], self.proof, str, [note, note])
+        self.assertEqual(self.db.execute("SELECT zh,kana FROM senses").fetchone(), ("", self.original[-1]))
+        with self.assertRaisesRegex(ValueError, "references"):
+            core.fill(self.db, [self.row], self.proof, str, [note])
+        self.proof[self.row["id"]]["references"] = [note["references"]]
+        stats = core.fill(self.db, [self.row], self.proof, str, [note])
+        self.assertEqual((stats["added"], stats["corrected"]), (1, 1))
+        self.assertEqual(self.db.execute("SELECT ja,kana FROM senses").fetchone(), ("引けを取る", note["after"]))
+        self.assertEqual(self.db.execute("SELECT * FROM lookup").fetchall(), [("引けを取る", 1)])
+
+    def test_reviewed_reversals_are_fixed_once(self):
+        changes = {row["id"]: row for row in core.completions()}
+        notes = {row["id"]: row for row in core.records(core.CORRECTIONS, core.CORRECTION_HEADER)}
+        for wid, corrected, target, text in [
+                ("wze:2157925:1", "依靠", "ja", "頼る"), ("wze:2156945:2", "顺风", "ja", "追い風"),
+                ("wje:675140:3", "開く", "zh", "开大"), ("wjj:642848:1", "身を引く", "zh", "退隐")]:
+            self.assertIn(corrected, notes[wid]["after"])
+            self.assertIn(text, changes[wid][target])
+            self.assertEqual(changes[wid]["fingerprint"], notes[wid]["fingerprint"])

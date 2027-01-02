@@ -156,6 +156,10 @@ https://huggingface.co/datasets/permutans/wikidata-labels · 20260928
 义项与维基修订号见 https://github.com/Hmiku-suki/my-dict/blob/main/docs/fixed-core.md
 参考补译经机器辅助匹配，仍可能有误。
 
+原义校订及术语核对 · https://github.com/Hmiku-suki/my-dict/blob/main/docs/terms.md
+部分计量单位参考 Unicode CLDR 47（Unicode-3.0，许可全文附后）。
+核对资料包括 Human Phenotype Ontology（https://hpo.jax.org/）、JOGMEC 石油・天然ガス用語辞典，以及各语种维基百科与维基词典。项目独立编写释义，未打包术语库或翻译模型。
+
 原有词条的鸟类名称 · IOC World Bird List v15.2 · Gill F, D Donsker & P Rasmussen (Eds)
 https://www.worldbirdnames.org/new/ioc-lists/master-list-2/ · Multilingual list
 https://creativecommons.org/licenses/by/3.0/ · 按学名和常用名匹配，节选日文名，原名录另列各语言贡献者。
@@ -210,7 +214,9 @@ https://bond-lab.github.io/wnja/
 优选卡是从同一概念中选取的三语词头，经过机器交叉检查，尚未经过双人审校。选取词头、部分读法、英语不规则词形和释义，按概念编号与词性核对，编制索引、压缩。本包保留三份原许可和免责声明。各来源均未为本应用背书。
 
 CC-CEDICT 原始文件头
-{''.join(header(folder))}""", encoding="utf-8")
+{''.join(header(folder))}
+
+{(ROOT / "data/evidence/Unicode-3.0.txt").read_text(encoding="utf-8")}""", encoding="utf-8")
 
 
 def build(folder, sources):

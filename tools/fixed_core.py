@@ -25,6 +25,11 @@ HEADER = "id fingerprint zh en ja method"
 LINKS = DATA / "core-completions.tsv.gz"
 SOURCES = DATA / "evidence/core-sources.tsv.gz"
 CONFLICTS = DATA / "evidence/core-conflicts.tsv"
+CORRECTIONS = DATA / "evidence/core-corrections.tsv"
+CORRECTION_HEADER = "id fingerprint field before after references reason"
+# Only glosses. Never edit headwords, readings, lookup keys, IDs or ordinals.
+GLOSSES = {"wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
+           "wze": ("zh", 1, 0), "wje": ("ja", 5, 2)}
 METHODS = {"expression", "idiom", "parallel", "cross", "tail", "ioc"}
 
 
@@ -145,10 +150,32 @@ def check_source(db, simplify, row, old, proof):
                 raise ValueError("Evidence does not match " + wid)
 
 
-def fill(db, changes, evidence, simplify):
+def check_correction(row, old, note):
+    wid = row["id"]
+    field, index, script = GLOSSES.get(wid.partition(":")[0], ("", 0, 0))
+    value = note["after"]
+    refs = note["references"].split()
+    if (not field or note["field"] != field or row["method"] != "expression"
+            or note["id"] != wid or note["fingerprint"] != row["fingerprint"]
+            or note["before"] != old[index] or not old[index] or value == old[index]
+            or not SCRIPT[script].search(value) or value != value.strip() or len(value) > 128
+            or re.search(r"[\x00-\x1f�]|待核|待译|存疑", value)
+            or not note["reason"].strip() or not refs
+            or any(not re.fullmatch(r"https://[a-zA-Z0-9.-]+/\S+", ref) for ref in refs)
+            or (field == "pinyin" and not value.startswith(old[1] + " —— "))):
+        raise ValueError("Invalid gloss correction " + wid)
+    return field, value
+
+
+def fill(db, changes, evidence, simplify, corrections=()):
     methods, fields = Counter(), Counter()
     # Validate against the unchanged input, so that two new rows cannot support each other.
     updates = {}
+    notes = {}
+    for note in corrections:
+        if note["id"] in notes:
+            raise ValueError("Duplicate gloss correction")
+        notes[note["id"]] = note
     for row in changes:
         wid = row["id"]
         old = db.execute("""SELECT label,zh,pinyin,en,ipa,ja,kana FROM senses
@@ -157,14 +184,24 @@ def fill(db, changes, evidence, simplify):
             raise ValueError("Unknown, duplicate or unsupported sense " + wid)
         values = check_values(row, old)
         check_source(db, simplify, row, old, evidence[wid])
+        if wid in notes:
+            check_correction(row, old, notes[wid])
+            if notes[wid]["references"].split() != evidence[wid].get("references"):
+                raise ValueError("Mismatched correction references " + wid)
         methods[row["method"]] += 1
         fields.update(field for field, val in zip(FIELDS, values) if val)
         updates[wid] = tuple(prev or val for prev, val in zip(old[1::2], values)) + (wid,)
     if updates.keys() != evidence.keys():
         raise ValueError("Orphan evidence")
+    if not notes.keys() <= updates.keys():
+        raise ValueError("Correction without a matching completion")
     db.executemany("""UPDATE senses SET zh=?,en=?,ja=?,label=label || ' · 参考补译'
                       WHERE id=?""", updates.values())
-    return dict(added=len(updates), fields=dict(fields), methods=dict(methods))
+    # Field names are constants. All rows were checked against the unmodified snapshot.
+    for field, _, _ in GLOSSES.values():
+        db.executemany(f"UPDATE senses SET {field}=? WHERE id=?",
+                       ((v["after"], k) for k, v in notes.items() if v["field"] == field))
+    return dict(added=len(updates), corrected=len(notes), fields=dict(fields), methods=dict(methods))
 
 
 def verify_conflicts(db, conflicts, incoming=()):
@@ -191,7 +228,7 @@ def apply(db):
             raise ValueError("Duplicate evidence")
         evidence[row["id"]] = json.loads(row["evidence"])
     verify_conflicts(db, records(CONFLICTS, "id fingerprint revisions reason"), evidence)
-    changes = fill(db, completions(), evidence, Simplify(db))
+    changes = fill(db, completions(), evidence, Simplify(db), records(CORRECTIONS, CORRECTION_HEADER))
     after = inventory(db)
     if after["complete"] != before["complete"] + changes["added"]:
         raise ValueError("Unexpected number of completed senses")

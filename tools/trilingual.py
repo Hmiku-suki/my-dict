@@ -17,7 +17,8 @@ def local_hashes():
              "sense-fixes-v1.tsv", "expressions-v1.tsv", "links-v1.tsv.gz", "errata-v1.tsv",
              "search-links.tsv.gz", "search-entries.tsv", "evidence/search-sources.tsv.gz",
              "whole-links.tsv.gz", "entity-labels.tsv.gz", "evidence/whole-sources.tsv.gz", "word-before-name.tsv",
-             "core-completions.tsv.gz", "evidence/core-sources.tsv.gz", "evidence/core-conflicts.tsv")
+             "core-completions.tsv.gz", "evidence/core-sources.tsv.gz", "evidence/core-conflicts.tsv",
+             "evidence/core-corrections.tsv", "evidence/Unicode-3.0.txt")
     return {name: digest(ROOT / "data" / name) for name in names}
 
 
