@@ -542,6 +542,27 @@ class DictionaryTest {
         assertEquals(2, listOf(diet, other).groupMeanings().size)
     }
 
+    @Test fun completedIdiomsKeepTheirDefinitionAndShowBothTranslations() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val a = controller.get()
+            val label = "维基词典 · 熟语 · 参考补译"
+            val cn = Sense("wzz:1:1", label, "进退两难", "前进和后退都有困难",
+                "caught in a dilemma", "", "進退窮まる", "")
+            val jp = Sense("wjj:1:1", label, "逊色于", "", "to be inferior to", "",
+                "引けを取る", "相手に劣る。")
+            for ((key, sense) in listOf(cn.zh to cn, jp.ja to jp)) {
+                a.showResults(Results(true, listOf(sense), matchedForm = key))
+                val lines = texts(a.findViewById(R.id.content)).map { it.text.toString() }
+                for (text in listOf(sense.en, sense.zh, sense.ja, sense.kana, sense.pinyin)) {
+                    if (text.isNotEmpty() && text != key) assertEquals(text, 1, lines.count { text in it })
+                }
+            }
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test fun longPhraseReadingStartsOnItsOwnLine() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {

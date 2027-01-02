@@ -389,16 +389,16 @@ class MainActivity : Activity() {
             return
         }
         // Same-language Wiktionary entries store a definition in the secondary field.
-        if (sense.id.startsWith("wjj:") && normalize(sense.ja) == key) {
-            shortDefinition("日语释义", sense.kana, Language.JA)
-            return
+        val native = when {
+            sense.id.startsWith("wjj:") && normalize(sense.ja) == key -> Language.JA
+            sense.id.startsWith("wzz:") && normalize(sense.zh) == key -> Language.ZH
+            else -> null
         }
-        if (sense.id.startsWith("wzz:") && normalize(sense.zh) == key) {
-            shortDefinition("中文释义", sense.pinyin, Language.ZH)
-            return
+        if (native != null && native != repeated) {
+            shortDefinition(native.title + "释义", sense.reading(native), native)
         }
         val network = sense.label.startsWith("WordNet")
-        val languages = Language.entries.filter { it != repeated && sense.word(it).isNotEmpty() }
+        val languages = Language.entries.filter { it != repeated && it != native && sense.word(it).isNotEmpty() }
         if (sense.label.startsWith("整词反查候选") || network && sense.id.startsWith("wn:")) {
             addView(label(sense.caption, 13, muted, true).apply { setPadding(0, 9.dp, 0, 0) })
         }
