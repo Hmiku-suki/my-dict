@@ -55,6 +55,17 @@ class FixedCoreTest(unittest.TestCase):
             self.assertEqual(core.query_targets(self.db),
                              {("zh", "今年"): {"cow:8-n"}, ("ja", "ことし"): {"wnja:8-n"}})
 
+    def test_taxonomy_distinguishes_species_and_genus(self):
+        row = {"id": "wn:01-n"}
+        proof = dict(taxonomy=["Panthera", "genus", "Mammalia", 9681],
+                     references=["https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9681"])
+        core.check_taxonomy(row, "Panthera, genus Panthera", proof)
+        for words in ("Panthera leo", "Panthera, family Panthera", "genus Pantherax"):
+            with self.assertRaises(ValueError):
+                core.check_taxonomy(row, words, proof)
+        with self.assertRaises(ValueError):
+            core.check_taxonomy(row, "genus Panthera", dict(proof, references=[]))
+
     def test_bad_updates_rejected_before_writing(self):
         for changes in [dict(en=""), dict(ja="別の言葉"), dict(zh="待译"), dict(zh="English"),
                         dict(fingerprint="stale"), dict(id="wd:Q1"), dict(method="guess")]:

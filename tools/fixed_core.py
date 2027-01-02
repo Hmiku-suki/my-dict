@@ -91,6 +91,24 @@ def check_bird(row, words, evidence):
         raise ValueError("IOC species mismatch for " + row["id"])
 
 
+def check_taxonomy(row, english, proof):
+    """Require an exact scientific name, its rank and the cited NCBI identifier."""
+    taxon = proof.get("taxonomy")
+    if not isinstance(taxon, list) or len(taxon) != 4:
+        raise ValueError("Missing taxon for " + row["id"])
+    name, rank, group, taxid = taxon
+    ranks = {"class", "subclass", "phylum", "order", "suborder",
+             "family", "subfamily", "genus", "subgenus", "species"}
+    marker = name if rank == "species" else f"{rank} {name}"
+    if (not row["id"].startswith("wn:") or rank not in ranks
+            or not re.fullmatch("[A-Z][a-z]+ [a-z]+" if rank == "species" else "[A-Z][a-z]+", name)
+            or marker not in english.split(", ") or not group
+            or not isinstance(taxid, int) or taxid <= 0
+            or f"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={taxid}"
+            not in proof.get("references", [])):
+        raise ValueError("Inconsistent taxon for " + row["id"])
+
+
 def check_source(db, simplify, row, old, proof):
     """Check the saved excerpts against the actual fields, without trusting a match score."""
     wid, method = row["id"], row["method"]
@@ -137,6 +155,14 @@ def check_source(db, simplify, row, old, proof):
                            for ref, head, lang, digest, gloss in proof.get("wiki", []))):
             raise ValueError("Incomplete riddle ending for " + wid)
     column = SOURCE_GLOSS.get(source_type)
+    if "subject" in proof:
+        if (method != "expression" or priority(wid, old[0], words[1]) != 3
+                or not proof["subject"] or any(
+                    not re.fullmatch(r"https://[a-zA-Z0-9.-]+/\S+", ref)
+                    for ref in proof.get("references", []))):
+            raise ValueError("Invalid P3 evidence for " + wid)
+        if proof["subject"] == "taxa":
+            check_taxonomy(row, words[1], proof)
     if "peer" in proof:
         # Local synset IDs can collide outside PWN. A peer is only a citation of a
         # selected original lemma, never a licence to join the two synsets.
