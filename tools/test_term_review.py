@@ -10,11 +10,11 @@ import term_review as terms
 
 
 class TermReviewTest(unittest.TestCase):
-    def test_p3_crosscheck_compares_only_specialist_batches_in_all_directions(self):
+    def test_p3_crosscheck_compares_specialists_and_loanwords_in_all_directions(self):
         import sqlite3
         with tempfile.TemporaryDirectory() as directory:
             rows = [dict(id=f"wn:{n}", evidence=json.dumps(dict(subject=subject)))
-                    for n, subject in enumerate(["med", "law", "sci", "local"])]
+                    for n, subject in enumerate(["med", "law", "sci", "loan", "local", "bio"])]
             path = Path(directory) / "report.tsv"
             db = sqlite3.connect(":memory:")
             self.addCleanup(db.close)
@@ -22,11 +22,11 @@ class TermReviewTest(unittest.TestCase):
             db.executemany("INSERT INTO senses VALUES(?,1,'心脏','heart','心臓')", [(r["id"],) for r in rows])
             with patch.object(terms, "records", return_value=rows), patch.object(terms, "translate") as translate:
                 translate.side_effect = lambda _, pair, texts: {t: "heart" for t in texts}
-                self.assertEqual(terms.review(db, None, None, path, p3=True), {2: 3})
+                self.assertEqual(terms.review(db, None, None, path, p3=True), {2: 4})
                 self.assertEqual(translate.call_count, 4)
             with path.open(encoding="utf-8") as source:
                 data = list(csv.DictReader(source, delimiter="\t"))
-            self.assertEqual([r["subject"] for r in data], ["med", "law", "sci"])
+            self.assertEqual([r["subject"] for r in data], ["med", "law", "sci", "loan"])
             self.assertTrue(all(r["exact_directions"] == "zh_en ja_en" for r in data))
 
     def test_legal_terms_pin_version_and_preserve_scope_and_alternatives(self):

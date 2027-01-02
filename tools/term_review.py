@@ -155,7 +155,7 @@ def review(db, folder, models, output, *, p3=False):
         proof = json.loads(row["evidence"])
         if p3:
             key = proof.get("subject")
-            if key not in ("med", "law", "sci"):
+            if key not in ("med", "law", "sci", "loan"):
                 continue
         else:
             key = proof.get("term")
@@ -193,7 +193,7 @@ if __name__ == "__main__":
     parser.add_argument("--db", type=Path, default=Path("build/lexicon/trilingual.db"))
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--catalogue", type=Path)
-    source.add_argument("--p3", action="store_true", help="check the accepted medicine, law/finance and science batches")
+    source.add_argument("--p3", action="store_true", help="check the accepted medicine, law/finance, science and loanword batches")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--queue", type=Path, help="find candidate IDs only, without translating")
     mode.add_argument("--models", type=Path, help="check the reviewed specialist entries in the database")

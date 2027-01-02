@@ -55,6 +55,21 @@ class FixedCoreTest(unittest.TestCase):
             self.assertEqual(core.query_targets(self.db),
                              {("zh", "今年"): {"cow:8-n"}, ("ja", "ことし"): {"wnja:8-n"}})
 
+    def test_indexed_wiktionary_gloss_is_protected(self):
+        old = ("名词", "财会", "", "", "", "財務会計", "")
+        self.db.execute("INSERT INTO senses VALUES(2,'wjz:2',?,?,?,?,?,?,?)", old)
+        self.db.execute("INSERT INTO lookup VALUES('財務会計',2)")
+        wid = "wjz:2"
+        ref = "https://ja.wiktionary.org/wiki/財務"
+        row = dict(id=wid, fingerprint=fingerprint(*old), zh="", en="finance and accounting", ja="",
+                   method="expression")
+        evidence = {wid: dict(gloss=old[5], references=[ref])}
+        note = dict(id=wid, fingerprint=row["fingerprint"], field="ja", before=old[5], after="財務と会計",
+                    references=ref, reason="区分财会和财务会计")
+        with self.assertRaisesRegex(ValueError, "reverse lookup"):
+            core.fill(self.db, [row], evidence, str, [note])
+        self.assertEqual(self.db.execute("SELECT en,ja FROM senses WHERE ordinal=2").fetchone(), ("", old[5]))
+
     def test_taxonomy_distinguishes_species_and_genus(self):
         row = {"id": "wn:01-n"}
         proof = dict(taxonomy=["Panthera", "genus", "Mammalia", 9681],

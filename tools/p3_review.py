@@ -4,6 +4,7 @@ from collections import Counter
 from contextlib import closing
 import json
 from pathlib import Path
+import re
 import sqlite3
 
 import fixed_core as core
@@ -14,6 +15,7 @@ SEED = "sanyu-p3-01"
 SUBJECTS = {
     "med": "医学", "law": "法律与金融", "sci": "计算机及基础学科",
     "general": "其他领域", "taxa": "生物分类", "geo": "地理", "local": "中日独立词网",
+    "loan": "日语外来词", "bio": "原有历史人物",
 }
 
 
@@ -39,6 +41,18 @@ def exclusions(paths):
                 raise ValueError(f"Invalid or repeated audit ID {wid} in {path}")
             seen.add(wid)
     return seen
+
+
+def script_warnings(changes):
+    """Queue likely wrong-language values. JIS coverage alone cannot establish language."""
+    for wid, row in changes.items():
+        text = row["ja"]
+        if not text or re.search(r"[ぁ-ヺ]", text):
+            continue
+        jis = text.encode("iso2022_jp", errors="ignore").decode("iso2022_jp")
+        uncommon = sorted(set(re.findall(r"[一-鿿]", text)) - set(jis))
+        if len(uncommon) >= 2:
+            yield wid, "".join(uncommon), text
 
 
 def draw(db, sources, changes, limit=PER_GROUP, corrections=(), *, exclude=frozenset()):
@@ -98,9 +112,16 @@ def main():
     parser.add_argument("--limit", type=int, default=PER_GROUP)
     parser.add_argument("--exclude", type=Path, action="append", default=[],
                         help="Prior P3 audit TSV to exclude from the sampling frame. Repeatable.")
-    parser.add_argument("--score", nargs=2, type=Path, metavar=("A", "B"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--score", nargs=2, type=Path, metavar=("A", "B"))
+    mode.add_argument("--check-scripts", action="store_true",
+                      help="List Japanese fields without kana containing multiple non-JIS kanji")
     args = parser.parse_args()
     changes = {row["id"]: row for row in core.completions()}
+    if args.check_scripts:
+        for warning in script_warnings(changes):
+            print(*warning, sep="\t")
+        return
     with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         core.inventory(db)
         corrections = core.records(core.CORRECTIONS, core.CORRECTION_HEADER)

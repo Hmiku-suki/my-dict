@@ -29,7 +29,7 @@ CONFLICTS = DATA / "evidence/core-conflicts.tsv"
 CORRECTIONS = DATA / "evidence/core-corrections.tsv"
 CORRECTION_HEADER = "id fingerprint field before after references reason"
 # Only glosses. Never edit headwords, readings, lookup keys, IDs or ordinals.
-GLOSSES = {"cc": ("en", 3, 1),
+GLOSSES = {"cc": ("en", 3, 1), "wn": ("kana", 6, 2), "wjz": ("ja", 5, 2),
            "wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
            "wze": ("zh", 1, 0), "wje": ("ja", 5, 2), "wzj": ("zh", 1, 0)}
 SOURCE_GLOSS = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1,
@@ -230,6 +230,14 @@ def fill(db, changes, evidence, simplify, corrections=()):
         check_source(db, simplify, row, old, evidence[wid])
         if wid in notes:
             check_correction(row, old, notes[wid])
+            if wid.startswith(("wzj:", "wjz:")):
+                # wiki_lexicon.reverse_key may also index an entire verified gloss.
+                before, after = (normalize(notes[wid][k].removesuffix("。").removesuffix("."))
+                                 for k in ("before", "after"))
+                if before != after and db.execute(
+                        "SELECT 1 FROM lookup WHERE term=? AND sense=(SELECT ordinal FROM senses WHERE id=?)",
+                        (before, wid)).fetchone():
+                    raise ValueError("Gloss correction would orphan a reverse lookup for " + wid)
             if notes[wid]["references"].split() != evidence[wid].get("references"):
                 raise ValueError("Mismatched correction references " + wid)
         methods[row["method"]] += 1

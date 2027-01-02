@@ -76,3 +76,9 @@ class P3ReviewTest(unittest.TestCase):
                 p3.draw(self.db, self.sources, self.changes, exclude=seen)
             with self.assertRaisesRegex(ValueError, "repeated audit"):
                 p3.exclusions([path, path])
+
+    def test_suspect_language_is_a_review_hint(self):
+        changes = {"a": {"ja": "人口の少ない地域の雑貨店"}, "b": {"ja": "農林水産省"},
+                   "c": {"ja": "人烟稀少地区的乡村杂货店"}, "d": {"ja": "深圳証券取引所"}}
+        warnings = list(p3.script_warnings(changes))
+        self.assertEqual(warnings, [("c", "乡杂货", changes["c"]["ja"])])
