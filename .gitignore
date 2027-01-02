@@ -6,6 +6,8 @@ local.properties
 build/
 __pycache__/
 *.apk
+*.aab
 *.jks
 *.keystore
+keystore.properties
 /offline-inputs/

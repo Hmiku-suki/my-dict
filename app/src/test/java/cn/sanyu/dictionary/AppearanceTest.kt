@@ -70,4 +70,43 @@ class AppearanceTest {
             next.pause().stop().destroy()
         }
     }
+
+    @Test fun edgeToEdgeInsetsPadRootLayout() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            val root = activity.findViewById<View>(R.id.root)
+            val insets = android.view.WindowInsets.Builder()
+                .setInsets(android.view.WindowInsets.Type.statusBars(), android.graphics.Insets.of(0, 48, 0, 0))
+                .setInsets(android.view.WindowInsets.Type.navigationBars(), android.graphics.Insets.of(0, 0, 0, 64))
+                .build()
+            root.dispatchApplyWindowInsets(insets)
+            assertEquals(48, root.paddingTop)
+            assertEquals(64, root.paddingBottom)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun privacyNoticeIsAvailableOfflineInAboutDialog() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            activity.findViewById<View>(R.id.sources).performClick()
+            val dialog = ShadowAlertDialog.getLatestAlertDialog()
+            if (BuildConfig.FULL_LEXICON) {
+                val count = dialog.listView.adapter.count
+                shadowOf(dialog).clickOnItem(count - 1)
+                val page = ShadowAlertDialog.getLatestAlertDialog()
+                val text = page.findViewById<android.widget.TextView>(android.R.id.message).text.toString()
+                assertTrue(text.contains("不申请网络权限"))
+                assertTrue(text.contains("privacy-policy.md"))
+            } else {
+                val text = dialog.findViewById<android.widget.TextView>(android.R.id.message).text.toString()
+                assertTrue(text.contains("不申请网络权限"))
+            }
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
 }

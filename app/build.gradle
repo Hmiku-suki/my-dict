@@ -9,13 +9,24 @@ def full = providers.gradleProperty('fullLexicon').map {
     it.toBoolean()
 }.getOrElse(lexiconDir.exists())
 
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def releaseStoreFile = keystoreProps.getProperty('storeFile') ?: System.getenv('SANYU_KEYSTORE_FILE')
+def releaseStorePassword = keystoreProps.getProperty('storePassword') ?: System.getenv('SANYU_KEYSTORE_PASSWORD')
+def releaseKeyAlias = keystoreProps.getProperty('keyAlias') ?: System.getenv('SANYU_KEY_ALIAS')
+def releaseKeyPassword = keystoreProps.getProperty('keyPassword') ?: System.getenv('SANYU_KEY_PASSWORD')
+def hasReleaseSigning = releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
 android {
     namespace 'cn.sanyu.dictionary'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'cn.sanyu.dictionary'
         minSdk 26
-        targetSdk 35
+        targetSdk 36
         versionCode 13
         versionName '1.2.0'
         testInstrumentationRunner 'cn.sanyu.dictionary.OfflineProbe'
@@ -27,11 +38,28 @@ android {
     }
     // The pack is internally compressed. openFd requires a stored ZIP entry.
     androidResources { noCompress += 'syd' }
+    // Keep all localized UI strings in the base AAB so offline trilingual labels are never stripped.
+    bundle {
+        language { enableSplit = false }
+    }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile rootProject.file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     // The app has no kotlin-reflect or runtime metadata reader.

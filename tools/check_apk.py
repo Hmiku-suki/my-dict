@@ -11,14 +11,18 @@ from fixed_core import validate_totals
 
 
 def check(path, full=False):
+    bundle = path.suffix == ".aab"
+    asset_prefix = "base/assets/" if bundle else "assets/"
+    dex_prefix = "base/dex/" if bundle else ""
+    kind = "AAB" if bundle else "APK"
     with ZipFile(path) as apk:
         bad = apk.testzip()
         if bad:
-            raise ValueError(f"Corrupt APK member: {bad}")
+            raise ValueError(f"Corrupt {kind} member: {bad}")
         size = 0
-        assets = [i[7:] for i in apk.namelist() if i.startswith("assets/")]
+        assets = [i[len(asset_prefix):] for i in apk.namelist() if i.startswith(asset_prefix)]
         if full or "manifest.json" in assets:
-            manifest = json.loads(apk.read("assets/manifest.json"))
+            manifest = json.loads(apk.read(asset_prefix + "manifest.json"))
             if not manifest["stats"]["wiktionary"].get("reverse_postings"):
                 raise ValueError("Missing bilingual reverse index")
             locked = json.loads((ROOT / "data/sources.lock.json").read_text(encoding="utf-8"))
@@ -35,11 +39,11 @@ def check(path, full=False):
             if sorted(assets) != sorted([*names, "manifest.json"]) or names != set(manifest["sha256"]):
                 raise ValueError("Missing pack or license")
             for name in sorted(names):
-                item = apk.getinfo("assets/" + name)
+                item = apk.getinfo(asset_prefix + name)
                 if name.endswith(".syd"):
-                    if item.compress_type != ZIP_STORED:
+                    if not bundle and item.compress_type != ZIP_STORED:
                         raise ValueError(f"{name} not directly accessible")
-                    size += item.compress_size
+                    size += item.file_size if bundle else item.compress_size
                 with apk.open(item) as file:
                     checksum = hashlib.sha256()
                     for block in iter(lambda: file.read(1024 * 1024), b""):
@@ -50,10 +54,10 @@ def check(path, full=False):
         else:
             if sorted(assets) != ["dictionary.syd", "phrases.syd"]:
                 raise ValueError("Unexpected sample assets")
-            data = apk.getinfo("assets/dictionary.syd")
-            if data.compress_type != ZIP_STORED:
+            data = apk.getinfo(asset_prefix + "dictionary.syd")
+            if not bundle and data.compress_type != ZIP_STORED:
                 raise ValueError("Dictionary needs ZIP_STORED for Android AssetManager.openFd")
-            if "assets/dictionary.db" in apk.namelist():
+            if asset_prefix + "dictionary.db" in apk.namelist():
                 raise ValueError("Duplicate unpacked dictionary")
             with apk.open(data) as packed, PACK.open("rb") as local:
                 while True:
@@ -62,17 +66,19 @@ def check(path, full=False):
                         raise ValueError("Packaged dictionary differs from the local build")
                     if not chunk:
                         break
-            phrases = apk.getinfo("assets/phrases.syd")
-            if phrases.compress_type != ZIP_STORED or apk.read(phrases) != (ASSETS / "phrases.syd").read_bytes():
+            phrases = apk.getinfo(asset_prefix + "phrases.syd")
+            if (not bundle and phrases.compress_type != ZIP_STORED) or apk.read(phrases) != (ASSETS / "phrases.syd").read_bytes():
                 raise ValueError("Phrase pack mismatch")
-            size = data.compress_size + phrases.compress_size
+            size = (data.file_size + phrases.file_size) if bundle else (data.compress_size + phrases.compress_size)
         if any(name.endswith(".kotlin_builtins") for name in apk.namelist()):
             raise ValueError("Unexpected Kotlin reflection metadata")
-        dex = sum(i.compress_size for i in apk.infolist() if i.filename.endswith(".dex"))
+        dex = sum(i.compress_size for i in apk.infolist()
+                  if i.filename.endswith(".dex") and i.filename.startswith(dex_prefix))
         if dex == 0:
-            raise ValueError("APK has no executable code")
-        print(f"APK {path.stat().st_size:,} B | compressed DEX {dex:,} B | "
-              f"dictionary {size:,} B (direct APK access)")
+            raise ValueError(f"{kind} has no executable code")
+        mode = "Play App Bundle" if bundle else "direct APK access"
+        print(f"{kind} {path.stat().st_size:,} B | compressed DEX {dex:,} B | "
+              f"dictionary {size:,} B ({mode})")
 
 
 if __name__ == "__main__":
