@@ -47,16 +47,16 @@ def stratum(wid, method, multiple):
     return "原库多义" if multiple else "原库其他"
 
 
-def choose(records, limit=PER_GROUP):
+def choose(records, limit=PER_GROUP, *, seed=SEED):
     """Priorities depend on stable IDs only. Retain the lowest hashes in each group."""
     population, chosen = Counter(), defaultdict(list)
     for group, wid in records:
         population[group] += 1
         bucket = chosen[group]
-        heapq.heappush(bucket, (-int(key(wid), 16), wid))
+        heapq.heappush(bucket, (-int(key(wid, seed), 16), wid))
         if len(bucket) > limit:
             heapq.heappop(bucket)
-    return population, {key(wid): (g, wid) for g, rows in chosen.items() for _, wid in rows}
+    return population, {key(wid, seed): (g, wid) for g, rows in chosen.items() for _, wid in rows}
 
 
 def draw(db):
@@ -98,7 +98,7 @@ def draw(db):
     return population, selected, cards
 
 
-def export(folder, population, selected, cards):
+def export(folder, population, selected, cards, *, seed=SEED):
     folder.mkdir(exist_ok=True, parents=True)
     for role in ("A", "B"):
         with (folder / f"{role}.tsv").open("w", newline="", encoding="utf-8-sig") as stream:
@@ -106,7 +106,7 @@ def export(folder, population, selected, cards):
             table.writerow(HEADER)
             for code in sorted(cards, key=lambda c: key(c, role)):
                 table.writerow([*cards[code], "", ""])
-    index = {"seed": SEED, "population": population, "selected": selected, "cards": cards,
+    index = {"seed": seed, "population": population, "selected": selected, "cards": cards,
              "counts": Counter(g for g, _ in selected.values())}
     (folder / "index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

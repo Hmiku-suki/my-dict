@@ -30,6 +30,8 @@ CORRECTION_HEADER = "id fingerprint field before after references reason"
 # Only glosses. Never edit headwords, readings, lookup keys, IDs or ordinals.
 GLOSSES = {"wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
            "wze": ("zh", 1, 0), "wje": ("ja", 5, 2)}
+SOURCE_GLOSS = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1,
+                "wze": 1, "wn": 4, "cow": 2, "wnja": 6}
 METHODS = {"expression", "idiom", "parallel", "cross", "tail", "ioc"}
 
 
@@ -96,7 +98,7 @@ def check_source(db, simplify, row, old, proof):
     fields = [n for n, field in enumerate(FIELDS) if row[field]]
     hits = set()
     source_type = wid.partition(":")[0]
-    headword = words[{"wzj": 2, "wjj": 2, "wje": 1, "wze": 1, "wn": 1}.get(source_type, 0)]
+    headword = words[{"wzj": 2, "wjj": 2, "wnja": 2, "wje": 1, "wze": 1, "wn": 1}.get(source_type, 0)]
     head = normalize(simplify(headword))
     for ref in proof.get("senses", []):
         source = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?", (ref, SIZE)).fetchone()
@@ -134,8 +136,19 @@ def check_source(db, simplify, row, old, proof):
                            and gloss.partition("——")[2].strip() == tail
                            for ref, head, lang, digest, gloss in proof.get("wiki", []))):
             raise ValueError("Incomplete riddle ending for " + wid)
-    original_gloss = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1, "wze": 1, "wn": 4}
-    column = original_gloss.get(wid.partition(":")[0])
+    column = SOURCE_GLOSS.get(source_type)
+    if "peer" in proof:
+        # Local synset IDs can collide outside PWN. A peer is only a citation of a
+        # selected original lemma, never a licence to join the two synsets.
+        other = {"cow": "wnja", "wnja": "cow"}.get(source_type)
+        peer = proof["peer"]
+        if not other or method != "expression" or peer != other + ":" + wid.partition(":")[2]:
+            raise ValueError("Invalid local WordNet peer for " + wid)
+        original = db.execute("SELECT zh,ja FROM senses WHERE id=? AND ordinal<=?",
+                              (peer, SIZE)).fetchone()
+        index = int(other == "wnja")
+        if not original or row[("zh", "ja")[index]] not in original[index].split("、"):
+            raise ValueError("Missing original WordNet lemma for " + wid)
     if method == "expression" and (not column or not old[column] or proof.get("gloss") != old[column]):
         raise ValueError("Missing original expression for " + wid)
     if method == "cross":
@@ -267,7 +280,11 @@ def query_targets(db, previous=None):
             continue
         zh, en, ja = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?",
                                 (wid, SIZE)).fetchone()
-        if wid.startswith(("wjj:", "wzj:")):
+        if wid.startswith("wnja:"):
+            key = ("ja", ja.partition("、")[0])
+        elif wid.startswith("cow:"):
+            key = ("zh", zh.partition("、")[0])
+        elif wid.startswith(("wjj:", "wzj:")):
             key = ("ja", ja)
         elif wid.startswith("wn:"):
             # WordNet displays multiple synonyms but indexes each lemma separately.

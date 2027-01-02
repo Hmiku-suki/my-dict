@@ -31,6 +31,30 @@ class FixedCoreTest(unittest.TestCase):
                          [(self.row["zh"], self.row["en"], *self.original[-2:])])
         self.assertEqual(self.db.execute("SELECT * FROM lookup").fetchall(), [("引けを取る", 1)])
 
+    def test_local_wordnet_citations_use_original_lemmas_and_index(self):
+        originals = {
+            "cow:8-n": ("名词", "今年、本年", "现在这一年", "", "", "", ""),
+            "wnja:8-n": ("名词", "", "", "", "", "ことし、今年", "今の年"),
+        }
+        changes = []
+        evidence = {}
+        for n, (wid, old) in enumerate(originals.items()):
+            self.db.execute("INSERT INTO senses VALUES(?,?,?,?,?,?,?,?,?)", (n + 2, wid, *old))
+            changes.append(dict(id=wid, fingerprint=fingerprint(*old), zh="今年" if n else "",
+                                en="this year", ja="" if n else "今年", method="expression"))
+            evidence[wid] = dict(gloss=old[6 if n else 2], peer=list(originals)[1 - n])
+        for bad in (dict(peer="wnja:1-n"), dict(peer="cow:8-n"), dict(gloss="明年")):
+            altered = dict(evidence)
+            altered["cow:8-n"] = dict(evidence["cow:8-n"], **bad)
+            with self.assertRaises(ValueError):
+                core.fill(self.db, changes, altered, str)
+        with self.assertRaisesRegex(ValueError, "lemma"):
+            core.fill(self.db, [dict(changes[0], ja="来年"), changes[1]], evidence, str)
+        core.fill(self.db, changes, evidence, str)
+        with patch.object(core, "completions", return_value=changes):
+            self.assertEqual(core.query_targets(self.db),
+                             {("zh", "今年"): {"cow:8-n"}, ("ja", "ことし"): {"wnja:8-n"}})
+
     def test_bad_updates_rejected_before_writing(self):
         for changes in [dict(en=""), dict(ja="別の言葉"), dict(zh="待译"), dict(zh="English"),
                         dict(fingerprint="stale"), dict(id="wd:Q1"), dict(method="guess")]:
