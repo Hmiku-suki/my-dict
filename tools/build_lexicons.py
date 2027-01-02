@@ -160,6 +160,13 @@ https://huggingface.co/datasets/permutans/wikidata-labels · 20260928
 部分计量单位参考 Unicode CLDR 47（Unicode-3.0，许可全文附后）。
 核对资料包括 Human Phenotype Ontology（https://hpo.jax.org/）、JOGMEC 石油・天然ガス用語辞典，以及各语种维基百科与维基词典。项目独立编写释义，未打包术语库或翻译模型。
 
+P3 义项核对 · https://github.com/Hmiku-suki/my-dict/blob/main/docs/p3.md
+日本法務省「法令用語日英標準対訳辞書」第19版を参照し、本プロジェクトで編集。法令の翻訳は参考資料です。
+https://www.japaneselawtranslation.go.jp/en/dicts/download
+https://www.japaneselawtranslation.go.jp/en/index/terms
+IMA–CNMNC（矿物名录 CC BY-SA 3.0）、日本天文学会、CIAAW、KEGG、MDN Web Docs contributors、NIST、维基百科贡献者、Wikidata 贡献者、NCBI Taxonomy、NLM RxNorm。版本和链接见项目核对记录。
+This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
+
 原有词条的鸟类名称 · IOC World Bird List v15.2 · Gill F, D Donsker & P Rasmussen (Eds)
 https://www.worldbirdnames.org/new/ioc-lists/master-list-2/ · Multilingual list
 https://creativecommons.org/licenses/by/3.0/ · 按学名和常用名匹配，节选日文名，原名录另列各语言贡献者。

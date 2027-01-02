@@ -10,6 +10,7 @@ import re
 import sqlite3
 
 from bridge import Simplify
+from import_lexicons import english_keys
 from build_dictionary import normalize
 from search_links import DATA, records
 from supplement import fingerprint
@@ -28,8 +29,11 @@ CONFLICTS = DATA / "evidence/core-conflicts.tsv"
 CORRECTIONS = DATA / "evidence/core-corrections.tsv"
 CORRECTION_HEADER = "id fingerprint field before after references reason"
 # Only glosses. Never edit headwords, readings, lookup keys, IDs or ordinals.
-GLOSSES = {"wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
-           "wze": ("zh", 1, 0), "wje": ("ja", 5, 2)}
+GLOSSES = {"cc": ("en", 3, 1), "wn": ("kana", 6, 2), "wjz": ("ja", 5, 2),
+           "wzz": ("pinyin", 2, 0), "wjj": ("kana", 6, 2),
+           "wze": ("zh", 1, 0), "wje": ("ja", 5, 2), "wzj": ("zh", 1, 0)}
+SOURCE_GLOSS = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1,
+                "wze": 1, "wn": 4, "cow": 2, "wnja": 6}
 METHODS = {"expression", "idiom", "parallel", "cross", "tail", "ioc"}
 
 
@@ -89,6 +93,24 @@ def check_bird(row, words, evidence):
         raise ValueError("IOC species mismatch for " + row["id"])
 
 
+def check_taxonomy(row, english, proof):
+    """Require an exact scientific name, its rank and the cited NCBI identifier."""
+    taxon = proof.get("taxonomy")
+    if not isinstance(taxon, list) or len(taxon) != 4:
+        raise ValueError("Missing taxon for " + row["id"])
+    name, rank, group, taxid = taxon
+    ranks = {"class", "subclass", "phylum", "order", "suborder",
+             "family", "subfamily", "genus", "subgenus", "species"}
+    marker = name if rank == "species" else f"{rank} {name}"
+    if (not row["id"].startswith("wn:") or rank not in ranks
+            or not re.fullmatch("[A-Z][a-z]+ [a-z]+" if rank == "species" else "[A-Z][a-z]+", name)
+            or marker not in english.split(", ") or not group
+            or not isinstance(taxid, int) or taxid <= 0
+            or f"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={taxid}"
+            not in proof.get("references", [])):
+        raise ValueError("Inconsistent taxon for " + row["id"])
+
+
 def check_source(db, simplify, row, old, proof):
     """Check the saved excerpts against the actual fields, without trusting a match score."""
     wid, method = row["id"], row["method"]
@@ -96,7 +118,7 @@ def check_source(db, simplify, row, old, proof):
     fields = [n for n, field in enumerate(FIELDS) if row[field]]
     hits = set()
     source_type = wid.partition(":")[0]
-    headword = words[{"wzj": 2, "wjj": 2, "wje": 1, "wze": 1, "wn": 1}.get(source_type, 0)]
+    headword = words[{"wzj": 2, "wjj": 2, "wnja": 2, "wje": 1, "wze": 1, "wn": 1}.get(source_type, 0)]
     head = normalize(simplify(headword))
     for ref in proof.get("senses", []):
         source = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?", (ref, SIZE)).fetchone()
@@ -134,8 +156,27 @@ def check_source(db, simplify, row, old, proof):
                            and gloss.partition("——")[2].strip() == tail
                            for ref, head, lang, digest, gloss in proof.get("wiki", []))):
             raise ValueError("Incomplete riddle ending for " + wid)
-    original_gloss = {"wjj": 6, "wzz": 2, "cc": 3, "wjz": 5, "wje": 5, "wzj": 1, "wze": 1, "wn": 4}
-    column = original_gloss.get(wid.partition(":")[0])
+    column = SOURCE_GLOSS.get(source_type)
+    if "subject" in proof:
+        if (method != "expression" or priority(wid, old[0], words[1]) != 3
+                or not proof["subject"] or any(
+                    not re.fullmatch(r"https://[a-zA-Z0-9.-]+/\S+", ref)
+                    for ref in proof.get("references", []))):
+            raise ValueError("Invalid P3 evidence for " + wid)
+        if proof["subject"] == "taxa":
+            check_taxonomy(row, words[1], proof)
+    if "peer" in proof:
+        # Local synset IDs can collide outside PWN. A peer is only a citation of a
+        # selected original lemma, never a licence to join the two synsets.
+        other = {"cow": "wnja", "wnja": "cow"}.get(source_type)
+        peer = proof["peer"]
+        if not other or method != "expression" or peer != other + ":" + wid.partition(":")[2]:
+            raise ValueError("Invalid local WordNet peer for " + wid)
+        original = db.execute("SELECT zh,ja FROM senses WHERE id=? AND ordinal<=?",
+                              (peer, SIZE)).fetchone()
+        index = int(other == "wnja")
+        if not original or row[("zh", "ja")[index]] not in original[index].split("、"):
+            raise ValueError("Missing original WordNet lemma for " + wid)
     if method == "expression" and (not column or not old[column] or proof.get("gloss") != old[column]):
         raise ValueError("Missing original expression for " + wid)
     if method == "cross":
@@ -155,6 +196,9 @@ def check_correction(row, old, note):
     field, index, script = GLOSSES.get(wid.partition(":")[0], ("", 0, 0))
     value = note["after"]
     refs = note["references"].split()
+    if field == "en" and (list(english_keys(old[index].split(" / "))) !=
+                          list(english_keys(value.split(" / ")))):
+        raise ValueError("Gloss correction would change lookup keys for " + wid)
     if (not field or note["field"] != field or row["method"] != "expression"
             or note["id"] != wid or note["fingerprint"] != row["fingerprint"]
             or note["before"] != old[index] or not old[index] or value == old[index]
@@ -186,6 +230,14 @@ def fill(db, changes, evidence, simplify, corrections=()):
         check_source(db, simplify, row, old, evidence[wid])
         if wid in notes:
             check_correction(row, old, notes[wid])
+            if wid.startswith(("wzj:", "wjz:")):
+                # wiki_lexicon.reverse_key may also index an entire verified gloss.
+                before, after = (normalize(notes[wid][k].removesuffix("。").removesuffix("."))
+                                 for k in ("before", "after"))
+                if before != after and db.execute(
+                        "SELECT 1 FROM lookup WHERE term=? AND sense=(SELECT ordinal FROM senses WHERE id=?)",
+                        (before, wid)).fetchone():
+                    raise ValueError("Gloss correction would orphan a reverse lookup for " + wid)
             if notes[wid]["references"].split() != evidence[wid].get("references"):
                 raise ValueError("Mismatched correction references " + wid)
         methods[row["method"]] += 1
@@ -198,7 +250,7 @@ def fill(db, changes, evidence, simplify, corrections=()):
     db.executemany("""UPDATE senses SET zh=?,en=?,ja=?,label=label || ' · 参考补译'
                       WHERE id=?""", updates.values())
     # Field names are constants. All rows were checked against the unmodified snapshot.
-    for field, _, _ in GLOSSES.values():
+    for field in sorted({name for name, _, _ in GLOSSES.values()}):
         db.executemany(f"UPDATE senses SET {field}=? WHERE id=?",
                        ((v["after"], k) for k, v in notes.items() if v["field"] == field))
     return dict(added=len(updates), corrected=len(notes), fields=dict(fields), methods=dict(methods))
@@ -267,7 +319,11 @@ def query_targets(db, previous=None):
             continue
         zh, en, ja = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?",
                                 (wid, SIZE)).fetchone()
-        if wid.startswith(("wjj:", "wzj:")):
+        if wid.startswith("wnja:"):
+            key = ("ja", ja.partition("、")[0])
+        elif wid.startswith("cow:"):
+            key = ("zh", zh.partition("、")[0])
+        elif wid.startswith(("wjj:", "wzj:")):
             key = ("ja", ja)
         elif wid.startswith("wn:"):
             # WordNet displays multiple synonyms but indexes each lemma separately.

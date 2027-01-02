@@ -31,6 +31,68 @@ class FixedCoreTest(unittest.TestCase):
                          [(self.row["zh"], self.row["en"], *self.original[-2:])])
         self.assertEqual(self.db.execute("SELECT * FROM lookup").fetchall(), [("引けを取る", 1)])
 
+    def test_local_wordnet_citations_use_original_lemmas_and_index(self):
+        originals = {
+            "cow:8-n": ("名词", "今年、本年", "现在这一年", "", "", "", ""),
+            "wnja:8-n": ("名词", "", "", "", "", "ことし、今年", "今の年"),
+        }
+        changes = []
+        evidence = {}
+        for n, (wid, old) in enumerate(originals.items()):
+            self.db.execute("INSERT INTO senses VALUES(?,?,?,?,?,?,?,?,?)", (n + 2, wid, *old))
+            changes.append(dict(id=wid, fingerprint=fingerprint(*old), zh="今年" if n else "",
+                                en="this year", ja="" if n else "今年", method="expression"))
+            evidence[wid] = dict(gloss=old[6 if n else 2], peer=list(originals)[1 - n])
+        for bad in (dict(peer="wnja:1-n"), dict(peer="cow:8-n"), dict(gloss="明年")):
+            altered = dict(evidence)
+            altered["cow:8-n"] = dict(evidence["cow:8-n"], **bad)
+            with self.assertRaises(ValueError):
+                core.fill(self.db, changes, altered, str)
+        with self.assertRaisesRegex(ValueError, "lemma"):
+            core.fill(self.db, [dict(changes[0], ja="来年"), changes[1]], evidence, str)
+        core.fill(self.db, changes, evidence, str)
+        with patch.object(core, "completions", return_value=changes):
+            self.assertEqual(core.query_targets(self.db),
+                             {("zh", "今年"): {"cow:8-n"}, ("ja", "ことし"): {"wnja:8-n"}})
+
+    def test_indexed_wiktionary_gloss_is_protected(self):
+        old = ("名词", "财会", "", "", "", "財務会計", "")
+        self.db.execute("INSERT INTO senses VALUES(2,'wjz:2',?,?,?,?,?,?,?)", old)
+        self.db.execute("INSERT INTO lookup VALUES('財務会計',2)")
+        wid = "wjz:2"
+        ref = "https://ja.wiktionary.org/wiki/財務"
+        row = dict(id=wid, fingerprint=fingerprint(*old), zh="", en="finance and accounting", ja="",
+                   method="expression")
+        evidence = {wid: dict(gloss=old[5], references=[ref])}
+        note = dict(id=wid, fingerprint=row["fingerprint"], field="ja", before=old[5], after="財務と会計",
+                    references=ref, reason="区分财会和财务会计")
+        with self.assertRaisesRegex(ValueError, "reverse lookup"):
+            core.fill(self.db, [row], evidence, str, [note])
+        self.assertEqual(self.db.execute("SELECT en,ja FROM senses WHERE ordinal=2").fetchone(), ("", old[5]))
+
+    def test_taxonomy_distinguishes_species_and_genus(self):
+        row = {"id": "wn:01-n"}
+        proof = dict(taxonomy=["Panthera", "genus", "Mammalia", 9681],
+                     references=["https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9681"])
+        core.check_taxonomy(row, "Panthera, genus Panthera", proof)
+        for words in ("Panthera leo", "Panthera, family Panthera", "genus Pantherax"):
+            with self.assertRaises(ValueError):
+                core.check_taxonomy(row, words, proof)
+        with self.assertRaises(ValueError):
+            core.check_taxonomy(row, "genus Panthera", dict(proof, references=[]))
+
+    def test_cedict_gloss_must_not_change_english_search_terms(self):
+        old = ("中英", "和田县", "", "Hotan, a county in Hotan City", "", "", "")
+        fp = fingerprint(*old)
+        row = dict(id="cc:1", fingerprint=fp, zh="", en="", ja="ホータン県", method="expression")
+        note = dict(id=row["id"], fingerprint=fp, field="en", before=old[3],
+                    after="Hotan, a county in Hotan Prefecture", reason="核对区划",
+                    references="https://en.wikipedia.org/wiki/Hotan_County")
+        self.assertEqual(core.check_correction(row, old, note), ("en", note["after"]))
+        for text in ("Hotan County", "Hotan County / " + note["after"]):
+            with self.assertRaisesRegex(ValueError, "lookup keys"):
+                core.check_correction(row, old, dict(note, after=text))
+
     def test_bad_updates_rejected_before_writing(self):
         for changes in [dict(en=""), dict(ja="別の言葉"), dict(zh="待译"), dict(zh="English"),
                         dict(fingerprint="stale"), dict(id="wd:Q1"), dict(method="guess")]:

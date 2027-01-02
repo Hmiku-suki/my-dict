@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
 import csv
+from hashlib import sha256
 import html
 import json
 from pathlib import Path
@@ -17,8 +18,31 @@ PAIRS = ("en_zh", "en_ja", "zh_en", "ja_en")
 JOGMEC = "https://journal.jogmec.go.jp"
 
 
+MOJ_19 = "3a2b06121f675241fe0ad00f2e77524198871e7ed45a4f305de49b0454fb8b97"
+MOJ_HEADER = "用語 読み 訳語候補番号 訳語候補 使い分け基準 用例(和文) 用例(英文) 用例出典 注釈1 注釈2".split()
+
+
+def legal_terms(path):
+    """Preserve official alternatives and scope. No splitting of legal qualifications."""
+    if sha256(path.read_bytes()).hexdigest() != MOJ_19:
+        raise ValueError("Expected Ministry of Justice dictionary 19.0 (UTF-8 CSV)")
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        data = csv.reader(file)
+        if next(data, None) != MOJ_HEADER:
+            raise ValueError("Unexpected Ministry of Justice columns")
+        for number, row in enumerate(data, 1):
+            if len(row) != len(MOJ_HEADER):
+                raise ValueError(f"Invalid Ministry of Justice record {number}")
+            ja, _, choice, en, scope = (" ".join(text.split()) for text in row[:5])
+            if ja and en:
+                yield f"moj:19:{number}", ("", en, ja), choice, scope
+
+
 def catalogue(folder):
     """Join official labels by concept, discarding stale or untranslated HPO rows."""
+    if (folder / "moj.csv").exists():
+        for key, labels, _, _ in legal_terms(folder / "moj.csv"):
+            yield key, labels
     hp = {}
     units = {}
     for lang in ("en", "zh", "ja"):
@@ -77,7 +101,7 @@ def candidates(folder, queue, output):
     counts = Counter()
     with queue.open(encoding="utf-8", newline="") as f, output.open("x", encoding="utf-8") as dst:
         dst.write("id\tfingerprint\tconcept\n")
-        for row in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+        for row in csv.DictReader(f, delimiter="\t"):
             if row["priority"] != "3":
                 continue
             lang = head_language(row["id"])
@@ -120,21 +144,28 @@ def agreements(words, outputs):
     return result
 
 
-def review(db, folder, models, output):
+def review(db, folder, models, output, *, p3=False):
     table = defaultdict(list)
-    for key, labels in catalogue(folder):
-        table[key].append(labels)
+    if not p3:
+        for key, labels in catalogue(folder):
+            table[key].append(labels)
     chosen = {}
     for row in records(SOURCES, "id evidence"):
         wid = row["id"]
-        key = json.loads(row["evidence"]).get("term")
+        proof = json.loads(row["evidence"])
+        if p3:
+            key = proof.get("subject")
+            if key not in ("med", "law", "sci", "loan"):
+                continue
+        else:
+            key = proof.get("term")
         if not key:
             continue
         entry = db.execute("SELECT zh,en,ja FROM senses WHERE id=? AND ordinal<=?", (wid, SIZE)).fetchone()
         if not entry or not all(entry) or wid in chosen:
             raise ValueError("Missing, incomplete or duplicate sense " + wid)
         values = dict(zip(FIELDS, entry))
-        if not matches(table[key], values, head_language(wid)):
+        if not p3 and not matches(table[key], values, head_language(wid)):
             raise ValueError("No matching catalogue head for " + wid + " " + key)
         chosen[wid] = (key, values)
     if not chosen:
@@ -144,28 +175,34 @@ def review(db, folder, models, output):
     stats = Counter()
     with output.open("x", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
-        writer.writerow(["id", "concept", "catalogue_matches", "exact_directions", *PAIRS])
+        columns = ["subject"] if p3 else ["concept", "catalogue_matches"]
+        writer.writerow(["id", *columns, "exact_directions", *PAIRS])
         for wid, (key, words) in sorted(chosen.items()):
             results = {p: translations[p][words[p[:2]]] for p in PAIRS}
             agree = agreements(words, results)
             stats[len(agree)] += 1
             matched = [lang for i, lang in enumerate(FIELDS)
                        if any(words[lang].casefold() == labels[i].casefold() for labels in table[key])]
-            writer.writerow([wid, key, " ".join(matched), " ".join(agree), *results.values()])
+            metadata = [key] if p3 else [key, " ".join(matched)]
+            writer.writerow([wid, *metadata, " ".join(agree), *results.values()])
     return dict(sorted(stats.items()))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=Path("build/lexicon/trilingual.db"))
-    parser.add_argument("--catalogue", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--catalogue", type=Path)
+    source.add_argument("--p3", action="store_true", help="check the accepted medicine, law/finance, science and loanword batches")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--queue", type=Path, help="find candidate IDs only, without translating")
     mode.add_argument("--models", type=Path, help="check the reviewed specialist entries in the database")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    if args.p3 and args.queue:
+        parser.error("--p3 requires --models")
     if args.queue:
         print(candidates(args.catalogue, args.queue, args.out))
     else:
         with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
-            print(review(connection, args.catalogue, args.models, args.out))
+            print(review(connection, args.catalogue, args.models, args.out, p3=args.p3))
