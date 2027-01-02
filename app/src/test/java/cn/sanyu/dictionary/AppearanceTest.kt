@@ -16,9 +16,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "zh")
 class AppearanceTest {
-    @Test @Config(qualifiers = "night")
+    @Test @Config(qualifiers = "zh-night")
     fun systemNightAndManualDay() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
@@ -35,7 +35,7 @@ class AppearanceTest {
         }
     }
 
-    @Test @Config(qualifiers = "notnight")
+    @Test @Config(qualifiers = "zh-notnight")
     fun manualNightSurvivesRelaunchAndCanFollowSystemAgain() {
         val app = RuntimeEnvironment.getApplication()
         assertNull(app.nightOverride())

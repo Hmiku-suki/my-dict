@@ -82,8 +82,9 @@ private fun toKana(latin: String, katakanaLength: Boolean): String? {
     }
 }
 
-internal fun romanizedReadings(key: String): List<String> {
-    if (key.length !in 3..60 || key.first() == '-' || "--" in key) return emptyList()
+internal fun romanizedReadings(key: String, allowShort: Boolean = false): List<String> {
+    val minLength = if (allowShort) 2 else 3
+    if (key.length !in minLength..60 || key.first() == '-' || "--" in key) return emptyList()
     val latin = buildString {
         for (c in key) when (c) {
             in 'a'..'z', '-' -> append(c)
@@ -123,11 +124,19 @@ private val scripts = """
     総總总 報報报 恋戀恋 曽曾曾 敗敗败
 """.trim().split(Regex("\\s+")).flatMap { group -> group.map { it to group } }.toMap()
 
-internal fun alternateSpellings(key: String): List<String> {
+internal fun alternateSpellings(
+    key: String,
+    language: InputLanguage = InputLanguage.AUTO
+): List<String> {
     if (key.length !in 2..48 || !key.any { it in scripts || it == '舘' }) return emptyList()
     val variants = linkedSetOf<String>()
     val japanese = key.any { it in 'ぁ'..'ゖ' }
-    for (column in if (japanese) listOf(0) else listOf(0, 2, 1)) {
+    val columns = when {
+        japanese || language == InputLanguage.JA -> listOf(0)
+        language == InputLanguage.ZH -> listOf(2, 1, 0)
+        else -> listOf(0, 2, 1)
+    }
+    for (column in columns) {
         val form = buildString {
             for (c in key) append(scripts[if (c == '舘') '館' else c]?.get(column) ?: c)
         }

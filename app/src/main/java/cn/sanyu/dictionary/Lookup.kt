@@ -3,6 +3,10 @@ package cn.sanyu.dictionary
 import java.text.Normalizer
 import java.util.Locale
 
+enum class InputLanguage {
+    AUTO, ZH, JA, EN
+}
+
 data class Sense(
     val id: String, val label: String,
     val zh: String, val pinyin: String,
@@ -19,6 +23,63 @@ internal val Sense.rankedComplete get() = complete && !label.endsWith(" · 参�
 // A Chinese gloss may be a lookup key too. It is not proof of a Japanese headword hit.
 internal fun Sense.matchesJapanese(key: String): Boolean =
     ja.split('；', '【', '】', '、').any { it.isNotEmpty() && normalize(it) == key }
+
+private val combiningMarks = Regex("\\p{M}+")
+
+internal fun stripToneMarks(text: String): String {
+    val decomposed = Normalizer.normalize(text, Normalizer.Form.NFD)
+    return combiningMarks.replace(decomposed, "").replace('ü', 'v').replace('Ü', 'v')
+}
+
+internal fun Sense.matchesChinese(key: String): Boolean {
+    if (zh.split('／', '；', '、').any { it.isNotEmpty() && normalize(it) == key }) return true
+    if (pinyin.isBlank()) return false
+    val plainKey = normalize(stripToneMarks(key)).filter { it !in '1'..'5' }
+    if (plainKey.isEmpty()) return false
+    return pinyin.split('／', '；', ',', '、').any { part ->
+        val plain = normalize(stripToneMarks(part)).filter { it !in '1'..'5' }
+        plain == plainKey
+    }
+}
+
+internal fun Sense.matchesEnglish(key: String): Boolean =
+    en.split(", ", "; ", " / ").any { it.isNotEmpty() && normalize(it) == key }
+
+private fun Sense.inputLanguageRank(key: String, language: InputLanguage): Int {
+    if (language == InputLanguage.AUTO) return 0
+    val source = id.substringBefore(':', "core")
+    val curated = source in setOf("core", "expr", "pick")
+    val hitZh = matchesChinese(key)
+    val hitJa = matchesJapanese(key) || normalize(kana) == key
+    val hitEn = matchesEnglish(key)
+    return when (language) {
+        InputLanguage.ZH -> when {
+            curated && (hitZh || (!hitJa && !hitEn)) -> 0
+            source in setOf("wzz", "wjz", "cc", "wtz", "cow") && (hitZh || normalize(zh) == key) -> 0
+            hitZh && !hitEn && !hitJa -> 0
+            source in setOf("wzz", "wjz", "cc", "wtz", "cow") -> 1
+            !hitJa && !hitEn -> 1
+            else -> 2
+        }
+        InputLanguage.JA -> when {
+            curated && (hitJa || (!hitZh && !hitEn)) -> 0
+            source in setOf("wjj", "wzj", "jm", "wtj", "wnja") && hitJa -> 0
+            hitJa && !hitEn && !hitZh -> 0
+            source in setOf("wjj", "wzj", "jm", "wtj", "wnja") -> 1
+            !hitZh && !hitEn -> 1
+            else -> 2
+        }
+        InputLanguage.EN -> when {
+            curated && (hitEn || (!hitZh && !hitJa)) -> 0
+            source in setOf("wze", "wje", "wn") && hitEn -> 0
+            hitEn -> 0
+            source in setOf("wze", "wje", "wn") -> 1
+            !hitZh && !hitJa -> 1
+            else -> 2
+        }
+        InputLanguage.AUTO -> 0
+    }
+}
 
 data class Results(
     val exact: Boolean,
@@ -126,22 +187,35 @@ internal val commonReadings = mapOf(
 internal val Sense.japaneseHead get() = ja.substringBefore('【').substringBefore('、').substringBefore('；')
 
 // Reserve space for different translation directions before displaying further senses.
-internal fun combine(key: String, results: List<Results>): Results {
+internal fun combine(
+    key: String,
+    results: List<Results>,
+    language: InputLanguage = InputLanguage.AUTO
+): Results {
     val exact = results.any { it.exact }
     val latin = key.firstOrNull() in 'a'..'z'
     val groups = results.filter { it.exact == exact }.flatMap { it.senses }
         .groupBy { if (it.label.startsWith("整词反查候选") || exact && it.isReverse(key)) "reverse" else it.id.substringBefore(':', "core") }
     val ordered = mutableListOf<Sense>()
-    ordered.addAll(groups["core"].orEmpty())
-    val usage = groups["expr"].orEmpty().sortedBy { it.usageRank(key) }
+    fun List<Sense>.preferLanguage(): List<Sense> =
+        if (language == InputLanguage.AUTO) this
+        else sortedBy { it.inputLanguageRank(key, language) }
+
+    ordered.addAll(groups["core"].orEmpty().preferLanguage())
+    val usage = groups["expr"].orEmpty().sortedBy { it.usageRank(key) }.preferLanguage()
     // Keep non-name meanings ahead of transliterations when they share a spelling.
     ordered.addAll(usage)
-    ordered.addAll(groups["pick"].orEmpty())
+    ordered.addAll(groups["pick"].orEmpty().preferLanguage())
     val curated = ordered.size
-    val priority = if (latin) listOf("wze", "wje", "wn", "cc", "jm")
-        else if (key.length == 1 && key.first() in '一'..'鿿')
-            listOf("wzz", "wjj", "wjz", "wzj", "cc", "jm", "wn", "cow", "wnja")
-        else listOf("wzz", "wjj", "wzj", "wjz", "cc", "jm", "wn", "cow", "wnja")
+    val priority = when (language) {
+        InputLanguage.ZH -> listOf("wzz", "wjz", "cc", "wtz", "cow", "wn", "wjj", "wzj", "jm", "wnja", "wze", "wje")
+        InputLanguage.JA -> listOf("wjj", "wzj", "jm", "wtj", "wnja", "wn", "wzz", "wjz", "cc", "cow", "wze", "wje")
+        InputLanguage.EN -> listOf("wze", "wje", "wn", "cc", "jm", "wzz", "wjj", "wzj", "wjz", "cow", "wnja")
+        InputLanguage.AUTO -> if (latin) listOf("wze", "wje", "wn", "cc", "jm")
+            else if (key.length == 1 && key.first() in '一'..'鿿')
+                listOf("wzz", "wjj", "wjz", "wzj", "cc", "jm", "wn", "cow", "wnja")
+            else listOf("wzz", "wjj", "wzj", "wjz", "cc", "jm", "wn", "cow", "wnja")
+    }
     val sources = (priority + groups.keys).distinct().mapNotNull { source ->
         if (source in listOf("core", "expr", "pick", "reverse")) return@mapNotNull null
         groups[source]?.sortedBy { s ->
@@ -163,25 +237,40 @@ internal fun combine(key: String, results: List<Results>): Results {
     // headword for Latin queries. A translation match alone can be ambiguous.
     if (exact && curated < 3) {
         val kana = key.any { it in 'ぁ'..'ゖ' }
-        val lead = if (latin) ordered.take(3).firstOrNull { it.rankedComplete && it.id.startsWith("wn:") }
-            else groups["jm"]?.firstOrNull { it.complete && it.matchesJapanese(key) }
-                ?: groups["wtz"]?.firstOrNull() ?: groups["wtj"]?.firstOrNull()
-                ?: groups["wn"]?.firstOrNull { it.rankedComplete }
-        if (lead != null && (kana || curated == 0 || lead in ordered.take(3))) {
+        val lead = when (language) {
+            InputLanguage.EN -> ordered.take(3).firstOrNull { it.rankedComplete && it.id.startsWith("wn:") }
+            InputLanguage.ZH -> groups["cc"]?.firstOrNull { it.complete && it.matchesChinese(key) }
+                ?: groups["wtz"]?.firstOrNull()
+                ?: groups["wzz"]?.firstOrNull { it.complete }
+                ?: groups["wjz"]?.firstOrNull { it.complete }
+                ?: groups["wn"]?.firstOrNull { it.rankedComplete && it.matchesChinese(key) }
+            InputLanguage.JA -> groups["jm"]?.firstOrNull { it.complete && it.matchesJapanese(key) }
+                ?: groups["wtj"]?.firstOrNull()
+                ?: groups["wjj"]?.firstOrNull { it.complete }
+                ?: groups["wzj"]?.firstOrNull { it.complete }
+                ?: groups["wn"]?.firstOrNull { it.rankedComplete && it.matchesJapanese(key) }
+            InputLanguage.AUTO -> if (latin) ordered.take(3).firstOrNull { it.rankedComplete && it.id.startsWith("wn:") }
+                else groups["jm"]?.firstOrNull { it.complete && it.matchesJapanese(key) }
+                    ?: groups["wtz"]?.firstOrNull() ?: groups["wtj"]?.firstOrNull()
+                    ?: groups["wn"]?.firstOrNull { it.rankedComplete }
+        }
+        if (lead != null && (language != InputLanguage.AUTO || kana || curated == 0 || lead in ordered.take(3))) {
             ordered.remove(lead)
             ordered.add(curated, lead)
         }
-        val spellings = commonReadings[key]
-        if (spellings != null) {
-            var position = curated
-            for (head in spellings) {
-                val match = groups["jm"]?.firstOrNull { it.japaneseHead == head && it.complete &&
-                    it.matchesJapanese(key) && "存疑" !in it.zh && "暂译" !in it.zh } ?: continue
-                ordered.remove(match)
-                ordered.add(position++, match)
+        if (language == InputLanguage.AUTO || language == InputLanguage.JA) {
+            val spellings = commonReadings[key]
+            if (spellings != null) {
+                var position = curated
+                for (head in spellings) {
+                    val match = groups["jm"]?.firstOrNull { it.japaneseHead == head && it.complete &&
+                        it.matchesJapanese(key) && "存疑" !in it.zh && "暂译" !in it.zh } ?: continue
+                    ordered.remove(match)
+                    ordered.add(position++, match)
+                }
             }
         }
-        if (!kana && !latin && curated == 0 && lead != null) {
+        if (language == InputLanguage.AUTO && !kana && !latin && curated == 0 && lead != null) {
             val chinese = ordered.firstOrNull { it.id.startsWith("cc:") &&
                 it.zh.split('／').any { form -> normalize(form) == key } }
             if (chinese != null && chinese !in ordered.take(3)) {
@@ -189,6 +278,11 @@ internal fun combine(key: String, results: List<Results>): Results {
                 ordered.add(2, chinese)
             }
         }
+    }
+    if (language != InputLanguage.AUTO && exact) {
+        val ranked = ordered.sortedBy { it.inputLanguageRank(key, language) }
+        ordered.clear()
+        ordered.addAll(ranked)
     }
     // Protect the first three senses and the original article links in both directions.
     val reverse = groups["reverse"].orEmpty().map { if (exact) it.reverseCandidate() else it }

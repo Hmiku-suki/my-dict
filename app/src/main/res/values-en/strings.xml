@@ -1,0 +1,108 @@
+<resources>
+    <string name="title">SanYu Dictionary</string>
+    <string name="about">About</string>
+    <string name="sources">Sources &amp; Licenses</string>
+    <string name="search_hint">Search Chinese, English, or Japanese</string>
+    <string name="search_hint_zh">Search Chinese or Pinyin</string>
+    <string name="search_hint_ja">Search Japanese, Kana, or Romaji</string>
+    <string name="search_hint_en">Search English words or phrases</string>
+    <string name="clear">Clear search</string>
+    <string name="online">Look up online ↗</string>
+    <string name="online_desc">Search current query in an external browser</string>
+    <string name="lookup_missing">Search %1$s ↗</string>
+    <string name="lookup_missing_desc">Search %1$s in an external browser</string>
+    <string name="appearance">Appearance</string>
+    <string name="appearance_desc">Switch light or dark theme</string>
+    <string-array name="appearance_choices">
+        <item>Follow system</item>
+        <item>Light mode</item>
+        <item>Dark mode</item>
+    </string-array>
+
+    <string name="input_lang_title">Input language</string>
+    <string name="input_lang_desc">Select input language</string>
+    <string name="input_lang_auto_short">Auto ▾</string>
+    <string name="input_lang_zh_short">ZH ▾</string>
+    <string name="input_lang_ja_short">JA ▾</string>
+    <string name="input_lang_en_short">EN ▾</string>
+    <string-array name="input_lang_choices">
+        <item>Auto-detect</item>
+        <item>Chinese</item>
+        <item>Japanese</item>
+        <item>English</item>
+    </string-array>
+
+    <string name="lang_zh">Chinese</string>
+    <string name="lang_ja">Japanese</string>
+    <string name="lang_en">English</string>
+
+    <string name="process_text_label">Look up in SanYu</string>
+    <string name="share_label">Look up in SanYu</string>
+
+    <string name="recent_searches">Recent searches</string>
+    <string name="clear_history">Clear</string>
+    <string name="clear_history_confirm">Clear all local search history?</string>
+    <string name="clear_history_action">Clear</string>
+    <string name="remove_history_item">Remove %1$s</string>
+
+    <string name="try_these">Try these words</string>
+    <string name="example_tegami_hint">ZH/JA homograph</string>
+    <string name="example_bank_hint">Multiple meanings</string>
+    <string name="example_cat_hint">Japanese idiom</string>
+    <string name="example_saiweng_hint">Chinese idiom</string>
+    <string name="example_ice_hint">English idiom</string>
+    <string name="footer_full">Offline trilingual lexicon with Pinyin, Kana, and Romaji support.</string>
+    <string name="footer_sample">Sample edition with basic entries and featured cards.</string>
+
+    <string name="lookup_failed">Failed to read lexicon</string>
+    <string name="lookup_failed_hint">Make sure the device has free storage space and try again.</string>
+    <string name="did_you_mean">Did you mean</string>
+    <string name="not_found">No matching entries</string>
+    <string name="not_found_hint">Not found in the offline lexicon. Try a base form, alternate spelling, or look it up online above.</string>
+    <string name="prefix_matches">Prefix matches · Related</string>
+    <string name="try_word">Try</string>
+    <string name="try_japanese_reading">Japanese reading</string>
+    <string name="query_term_desc">Look up %1$s</string>
+    <string name="tab_quick">Quick</string>
+    <string name="tab_all">All %1$d</string>
+    <string name="alt_spelling">Alternate spelling</string>
+    <string name="romaji_form">Romaji</string>
+    <string name="possible_base_forms">Base forms · %1$s</string>
+    <string name="list_separator">, </string>
+    <string name="native_definition">%1$s definition</string>
+    <string name="default_sense_title">Definition</string>
+    <string name="expand_variants">Show %1$d related record(s)</string>
+    <string name="collapse_variants">Hide related records</string>
+    <string name="variant_prefix">Related</string>
+    <string name="show_more_senses">Show more senses</string>
+    <string name="wiktionary_source_link">Original entry &amp; contributors ↗</string>
+    <string name="no_browser">No browser available to open this link</string>
+
+    <string name="speak_desc">Pronounce %1$s</string>
+    <string name="tts_unavailable">Offline text-to-speech is not available on this device</string>
+    <string name="tts_missing_voice">Offline voice data for this language is not installed. Download it in system TTS settings.</string>
+
+    <string name="close">Close</string>
+    <string name="back_to_list">Back to list</string>
+    <string name="sample_about_header">Sample build with basic entries and featured cards. No third-party datasets bundled.</string>
+    <string name="source_item_credits">Data sources, attribution &amp; changes</string>
+    <string name="source_item_cc">CC BY-SA 4.0 License</string>
+    <string name="source_item_edrdg">EDRDG License &amp; updates</string>
+    <string name="source_item_jmdict">JMdict Documentation</string>
+    <string name="source_item_pwn">Princeton WordNet 3.0</string>
+    <string name="source_item_cow">Chinese Open Wordnet 1.1</string>
+    <string name="source_item_wnja">Japanese WordNet 2.1</string>
+    <string name="source_item_privacy">Privacy notice</string>
+    <string name="privacy_notice">This app requests no INTERNET permission, requires no account, and never collects or transmits personal data to any third party.\n\n• All dictionary lookups and offline pronunciations run locally on your device.\n• Theme, input language preference, and recent search history are stored only in app-private device storage and can be cleared anytime.\n• An external browser is opened only when you explicitly tap Look up online, Search missing language, or Original entry &amp; contributors.\n\nOnline Privacy Policy:\nhttps://github.com/Hmiku-suki/my-dict/blob/main/docs/privacy-policy.md</string>
+
+    <string name="offline_update_title">Offline lexicon update</string>
+    <string name="offline_update_pick">Choose delta patch (.sydp)</string>
+    <string name="offline_update_restore">Restore built-in lexicon</string>
+    <string name="offline_update_no_picker">No file picker available</string>
+    <string name="offline_update_restore_confirm">Remove the imported patch and restore the built-in lexicon for this version?</string>
+    <string name="offline_update_restore_action">Restore</string>
+    <string name="offline_update_in_progress">Updating lexicon…</string>
+    <string name="offline_update_failed">Update failed; the original lexicon remains usable. Check the file, version, and free space.</string>
+    <string name="offline_update_restored">Built-in lexicon restored</string>
+    <string name="offline_update_done">Lexicon updated</string>
+</resources>

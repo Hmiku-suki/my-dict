@@ -21,13 +21,14 @@ class LocalDictionary(private val context: Context) : Closeable {
         }
     }
 
-    fun find(query: String): Results {
+    fun find(query: String, language: InputLanguage = InputLanguage.AUTO): Results {
         val key = normalize(query)
         if (key.isEmpty()) return Results(false, emptyList())
-        cache[key]?.let { return it }
+        val cacheKey = if (language == InputLanguage.AUTO) key else "${language.name}:$key"
+        cache[cacheKey]?.let { return it }
         prepare()
-        val result = search(key, packs)
-        cache.recordMiss(key, result)
+        val result = search(key, packs, language)
+        cache.recordMiss(cacheKey, result)
         return result
     }
 
