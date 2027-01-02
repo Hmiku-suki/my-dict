@@ -60,7 +60,7 @@ def queries(path):
             print("review", word, sep="\t", file=dest)
 
 
-def results(path):
+def results(path, first=None):
     samples = {}
     with path.open(encoding="utf-8") as stream:
         for r in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -69,6 +69,8 @@ def results(path):
                     r["match"] not in ("miss", "comparison", "exact", "derived") or
                     r["match"] == "miss" and r["complete"] == "true"):
                 raise ValueError("Bad or duplicate result " + str(key))
+            if first is not None:
+                first[key] = r["ids"].partition(",")[0] if r["match"] != "miss" else ""
             samples[key] = "miss" if r["match"] == "miss" else "full" if r["complete"] == "true" else "partial"
     return samples
 
@@ -102,7 +104,12 @@ if __name__ == "__main__":
     elif args.queries:
         queries(args.queries)
     else:
-        changes = compare(*map(results, args.compare))
+        previous, current = {}, {}
+        changes = compare(results(args.compare[0], previous), results(args.compare[1], current))
+        shadowed = [key for key, hit in previous.items()
+                    if hit and not hit.startswith("wd:") and current[key].startswith("wd:")]
+        if shadowed:
+            raise SystemExit(f"{len(shadowed)} queries replaced by names. Inspect {shadowed[:10]}")
         for name, counts in changes.items():
             print(name, dict(counts))
         if any(c["full->partial"] or c["full->miss"] or c["partial->miss"] for c in changes.values()):

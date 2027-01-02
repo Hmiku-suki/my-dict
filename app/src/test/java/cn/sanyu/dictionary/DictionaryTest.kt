@@ -106,6 +106,11 @@ class DictionaryTest {
         val projected = direct.copy(id = "wn:2", zh = "次品", ja = "二級品", label = direct.label + " · 补译")
         val result = combine("second", listOf(Results(true, listOf(projected, direct))))
         assertEquals(listOf(direct, projected), result.senses)
+        val reference = projected.copy(label = direct.label + " · 参考补译")
+        val head = direct.copy(id = "wze:123:1", label = "英→中", ja = "")
+        assertTrue(reference.complete)
+        assertFalse(reference.rankedComplete)
+        assertEquals(head, combine("second", listOf(Results(true, listOf(reference, head)))).senses.first())
     }
 
     @Test fun fillsAllThreeDirectionsAndPreservesDistinctSenses() {
@@ -361,6 +366,29 @@ class DictionaryTest {
             assertNull(shadowOf(activity).nextStartedActivity)
         } finally {
             controller.pause().stop().destroy()
+        }
+    }
+
+    @Test fun multilingualNamesDoNotReplaceInflectedWords() {
+        if (!BuildConfig.FULL_LEXICON) return
+        LocalDictionary(RuntimeEnvironment.getApplication()).use { dict ->
+            for (root in listOf("flight", "coach", "tunnel")) {
+                val hit = dict.find(if (root == "coach") "coaches" else root + "s")
+                assertTrue(root, root in hit.baseForms)
+                assertTrue(root, hit.senses.first().id.startsWith("wn:"))
+                assertTrue(root, hit.senses.last().id.startsWith("wd:"))
+            }
+            for (key in listOf("五个", "加把劲", "shh", "すりゃ")) {
+                val words = dict.find(key).senses
+                assertTrue(key, words.first().id.startsWith("expr:n"))
+                assertTrue(key, words.last().id.startsWith("wd:"))
+            }
+            val name = dict.find("byte order mark").senses.single()
+            assertEquals("wd:Q1018724", name.id)
+            assertEquals("名称对照", name.caption)
+            assertTrue(name.complete)
+            assertEquals(name, dict.find("位元組順序記號").senses.single())
+            assertEquals(name, dict.find("バイト順マーク").senses.single())
         }
     }
 
